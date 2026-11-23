@@ -19,13 +19,20 @@ SPECIAL_TOKENS = [
 ]
 
 
+
 def collect_training_files():
-    files = []
+    training_file = (
+        ROOT / "backend" / "data" / "processed"
+        / "pretraining_train.txt"
+    )
 
-    for pattern in ("*.txt", "*.jsonl"):
-        files.extend(DATA_DIR.rglob(pattern))
+    if not training_file.exists():
+        raise FileNotFoundError(
+            "Run backend.training.prepare_dataset first."
+        )
 
-    return sorted(files)
+    return [training_file]
+
 
 
 def train_tokenizer():

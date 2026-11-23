@@ -1,0 +1,6 @@
+{"subject": "Python", "question": "What is a list in Python?", "answer": "A list is an ordered and mutable collection that stores multiple elements."}
+{"subject": "Python", "question": "What is a tuple?", "answer": "A tuple is an ordered collection that cannot be modified after creation."}
+{"subject": "DBMS", "question": "What is a primary key?", "answer": "A primary key uniquely identifies each record in a database table."}
+{"subject": "Operating Systems", "question": "What is a process?", "answer": "A process is a program currently being executed by the operating system."}
+{"subject": "Computer Networks", "question": "What is an IP address?", "answer": "An IP address is a logical address used to identify a device on a network."}
+{"subject": "Data Structures", "question": "What is a stack?", "answer": "A stack is a linear data structure that follows the Last In First Out principle."}

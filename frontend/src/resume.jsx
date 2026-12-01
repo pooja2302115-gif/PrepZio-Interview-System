@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Header } from './componenets/Header';
-import { UploadSection } from './componenets/UploadSection';
-import { AnalysisDashboard } from './componenets/AnalysisDashboard';
-import { AnalysisLoading } from './componenets/AnalysisLoading';
+import { Header } from './components/Header';
+import { UploadSection } from './components/UploadSection';
+import { AnalysisDashboard } from './components/AnalysisDashboard';
+import { AnalysisLoading } from './components/AnalysisLoading';
 
 const API_URL = import.meta.env.VITE_API_URL || '/api';
 

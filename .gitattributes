@@ -1,0 +1,2 @@
+backend/data/raw/** filter=lfs diff=lfs merge=lfs -text
+backend/data/processed/** filter=lfs diff=lfs merge=lfs -text

@@ -1,3 +1,3 @@
-Subject: Operating Systems
-Question: What is a process?
-Answer: A process is a program currently being executed by the operating system.
+version https://git-lfs.github.com/spec/v1
+oid sha256:e6d5a145608d62b2451af40e76fcfc079e9eceb1ea0d7b4a7c5f3fbcf4eeb127
+size 137

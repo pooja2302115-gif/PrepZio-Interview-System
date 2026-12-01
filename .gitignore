@@ -5,3 +5,7 @@ __pycache__/
 
 checkpoints/*.pt
 checkpoints/*.pth
+kaggle.json
+.env
+.env.*
+!.env.example

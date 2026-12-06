@@ -1,0 +1,107 @@
+{
+  "status": "APPROVED_RECORDS_SPLIT",
+  "raw_jsonl_file_count": 23,
+  "approved_record_count": 617,
+  "seed": 20261206,
+  "split_ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "grouping": "Exact question duplicates, exact same-subject answers, and same-subject questions with token Jaccard >= 0.90 or string similarity >= 0.94 are kept in one split.",
+  "source_aware_method": "Groups are apportioned separately within source URL/source label to approximate 80/10/10 while preserving related groups.",
+  "tokenizer": {
+    "path": "backend/data/processed/tokenizer.json",
+    "vocab_size": 8000,
+    "special_token_ids": {
+      "pad": 0,
+      "unk": 1,
+      "bos": 2,
+      "eos": 3,
+      "user": 4,
+      "assistant": 5,
+      "system": 6
+    }
+  },
+  "max_sequence_length": 128,
+  "excluded_raw_records_without_approval": {},
+  "splits": {
+    "train": {
+      "records": 491,
+      "jsonl": "backend/data/training/approved_qa_splits/train.jsonl",
+      "text": "backend/data/training/approved_qa_splits/train.txt",
+      "subject_counts": {
+        "c": 1,
+        "cpp": 1,
+        "dsa": 26,
+        "java": 452,
+        "python": 11
+      },
+      "source_counts": {
+        "https://github.com/SashaNullptr/CPP-Interview-Questions": 1,
+        "https://github.com/abdulaziz7225/complete-dsa-in-python": 23,
+        "https://github.com/acmbvp/InterQues": 3,
+        "https://github.com/ashudhanda/java-interview-questions": 452,
+        "https://github.com/mrkem598/C-interview-q-a": 1,
+        "https://github.com/pyshine-labs/python-interview-questions": 11
+      },
+      "sequence_tokens": {
+        "max": 2076,
+        "records_longer_than_block_size": 339
+      }
+    },
+    "validation": {
+      "records": 64,
+      "jsonl": "backend/data/training/approved_qa_splits/validation.jsonl",
+      "text": "backend/data/training/approved_qa_splits/validation.txt",
+      "subject_counts": {
+        "cpp": 1,
+        "dsa": 4,
+        "java": 57,
+        "python": 2
+      },
+      "source_counts": {
+        "https://github.com/SashaNullptr/CPP-Interview-Questions": 1,
+        "https://github.com/abdulaziz7225/complete-dsa-in-python": 3,
+        "https://github.com/acmbvp/InterQues": 1,
+        "https://github.com/ashudhanda/java-interview-questions": 57,
+        "https://github.com/pyshine-labs/python-interview-questions": 2
+      },
+      "sequence_tokens": {
+        "max": 529,
+        "records_longer_than_block_size": 45
+      }
+    },
+    "test": {
+      "records": 62,
+      "jsonl": "backend/data/training/approved_qa_splits/test.jsonl",
+      "text": "backend/data/training/approved_qa_splits/test.txt",
+      "subject_counts": {
+        "cpp": 1,
+        "dsa": 4,
+        "java": 56,
+        "python": 1
+      },
+      "source_counts": {
+        "https://github.com/SashaNullptr/CPP-Interview-Questions": 1,
+        "https://github.com/abdulaziz7225/complete-dsa-in-python": 3,
+        "https://github.com/acmbvp/InterQues": 1,
+        "https://github.com/ashudhanda/java-interview-questions": 56,
+        "https://github.com/pyshine-labs/python-interview-questions": 1
+      },
+      "sequence_tokens": {
+        "max": 521,
+        "records_longer_than_block_size": 45
+      }
+    }
+  },
+  "source_counts": {
+    "https://github.com/pyshine-labs/python-interview-questions": 14,
+    "https://github.com/ashudhanda/java-interview-questions": 565,
+    "https://github.com/acmbvp/InterQues": 5,
+    "https://github.com/abdulaziz7225/complete-dsa-in-python": 29,
+    "https://github.com/mrkem598/C-interview-q-a": 1,
+    "https://github.com/SashaNullptr/CPP-Interview-Questions": 3
+  },
+  "related_group_count": 615
+}

@@ -1,0 +1,55 @@
+{
+  "subject": "c",
+  "audit_scope": "Source identification and provenance for C PDFs",
+  "sources": [
+    {
+      "filename": "C Programming.pdf",
+      "title": "C Programming for the Absolute Beginner, Second Edition",
+      "author": "Michael Vine",
+      "publisher": "Thomson Course Technology PTR, a division of Thomson Learning Inc.",
+      "publication_date": "2008",
+      "source_url": "http://www.courseptr.com",
+      "license": "All rights reserved; no explicit reuse license",
+      "attribution": "Michael Vine; Thomson Course Technology PTR",
+      "copyright_information": "© 2008 Thomson Course Technology, a division of Thomson Learning Inc.",
+      "reuse_permission": "Not permitted for the intended reuse or training on the supplied evidence",
+      "audit_status": "PROHIBITED",
+      "evidence": [
+        "PDF title page identifies the title and Michael Vine.",
+        "Page 3 copyright notice states that no part may be reproduced or transmitted by electronic or mechanical means, including storage/retrieval, without written permission.",
+        "Page 3 lists ISBN-10 1-59863-480-1 and ISBN-13 978-1-59863-480-8.",
+        "Page 3 names Thomson Course Technology PTR and http://www.courseptr.com."
+      ],
+      "unresolved_questions": [
+        "No written permission or license grant was found in the PDF.",
+        "No original download provenance was established beyond the publisher URL printed in the document."
+      ]
+    },
+    {
+      "filename": "C question and answer.pdf",
+      "title": "C Language Questions and Answers",
+      "author": "Unknown",
+      "publisher": "Unknown",
+      "publication_date": "Unknown",
+      "source_url": "http://www.freejobalert.com/clanguage-",
+      "alternate_source_url": "http://www.cpp-progams.blogspot.com",
+      "license": "Unknown; no explicit license found",
+      "attribution": "Page headers identify www.cpp-progams.blogspot.com",
+      "copyright_information": "No copyright notice or copyright holder identified in the inspected pages",
+      "reuse_permission": "Cannot be established",
+      "audit_status": "LICENSE_UNVERIFIED",
+      "evidence": [
+        "Page 1 presents the title C Language Questions and Answers and says it contains 100+ C language Q&A.",
+        "Pages 2 onward repeat the www.cpp-progams.blogspot.com footer.",
+        "PDF metadata contains only Nitro Pro creator and modification date; it does not identify an author or publisher.",
+        "A string extracted from the PDF points to http://www.freejobalert.com/clanguage-, but the document does not establish it as the authoritative original source."
+      ],
+      "unresolved_questions": [
+        "The author and publisher are not identified.",
+        "The publication date is unknown.",
+        "The footer domain contains the apparent misspelling cpp-progams and is not sufficient evidence of a license.",
+        "Manual verification of the original host and its terms is required."
+      ]
+    }
+  ]
+}

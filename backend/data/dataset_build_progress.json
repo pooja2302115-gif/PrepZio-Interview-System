@@ -1,0 +1,197 @@
+{
+  "task": "PrepZio C and C++ replacement source and first extraction",
+  "updated_at": "2026-12-06T08:00:00Z",
+  "c": {
+    "status": "incomplete",
+    "source_discovery_status": "complete",
+    "final_verification_status": "complete",
+    "approved_source_count": 1,
+    "needs_manual_review_source_count": 1,
+    "rejected_source_count": 0,
+    "extracted_record_count": 27,
+    "difficulty_counts": {
+      "beginner": 23,
+      "intermediate": 4,
+      "advanced": 0
+    },
+    "review_counts": {
+      "approved": 1,
+      "needs_review": 23,
+      "rejected": 3
+    },
+    "duplicate_count": 0,
+    "code_validation": {
+      "syntax_valid": 7,
+      "syntax_invalid": 0,
+      "not_applicable": 20,
+      "not_compiled": 0
+    },
+    "saved_files": [
+      "backend/data/audit/c/source_approval.json",
+      "backend/data/audit/c/source_candidates.json",
+      "backend/data/audit/c/first_batch_review.jsonl",
+      "backend/data/processed/c/extracted.jsonl"
+    ],
+    "remaining_work": "Only c_020 passed record-level technical review. Reclassified three incorrect or corrupted records as rejected and two ambiguous records plus 21 unverified records as needs-review. Expand only with licensed and verified Q&A."
+  },
+  "cpp": {
+    "status": "incomplete",
+    "source_discovery_status": "complete",
+    "final_verification_status": "complete",
+    "technical_review_status": "complete",
+    "technical_review_updated_at": "2026-12-06T08:05:43Z",
+    "approved_source_count": 1,
+    "needs_manual_review_source_count": 1,
+    "rejected_source_count": 0,
+    "extracted_record_count": 4,
+    "difficulty_counts": {
+      "beginner": 0,
+      "intermediate": 2,
+      "advanced": 2
+    },
+    "review_counts": {
+      "approved": 3,
+      "needs_review": 1,
+      "rejected": 0
+    },
+    "duplicate_count": 0,
+    "code_validation": {
+      "approved_compiled_and_executed": 1,
+      "compiled_with_edge_case_failure": 1,
+      "conceptual_not_applicable": 2,
+      "syntax_valid": 1,
+      "syntax_invalid": 0,
+      "not_applicable": 2,
+      "not_compiled": 1
+    },
+    "saved_files": [
+      "backend/data/audit/cpp/source_approval.json",
+      "backend/data/audit/cpp/source_candidates.json",
+      "backend/data/audit/cpp/first_batch_review.jsonl",
+      "backend/data/processed/cpp/extracted.jsonl"
+    ],
+    "remaining_work": "Compile or technically validate C++ answer code, add 400 Beginner, 400 Intermediate and 400 Advanced records, and complete manual review of TheAlgorithms/C-Plus-Plus."
+  },
+  "restrictions": {
+    "training_started": false,
+    "synthetic_questions_generated": false,
+    "rejected_sources_extracted": false,
+    "needs_manual_review_sources_extracted": false,
+    "original_pdf_files_modified": false,
+    "original_corpus_files_modified": false
+  },
+  "final_23_subject_collection": {
+    "status": "consolidated_target_incomplete",
+    "updated_at": "2026-12-06T16:10:00Z",
+    "subjects": 23,
+    "consolidated_files_created": 23,
+    "training_started": false,
+    "processing_ready": true,
+    "training_ready": false,
+    "target_met_subject_count": 1,
+    "below_400_subject_count": 22,
+    "approved_written_total": 617,
+    "needs_review_total": 81,
+    "rejected_total": 17,
+    "approved_not_selected_total": 334,
+    "validation": {
+      "exact_direct_child_jsonl_count": 23,
+      "all_lines_valid_json": true,
+      "required_schema_fields_present": true,
+      "subject_and_difficulty_values_valid": true,
+      "exact_duplicate_pairs_in_output": 0,
+      "conflicting_question_answer_pairs_in_output": 0,
+      "original_record_ids_preserved": true,
+      "source_attribution_preserved": true
+    },
+    "source_and_license_verification": {
+      "verified_sources_used": {
+        "python": ["CC0-1.0"],
+        "java": ["MIT"],
+        "c": ["MIT"],
+        "cpp": ["MIT"],
+        "dsa": ["MIT"]
+      },
+      "c_and_cpp_unused_material": "All-rights-reserved PDFs and license-unverified PDFs were excluded.",
+      "remaining_subjects": "No approved, record-level source/license-verified Q&A corpus was available; no records imported.",
+      "fullstack_chunks": "The 847 Full-Stack corpus chunks were not used as approved Q&A."
+    },
+    "quality_flags": {
+      "c": {
+        "approved": ["c_020"],
+        "needs_review": ["c_005", "c_026"],
+        "rejected": ["c_006", "c_025", "c_027"],
+        "reasons": "c_005 omits 2 from the primes below 100; c_006 labels 1 as prime; c_025 answer is corrupted and includes an unrelated question; c_026 is ambiguous; c_027 uses unsupported age rules and treats age 0 as eligible. Other 21 records remain unverified."
+      },
+      "cpp": {
+        "needs_review": ["cpp_001"],
+        "reason": "The power-series answer has a reproducible large-input integer-overflow failure."
+      },
+      "java": {
+        "needs_review": 28,
+        "rejected": 13,
+        "reasons": "Review flags include JDK-version-sensitive HashMap/ConcurrentHashMap details, performance claims, and untranslated Hindi-English material; rejected items are Git content in the Java corpus."
+      },
+      "python": {
+        "needs_review": 27,
+        "reasons": "Existing audit identified incomplete or invalid Python code examples."
+      },
+      "dsa": {
+        "needs_review": 2,
+        "reasons": "Existing audit identified an undefined temporary in a BST conversion and unverified merge edge cases."
+      },
+      "duplicate_review": "No exact duplicates remain in consolidated files. Existing Java alternative-answer pairs were retained as distinct records after review."
+    },
+    "subjects_detail": {
+      "python": {"approved": 14, "needs_review": 27, "rejected": 1, "difficulty": {"Beginner": 9, "Intermediate": 4, "Advanced": 1}},
+      "java": {"approved": 565, "approved_available": 899, "approved_not_selected": 334, "needs_review": 28, "rejected": 13, "difficulty": {"Beginner": 200, "Intermediate": 200, "Advanced": 165}},
+      "c": {"approved": 1, "needs_review": 23, "rejected": 3, "difficulty": {"Beginner": 1}},
+      "cpp": {"approved": 3, "needs_review": 1, "rejected": 0, "difficulty": {"Intermediate": 1, "Advanced": 2}},
+      "oops": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "dsa": {"approved": 34, "needs_review": 2, "rejected": 0, "difficulty": {"Beginner": 30, "Intermediate": 4}},
+      "dbms": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "operating_system": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "networking": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "ai": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "ml": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "blockchain": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "data_analytics": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "cloud": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "html": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "css": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "react": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "javascript": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "frameworks": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "git": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "fullstack": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "data_engineering": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}},
+      "software_engineering": {"approved": 0, "needs_review": 0, "rejected": 0, "difficulty": {}}
+    },
+    "files": [
+      "backend/data/raw/python.jsonl",
+      "backend/data/raw/java.jsonl",
+      "backend/data/raw/c.jsonl",
+      "backend/data/raw/cpp.jsonl",
+      "backend/data/raw/oops.jsonl",
+      "backend/data/raw/dsa.jsonl",
+      "backend/data/raw/dbms.jsonl",
+      "backend/data/raw/operating_system.jsonl",
+      "backend/data/raw/networking.jsonl",
+      "backend/data/raw/ai.jsonl",
+      "backend/data/raw/ml.jsonl",
+      "backend/data/raw/blockchain.jsonl",
+      "backend/data/raw/data_analytics.jsonl",
+      "backend/data/raw/cloud.jsonl",
+      "backend/data/raw/html.jsonl",
+      "backend/data/raw/css.jsonl",
+      "backend/data/raw/react.jsonl",
+      "backend/data/raw/javascript.jsonl",
+      "backend/data/raw/frameworks.jsonl",
+      "backend/data/raw/git.jsonl",
+      "backend/data/raw/fullstack.jsonl",
+      "backend/data/raw/data_engineering.jsonl",
+      "backend/data/raw/software_engineering.jsonl"
+    ],
+    "remaining_work": "Collect and license-verify additional genuine Q&A, then technically review flagged material. Do not start training until each subject meets target and has quality-approved records."
+  }
+}

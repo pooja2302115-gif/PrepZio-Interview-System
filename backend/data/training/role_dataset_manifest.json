@@ -1,0 +1,70 @@
+{
+  "status": "PREPARED_FROM_AUDIT_APPROVED_RECORDS",
+  "role_datasets": {
+    "python_developer": {
+      "file": "backend/data/training/python_developer.jsonl",
+      "records": 43,
+      "by_role_subject": {
+        "DSA": 29,
+        "OOPS": 2,
+        "Python": 12
+      },
+      "by_difficulty": {
+        "Advanced": 1,
+        "Beginner": 38,
+        "Intermediate": 4
+      },
+      "duplicate_question_records": 0
+    },
+    "java_developer": {
+      "file": "backend/data/training/java_developer.jsonl",
+      "records": 901,
+      "by_role_subject": {
+        "DBMS": 21,
+        "DSA": 2,
+        "Java": 863,
+        "OOPS": 15
+      },
+      "by_difficulty": {
+        "Advanced": 165,
+        "Beginner": 486,
+        "Intermediate": 250
+      },
+      "duplicate_question_records": 0
+    },
+    "full_stack_developer": {
+      "file": "backend/data/training/full_stack_developer.jsonl",
+      "records": 68,
+      "by_role_subject": {
+        "Backend": 56,
+        "DBMS": 12
+      },
+      "by_difficulty": {
+        "Advanced": 4,
+        "Beginner": 52,
+        "Intermediate": 12
+      },
+      "duplicate_question_records": 0
+    }
+  },
+  "excluded_subjects_without_approved_qa": [
+    "DBMS for Python",
+    "HTML",
+    "CSS",
+    "JavaScript",
+    "React"
+  ],
+  "fullstack_corpus": {
+    "source_chunks": 847,
+    "indexed_metadata_records": 847,
+    "retrieval_eligible_records": 0,
+    "pending_question_candidates": 0,
+    "note": "Corpus text is not copied into the index or used for retrieval because one source is explicitly all-rights-reserved and the other has no verified license.",
+    "source_statuses": {
+      "LICENSE_UNVERIFIED": 68,
+      "PROHIBITED": 779
+    },
+    "knowledge_index": "backend/data/training/full_stack_knowledge_index.jsonl",
+    "question_candidates": "backend/data/training/full_stack_question_candidates.jsonl"
+  }
+}

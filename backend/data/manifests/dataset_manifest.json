@@ -1,0 +1,1881 @@
+{
+  "status": "INVENTORIED_WITH_AUDIT_RECONCILIATION",
+  "raw_directory": "backend/data/raw",
+  "raw_jsonl_file_count": 23,
+  "raw_record_count": 617,
+  "raw_tree_jsonl_file_count": 28,
+  "raw_tree_jsonl_record_count": 837,
+  "raw_approved_count": 617,
+  "audit_pool_counts": {
+    "approved": 956,
+    "needs_review": 79,
+    "rejected": 13,
+    "unverified": 0
+  },
+  "approved_audit_records_not_in_raw": 339,
+  "approval_method": "Match raw record IDs to subject audit/validation files. C/C++ records require an approved first-batch review and passing technical review.",
+  "license_method": "Summarize existing local source and license audit files; do not infer permission from a public URL or empty audit.",
+  "training_splits": {
+    "manifest": "backend/data/training/approved_qa_splits/manifest.json",
+    "counts": {
+      "train": 491,
+      "validation": 64,
+      "test": 62
+    },
+    "scope": "617 approved records present in top-level raw JSONL files"
+  },
+  "role_datasets": {
+    "python_developer": {
+      "file": "backend/data/training/python_developer.jsonl",
+      "records": 43,
+      "by_role_subject": {
+        "DSA": 29,
+        "OOPS": 2,
+        "Python": 12
+      },
+      "by_difficulty": {
+        "Advanced": 1,
+        "Beginner": 38,
+        "Intermediate": 4
+      },
+      "duplicate_question_records": 0
+    },
+    "java_developer": {
+      "file": "backend/data/training/java_developer.jsonl",
+      "records": 901,
+      "by_role_subject": {
+        "DBMS": 21,
+        "DSA": 2,
+        "Java": 863,
+        "OOPS": 15
+      },
+      "by_difficulty": {
+        "Advanced": 165,
+        "Beginner": 486,
+        "Intermediate": 250
+      },
+      "duplicate_question_records": 0
+    },
+    "full_stack_developer": {
+      "file": "backend/data/training/full_stack_developer.jsonl",
+      "records": 68,
+      "by_role_subject": {
+        "Backend": 56,
+        "DBMS": 12
+      },
+      "by_difficulty": {
+        "Advanced": 4,
+        "Beginner": 52,
+        "Intermediate": 12
+      },
+      "duplicate_question_records": 0
+    }
+  },
+  "processed_corpus_artifacts": [
+    {
+      "file": "backend/data/processed/books/dsa/an_open_guide_dsa.jsonl",
+      "record_count": 88,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "An-Open-Guide-to-Data-Structures-and-Algorithms-1743008128.pdf"
+      ],
+      "source_urls": [
+        "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/"
+      ],
+      "claimed_licenses": [
+        "CC BY 4.0"
+      ],
+      "license_status": "NEEDS_MANUAL_REVIEW",
+      "source_status_counts": {
+        "NEEDS_MANUAL_REVIEW": 88
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/books/dsa/an_open_guide_dsa_clean.jsonl",
+      "record_count": 86,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/"
+      ],
+      "source_urls": [
+        "https://pressbooks.palni.org/anopenguidetodatastructuresandalgorithms/"
+      ],
+      "claimed_licenses": [
+        "CC BY 4.0, except where otherwise noted"
+      ],
+      "license_status": "NEEDS_MANUAL_REVIEW",
+      "source_status_counts": {
+        "NEEDS_MANUAL_REVIEW": 86
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_aiml_corpus.jsonl",
+      "record_count": 582,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "Artificial Intelligence, Machine Learning, and Deep Learning.pdf",
+        "ai-interview-questions-intellipaat.pdf",
+        "ml.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 582
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_blockchain_corpus.jsonl",
+      "record_count": 94,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "Blockchain_book.pdf",
+        "blockchain-technology-viva-questions.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 94
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_c_corpus.jsonl",
+      "record_count": 464,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "C Programming.pdf",
+        "C question and answer.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "PROHIBITED",
+      "source_status_counts": {
+        "PROHIBITED": 464
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_cpp_corpus.jsonl",
+      "record_count": 41,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "c++.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 41
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_dbms_corpus.jsonl",
+      "record_count": 375,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "100 DBMS Interview Questions .pdf",
+        "DATABASE MANAGEMENT SYSTEMS.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 375
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_fullstack_corpus.jsonl",
+      "record_count": 847,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "The-Full-Stack-Developer.pdf",
+        "fullstack.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "MIXED_PROHIBITED_AND_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 68,
+        "PROHIBITED": 779
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_java_corpus.jsonl",
+      "record_count": 2553,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "Java-Interview-Questions.pdf",
+        "javabook.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 2553
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_oop_corpus.jsonl",
+      "record_count": 54,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "OOPConcepts.pdf",
+        "OOPS  Interview Questions.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 54
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_oscn_corpus.jsonl",
+      "record_count": 41,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "Networking-Interview-Questions-PDF.pdf",
+        "Operating System Interview Question.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 41
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_python_corpus.jsonl",
+      "record_count": 203,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "Python Programming.pdf",
+        "python-interview-questions.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 203
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    },
+    {
+      "file": "backend/data/processed/subjects/prepzio_se_corpus.jsonl",
+      "record_count": 1334,
+      "record_kind": "text_corpus_chunks_not_QA",
+      "source_files": [
+        "software engineering.pdf"
+      ],
+      "source_urls": [],
+      "claimed_licenses": [],
+      "license_status": "LICENSE_UNVERIFIED",
+      "source_status_counts": {
+        "LICENSE_UNVERIFIED": 1334
+      },
+      "training_eligible": false,
+      "retrieval_eligible": false
+    }
+  ],
+  "nested_raw_batch_inventory": {
+    "directory": "backend/data/raw/subjects/batches",
+    "files": [
+      {
+        "file": "backend/data/raw/subjects/batches/python_001.jsonl",
+        "record_count": 30
+      },
+      {
+        "file": "backend/data/raw/subjects/batches/python_002.jsonl",
+        "record_count": 30
+      },
+      {
+        "file": "backend/data/raw/subjects/batches/python_003.jsonl",
+        "record_count": 30
+      },
+      {
+        "file": "backend/data/raw/subjects/batches/python_004.jsonl",
+        "record_count": 30
+      },
+      {
+        "file": "backend/data/raw/subjects/batches/python_005.jsonl",
+        "record_count": 100
+      }
+    ],
+    "file_count": 5,
+    "record_count": 220,
+    "records_with_source_url": 0,
+    "records_with_license": 0,
+    "records_with_audit_status": 0,
+    "records_matching_python_audit_ids": 0,
+    "source_labels": {
+      "MISSING": 30,
+      "PrepZio Original": 190
+    },
+    "review_file": "backend/data/audit/python_batch_review.jsonl",
+    "reviewed_record_count": 220,
+    "review_ids_match_batch_ids": true,
+    "decision_counts": {
+      "NEEDS_REVIEW": 220
+    },
+    "near_duplicate_pairs": [
+      [
+        "python_000026",
+        "python_000192"
+      ],
+      [
+        "python_000042",
+        "python_000132"
+      ]
+    ],
+    "training_eligible": false,
+    "eligibility_reason": "These batch IDs do not match the Python audit pools, and the records lack source URLs, licenses, and audit decisions."
+  },
+  "archived_dataset_inventory": [
+    {
+      "file": "backend/data/archive/old_dsa/prepzio_dsa_corpus.jsonl",
+      "record_count": 471,
+      "record_kind": "archived_text_chunks_not_QA",
+      "has_source_url": false,
+      "has_license": false,
+      "has_audit_status": false,
+      "training_eligible": false
+    }
+  ],
+  "java_additional_reconciliation": {
+    "source_url": "https://github.com/ashudhanda/java-interview-questions",
+    "license": "MIT",
+    "attribution": "MIT License, Copyright (c) 2026 Ashu Dhanda",
+    "raw_java_record_count": 565,
+    "approved_audit_record_count": 899,
+    "additional_approved_record_count": 334,
+    "additional_record_ids_unique": true,
+    "additional_records_with_required_provenance": 334,
+    "unique_cited_source_file_count": 68,
+    "cited_source_files_present": 334,
+    "question_text_matches_cited_source": 334,
+    "answer_text_matches_cited_source": 334,
+    "exact_question_duplicates_with_top_level_raw": 0,
+    "question_jaccard_threshold": 0.9,
+    "near_duplicate_pairs_with_top_level_raw": 0,
+    "near_duplicate_pairs_within_additions": 0,
+    "consolidation_status_counts": {
+      "APPROVED_FOR_CONSOLIDATION": 332,
+      "NEEDS_REVIEW": 2
+    },
+    "consolidation_eligible_record_ids": [
+      "java_00862300e5fe",
+      "java_008cbf666995",
+      "java_024dc4cb3f24",
+      "java_02e167e6d95a",
+      "java_047a6bf66eea",
+      "java_04dc36ee3860",
+      "java_04fe144ca167",
+      "java_052b237df682",
+      "java_0577677326b5",
+      "java_05a14f1a600e",
+      "java_05a5e07960fd",
+      "java_05c41803d6bd",
+      "java_05f40c58e69a",
+      "java_06ef422a456b",
+      "java_086b6991b6d7",
+      "java_0881e45a6551",
+      "java_088b7fb1726f",
+      "java_094cb62f7da1",
+      "java_0963b194eb67",
+      "java_098b88496e2b",
+      "java_0aa07a8c50a5",
+      "java_0c801fb7a43b",
+      "java_0dd846e72326",
+      "java_0ea5e08b22be",
+      "java_0eaba0ff4ec3",
+      "java_0f4037f369d5",
+      "java_1022f12463e6",
+      "java_1045f9b8b7b5",
+      "java_10fe95613fb4",
+      "java_1203386b5675",
+      "java_131757c97e32",
+      "java_16054dc6f126",
+      "java_16464c1ee235",
+      "java_166ab8e61e41",
+      "java_1b2b26cc6bc2",
+      "java_1b69c1d81be7",
+      "java_1d12ba404409",
+      "java_1d2fcd266e03",
+      "java_1d66d75cdc0b",
+      "java_1da83b6094b1",
+      "java_1fbcbf2eedac",
+      "java_1fc919e45684",
+      "java_20a0e267cd84",
+      "java_22866d91e84f",
+      "java_22afeb9ea9ee",
+      "java_23a0ea86e007",
+      "java_2400588aebef",
+      "java_2442b25ae709",
+      "java_24e0eee06a24",
+      "java_262ec14e0548",
+      "java_26e2e79ff4d8",
+      "java_272393b845e7",
+      "java_27d97a60b115",
+      "java_27fed1d942d0",
+      "java_2b16c1921a5a",
+      "java_2bd73a2a43c8",
+      "java_2c5ca0db9b9f",
+      "java_2d295ce5afda",
+      "java_2e1bab57b879",
+      "java_2f8781930c0d",
+      "java_2f88d99a3012",
+      "java_2fb047910cbf",
+      "java_307cc2538184",
+      "java_33dc300039f3",
+      "java_35cdc6c86c62",
+      "java_36beb3342ffc",
+      "java_36d70146c690",
+      "java_375a60fd6b48",
+      "java_378704a6b94e",
+      "java_38bd5504b76d",
+      "java_39fe8bd90fc6",
+      "java_3c60c5a395fb",
+      "java_3cbbc8db858e",
+      "java_3e1d6df8d6e9",
+      "java_409b67f56199",
+      "java_413c70c89cb7",
+      "java_414a5d198736",
+      "java_443ee35fbb56",
+      "java_44521f2a847f",
+      "java_452c39f7f7ed",
+      "java_458f9fdaf692",
+      "java_47394ce1ef8d",
+      "java_47a38849b6ae",
+      "java_48f51db9c947",
+      "java_491591c1a228",
+      "java_4962355a68fe",
+      "java_49eb96e14998",
+      "java_49ebc2dbd3ff",
+      "java_4a26cc9ab783",
+      "java_4a467014deb6",
+      "java_4b820401eaeb",
+      "java_4b908a8992b4",
+      "java_4c1773ced366",
+      "java_4c41cd90169a",
+      "java_4da09447f091",
+      "java_505f980d987f",
+      "java_509992cfb4bb",
+      "java_50a7cea6a23f",
+      "java_5191f7104615",
+      "java_53748b3a6bb2",
+      "java_54a8b38aa903",
+      "java_54ca622e291d",
+      "java_56715b239acc",
+      "java_56f9c00b2059",
+      "java_574de7f2613b",
+      "java_57996bcf4a19",
+      "java_57cfa12a9653",
+      "java_59fb97a43a19",
+      "java_5a4bfe0b9005",
+      "java_5c124fc0c16a",
+      "java_5c32b3a5007b",
+      "java_5c94a157d835",
+      "java_5d65900e0191",
+      "java_5fee33bc65a5",
+      "java_60b23dcf77a0",
+      "java_6441d27d9b19",
+      "java_6452bb2af26b",
+      "java_64c43502b628",
+      "java_64c812b8ac3d",
+      "java_64ff10f1d733",
+      "java_656923d235b2",
+      "java_66f65f649a21",
+      "java_678c9d4f6a53",
+      "java_67c64b70f428",
+      "java_67efbe4ffbd2",
+      "java_6806e56b7f31",
+      "java_683ea837e56a",
+      "java_6857bb12adbc",
+      "java_6998f798f78a",
+      "java_69ac7da12122",
+      "java_69fb981a7387",
+      "java_6aea9c2acc14",
+      "java_6b7ad040c901",
+      "java_6bdf49634bfb",
+      "java_6c017bd5db18",
+      "java_6cbb7b8e897a",
+      "java_6d98992045b5",
+      "java_6e011c0da602",
+      "java_6f3c8af2ad68",
+      "java_704f22200ab8",
+      "java_70cd40219581",
+      "java_713c121310e9",
+      "java_715a5940e038",
+      "java_719425b8727f",
+      "java_732889ff6a15",
+      "java_73bf11444653",
+      "java_74df700450b7",
+      "java_755a5166e293",
+      "java_7601c500806c",
+      "java_76176f96a71b",
+      "java_77e1ce4ef65a",
+      "java_78194688e0e6",
+      "java_78974e9c7c6b",
+      "java_78c97518e7d5",
+      "java_795952f8baa6",
+      "java_79dfac090d40",
+      "java_7adc9014cd08",
+      "java_7ca8997d5368",
+      "java_7d78c9dd1ded",
+      "java_7d822ac91f40",
+      "java_7dbde7b173c5",
+      "java_7e49b81afc89",
+      "java_7f7bd4d2b9a6",
+      "java_7fec31785b7a",
+      "java_80be9b284a8c",
+      "java_80d76009871f",
+      "java_8133cc7a4c4d",
+      "java_814e6ed9870c",
+      "java_81705adab474",
+      "java_83ee279b539b",
+      "java_84075613c57d",
+      "java_8471998e5fe9",
+      "java_84e9b2e6475d",
+      "java_851e68f1620a",
+      "java_874bec2f0dc2",
+      "java_88e7938b4033",
+      "java_89cc246ffa84",
+      "java_89d0c967674d",
+      "java_8b2aed98582f",
+      "java_8cb46fa630ac",
+      "java_8cff1f365be6",
+      "java_8e188b5dbe14",
+      "java_8e2bd4cef6f8",
+      "java_8e6160847963",
+      "java_8fbea24ce36a",
+      "java_8fd0691f8efd",
+      "java_910a5b2385fb",
+      "java_92d7250d0091",
+      "java_9385c85dd93c",
+      "java_93d26226fcb1",
+      "java_94216a0747fc",
+      "java_952c492938da",
+      "java_967329e36dfd",
+      "java_970670271d47",
+      "java_97827259a086",
+      "java_97a5fc4e8a45",
+      "java_9838253e9468",
+      "java_9be183b6395f",
+      "java_9d6b66b799a6",
+      "java_9df0954c5912",
+      "java_9e914a97adb5",
+      "java_9ee14639a73c",
+      "java_a0080211877f",
+      "java_a0a8cdfc6907",
+      "java_a12e4147c1b5",
+      "java_a1353016b1b6",
+      "java_a1b0c8c6701b",
+      "java_a1baf13b6c88",
+      "java_a1dfe270967f",
+      "java_a236ccb05667",
+      "java_a23e60d1cc33",
+      "java_a32b31b0e015",
+      "java_a34e85947e9b",
+      "java_a40cf094e38e",
+      "java_a47b42df4299",
+      "java_a4977ed76c49",
+      "java_a958a8d11d59",
+      "java_aa240ba64539",
+      "java_aa47e294130e",
+      "java_ab35e5c50130",
+      "java_abf27fe6104e",
+      "java_ac4f657a5d63",
+      "java_ac8e32fb10f7",
+      "java_ad23d7ee4cef",
+      "java_ad5f6cebd308",
+      "java_b0b8e293143e",
+      "java_b11574c6f2c3",
+      "java_b2a6d222e12a",
+      "java_b37d061b4b26",
+      "java_b3f084b42991",
+      "java_b4b3763ca950",
+      "java_b795aded21c9",
+      "java_b859016c60ee",
+      "java_b85b8f567404",
+      "java_b92485ce1484",
+      "java_b988c10c5023",
+      "java_b9aee72b5f7f",
+      "java_bc4e5a0f292e",
+      "java_bce5906a9995",
+      "java_bdb50b06ba2a",
+      "java_bdb68c7ec02e",
+      "java_be15de4fbbd9",
+      "java_bee50afb1b22",
+      "java_bfd5f3c6b5e3",
+      "java_c049cb5789d4",
+      "java_c0b5626e8470",
+      "java_c0c52369e078",
+      "java_c0fd9e8cb83f",
+      "java_c1468e6b369f",
+      "java_c1a99367d0d7",
+      "java_c37fef605b8a",
+      "java_c38686ba49d7",
+      "java_c41a627ba7e9",
+      "java_c46c4ece43fc",
+      "java_c5e706828f78",
+      "java_c676e3226ce0",
+      "java_c6aaf44834a2",
+      "java_c6bc5b291b94",
+      "java_c6d71c7711ef",
+      "java_c74700198c00",
+      "java_ca352282b362",
+      "java_cac56772843f",
+      "java_cb4eb00a6118",
+      "java_cb7614cdf80a",
+      "java_cbfc6ba9f0d2",
+      "java_cc98dccc20b7",
+      "java_cd1b15eb0d6a",
+      "java_ce3d85bad0e3",
+      "java_ce57b9f19d41",
+      "java_d0aff36b3cdc",
+      "java_d121358c8de1",
+      "java_d13b9ff46eea",
+      "java_d1a19f18f69e",
+      "java_d21c71bd17c6",
+      "java_d2c35c6e3761",
+      "java_d3966d88a9ae",
+      "java_d4e8e89b9aea",
+      "java_d522eb59d61b",
+      "java_d58d446cd075",
+      "java_d60919f7364f",
+      "java_d62cc2c071ea",
+      "java_d654650ab504",
+      "java_d6a85fc5de26",
+      "java_d85381d88fa0",
+      "java_d8a371bdb032",
+      "java_d8ca5756c417",
+      "java_d9fed12378e0",
+      "java_da6bd319dbcd",
+      "java_daf9c58b4627",
+      "java_db1806fb1ddd",
+      "java_dc3aacb15ba6",
+      "java_dc8071f39cc1",
+      "java_dcb80902c06c",
+      "java_dcdf66512bb4",
+      "java_de1d5f56809d",
+      "java_de4d33900837",
+      "java_df37bebec108",
+      "java_dfe25a36a529",
+      "java_e011c08dba83",
+      "java_e2282fca21a1",
+      "java_e289cb7f8eae",
+      "java_e54752b245b1",
+      "java_e6646de7ca2d",
+      "java_e78c959c6578",
+      "java_e8900ed59d87",
+      "java_ea46ebfa1eec",
+      "java_ea4fa49bf945",
+      "java_ea55c6bc7475",
+      "java_eadc06923f06",
+      "java_eb66df53d0cc",
+      "java_ebfb24fa457b",
+      "java_ec661d8fdc71",
+      "java_ec91f2108e31",
+      "java_ed9967436b0c",
+      "java_efdda3a2fad9",
+      "java_efe2d5450368",
+      "java_eff060fff761",
+      "java_f13ee1f45090",
+      "java_f2bda13e78f5",
+      "java_f3a007d8a0ce",
+      "java_f3b4206b2019",
+      "java_f429aece21be",
+      "java_f445aa105b68",
+      "java_f4c9b19bd2f7",
+      "java_f7c8ce305dc8",
+      "java_f7d5f0ab4bde",
+      "java_fbd8221e5104",
+      "java_fbe80ead0840",
+      "java_fcc83b1e7d41",
+      "java_fcd444d8d6b1",
+      "java_fd464167a1ed",
+      "java_fd867a582ee5"
+    ],
+    "consolidation_review_file": "backend/data/audit/java_additional_consolidation_review.jsonl",
+    "held_record_ids": [
+      "java_0f048870f8a4",
+      "java_ff3ee659270c"
+    ],
+    "existing_audit_decisions_preserved": true,
+    "training_eligible": false,
+    "note": "Eligible means suitable for a separate, provenance-preserving consolidated Q&A view; it does not change source audit decisions or start training."
+  },
+  "quality_report_reconciliation": [
+    {
+      "subject": "dsa",
+      "final_report": "backend/data/manifests/dsa_final_report.json",
+      "reported_status": "NOT SATISFIED",
+      "reported_extracted": 36,
+      "reported_deduplicated": 36,
+      "reported_approved_primary": 36,
+      "reported_needs_review": 0,
+      "reported_rejected": 0,
+      "audit_pool_approved": 34,
+      "audit_pool_needs_review": 2,
+      "audit_pool_rejected": 0,
+      "approval_count_matches_audit_pool": false,
+      "validation_report": "backend/data/manifests/dsa_validation_report.json",
+      "technical_accuracy_status": "NOT_FULLY_AUTOMATED",
+      "duplicate_status": "PASS"
+    },
+    {
+      "subject": "java",
+      "final_report": "backend/data/manifests/java_final_report.json",
+      "reported_status": "NOT SATISFIED",
+      "reported_extracted": 974,
+      "reported_deduplicated": 940,
+      "reported_approved_primary": 940,
+      "reported_needs_review": 0,
+      "reported_rejected": 0,
+      "audit_pool_approved": 899,
+      "audit_pool_needs_review": 28,
+      "audit_pool_rejected": 13,
+      "approval_count_matches_audit_pool": false,
+      "validation_report": "backend/data/manifests/java_validation_report.json",
+      "technical_accuracy_status": "NOT_FULLY_AUTOMATED",
+      "duplicate_status": "NEEDS_REVIEW"
+    },
+    {
+      "subject": "python",
+      "final_report": "backend/data/manifests/python_final_report.json",
+      "reported_status": "NOT SATISFIED",
+      "reported_extracted": 42,
+      "reported_deduplicated": 42,
+      "reported_approved_primary": 41,
+      "reported_needs_review": 0,
+      "reported_rejected": 1,
+      "audit_pool_approved": 14,
+      "audit_pool_needs_review": 27,
+      "audit_pool_rejected": 0,
+      "approval_count_matches_audit_pool": false,
+      "validation_report": "backend/data/manifests/python_validation_report.json",
+      "technical_accuracy_status": "NOT_FULLY_AUTOMATED",
+      "duplicate_status": "PASS"
+    }
+  ],
+  "subjects": [
+    {
+      "subject": "ai",
+      "raw_file": "backend/data/raw/ai.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "blockchain",
+      "raw_file": "backend/data/raw/blockchain.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "c",
+      "raw_file": "backend/data/raw/c.jsonl",
+      "raw_record_count": 1,
+      "difficulty_counts": {
+        "Beginner": 1
+      },
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 27,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 1,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 6,
+        "needs_review": 21,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 5,
+      "training_split_counts": {
+        "test": 0,
+        "train": 1,
+        "validation": 0
+      },
+      "license_status": "MIXED",
+      "license_evidence": [
+        {
+          "evidence_file": "backend/data/manifests/c_sources.json",
+          "source_id": null,
+          "name": "C Programming.pdf",
+          "url": "http://www.courseptr.com",
+          "license": "All rights reserved; no explicit reuse license",
+          "attribution": "Michael Vine; Thomson Course Technology PTR",
+          "status": "unverified",
+          "reported_status": null
+        },
+        {
+          "evidence_file": "backend/data/manifests/c_sources.json",
+          "source_id": null,
+          "name": "C question and answer.pdf",
+          "url": "http://www.freejobalert.com/clanguage-",
+          "license": "Unknown; no explicit license found",
+          "attribution": "Page headers identify www.cpp-progams.blogspot.com",
+          "status": "unverified",
+          "reported_status": null
+        },
+        {
+          "evidence_file": "backend/data/manifests/c_license_audit.json",
+          "source_id": null,
+          "name": "C Programming.pdf",
+          "url": null,
+          "license": "All rights reserved; written permission required",
+          "attribution": null,
+          "status": "rejected",
+          "reported_status": "PROHIBITED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/c_license_audit.json",
+          "source_id": null,
+          "name": "C question and answer.pdf",
+          "url": null,
+          "license": "LICENSE_UNVERIFIED",
+          "attribution": null,
+          "status": "needs_review",
+          "reported_status": "LICENSE_UNVERIFIED"
+        },
+        {
+          "evidence_file": "backend/data/audit/c/source_approval.json",
+          "source_id": "C-CAND-001",
+          "name": "mrkem598/C-interview-q-a",
+          "url": "https://github.com/mrkem598/C-interview-q-a",
+          "license": "MIT License",
+          "attribution": "Retain the MIT copyright notice and permission notice.",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/audit/c/source_approval.json",
+          "source_id": "C-CAND-002",
+          "name": "ThusharaX/C-programming",
+          "url": "https://github.com/ThusharaX/C-programming",
+          "license": "MIT License",
+          "attribution": "Retain the MIT copyright notice and permission notice.",
+          "status": "needs_review",
+          "reported_status": "NEEDS_MANUAL_REVIEW"
+        }
+      ],
+      "processing_status": "APPROVED_RAW_RECORDS_SPLIT_PARTIAL_COVERAGE"
+    },
+    {
+      "subject": "cloud",
+      "raw_file": "backend/data/raw/cloud.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "cpp",
+      "raw_file": "backend/data/raw/cpp.jsonl",
+      "raw_record_count": 3,
+      "difficulty_counts": {
+        "Advanced": 2,
+        "Intermediate": 1
+      },
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 4,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 3,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 3,
+        "needs_review": 1,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 1,
+        "train": 1,
+        "validation": 1
+      },
+      "license_status": "MIXED",
+      "license_evidence": [
+        {
+          "evidence_file": "backend/data/manifests/cpp_sources.json",
+          "source_id": null,
+          "name": "C++ (1).pdf",
+          "url": "http://www.jbpub.com",
+          "license": "All rights reserved; written permission required",
+          "attribution": "Ulla Kirch-Prinz and Peter Prinz; Jones and Bartlett Publishers, Inc.",
+          "status": "unverified",
+          "reported_status": null
+        },
+        {
+          "evidence_file": "backend/data/manifests/cpp_sources.json",
+          "source_id": null,
+          "name": "c++.pdf",
+          "url": "http://www.iies.in",
+          "license": "Unknown; no explicit license found",
+          "attribution": "Headers identify IIES and the PDF metadata identifies PRITHVI RAJ",
+          "status": "unverified",
+          "reported_status": null
+        },
+        {
+          "evidence_file": "backend/data/manifests/cpp_license_audit.json",
+          "source_id": null,
+          "name": "C++ (1).pdf",
+          "url": null,
+          "license": "All rights reserved; written permission required",
+          "attribution": null,
+          "status": "rejected",
+          "reported_status": "PROHIBITED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/cpp_license_audit.json",
+          "source_id": null,
+          "name": "c++.pdf",
+          "url": null,
+          "license": "LICENSE_UNVERIFIED",
+          "attribution": null,
+          "status": "needs_review",
+          "reported_status": "LICENSE_UNVERIFIED"
+        },
+        {
+          "evidence_file": "backend/data/audit/cpp/source_approval.json",
+          "source_id": "CPP-CAND-002",
+          "name": "SashaNullptr/CPP-Interview-Questions",
+          "url": "https://github.com/SashaNullptr/CPP-Interview-Questions",
+          "license": "MIT License",
+          "attribution": "Retain the MIT copyright and permission notice.",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/audit/cpp/source_approval.json",
+          "source_id": "CPP-CAND-005",
+          "name": "TheAlgorithms/C-Plus-Plus",
+          "url": "https://github.com/TheAlgorithms/C-Plus-Plus",
+          "license": "MIT License",
+          "attribution": "Retain the copyright notice and MIT permission text.",
+          "status": "needs_review",
+          "reported_status": "NEEDS_MANUAL_REVIEW"
+        }
+      ],
+      "processing_status": "APPROVED_RAW_RECORDS_SPLIT"
+    },
+    {
+      "subject": "css",
+      "raw_file": "backend/data/raw/css.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "data_analytics",
+      "raw_file": "backend/data/raw/data_analytics.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "data_engineering",
+      "raw_file": "backend/data/raw/data_engineering.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "dbms",
+      "raw_file": "backend/data/raw/dbms.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "dsa",
+      "raw_file": "backend/data/raw/dsa.jsonl",
+      "raw_record_count": 34,
+      "difficulty_counts": {
+        "Beginner": 30,
+        "Intermediate": 4
+      },
+      "processed_stage_counts": {
+        "classified.jsonl": 36,
+        "cleaned.jsonl": 36,
+        "deduplicated.jsonl": 36,
+        "duplicate_review.jsonl": 0,
+        "duplicates.jsonl": 0,
+        "extracted.jsonl": 36,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 36
+      },
+      "raw_record_status_counts": {
+        "approved": 34,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 34,
+        "needs_review": 2,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 4,
+        "train": 26,
+        "validation": 4
+      },
+      "license_status": "APPROVED",
+      "license_evidence": [
+        {
+          "evidence_file": "backend/data/manifests/dsa_sources.json",
+          "source_id": "acmbvp_interques",
+          "name": "InterQues",
+          "url": "https://github.com/acmbvp/InterQues",
+          "license": "MIT",
+          "attribution": "MIT License, Copyright (c) 2020",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/dsa_sources.json",
+          "source_id": "complete_dsa_python",
+          "name": "Complete DSA in Python",
+          "url": "https://github.com/abdulaziz7225/complete-dsa-in-python",
+          "license": "MIT",
+          "attribution": "MIT Licensed; repository contributors",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/dsa_license_audit.json",
+          "source_id": "acmbvp_interques",
+          "name": "InterQues",
+          "url": "https://github.com/acmbvp/InterQues",
+          "license": "MIT",
+          "attribution": "MIT License, Copyright (c) 2020",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/dsa_license_audit.json",
+          "source_id": "complete_dsa_python",
+          "name": "Complete DSA in Python",
+          "url": "https://github.com/abdulaziz7225/complete-dsa-in-python",
+          "license": "MIT",
+          "attribution": "MIT Licensed; repository contributors",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        }
+      ],
+      "processing_status": "APPROVED_RAW_RECORDS_SPLIT"
+    },
+    {
+      "subject": "frameworks",
+      "raw_file": "backend/data/raw/frameworks.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "fullstack",
+      "raw_file": "backend/data/raw/fullstack.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "git",
+      "raw_file": "backend/data/raw/git.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "html",
+      "raw_file": "backend/data/raw/html.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "java",
+      "raw_file": "backend/data/raw/java.jsonl",
+      "raw_record_count": 565,
+      "difficulty_counts": {
+        "Advanced": 165,
+        "Beginner": 200,
+        "Intermediate": 200
+      },
+      "processed_stage_counts": {
+        "classified.jsonl": 940,
+        "cleaned.jsonl": 974,
+        "deduplicated.jsonl": 940,
+        "duplicate_review.jsonl": 34,
+        "duplicates.jsonl": 0,
+        "extracted.jsonl": 974,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 940
+      },
+      "raw_record_status_counts": {
+        "approved": 565,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 899,
+        "needs_review": 28,
+        "rejected": 13,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 334,
+      "training_split_counts": {
+        "test": 56,
+        "train": 452,
+        "validation": 57
+      },
+      "license_status": "APPROVED",
+      "license_evidence": [
+        {
+          "evidence_file": "backend/data/manifests/java_sources.json",
+          "source_id": "ashudhanda_java",
+          "name": "Java Made Easy",
+          "url": "https://github.com/ashudhanda/java-interview-questions",
+          "license": "MIT",
+          "attribution": "MIT License, Copyright (c) 2026 Ashu Dhanda",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/java_license_audit.json",
+          "source_id": "ashudhanda_java",
+          "name": "Java Made Easy",
+          "url": "https://github.com/ashudhanda/java-interview-questions",
+          "license": "MIT",
+          "attribution": "MIT License, Copyright (c) 2026 Ashu Dhanda",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        }
+      ],
+      "processing_status": "APPROVED_RAW_RECORDS_SPLIT"
+    },
+    {
+      "subject": "javascript",
+      "raw_file": "backend/data/raw/javascript.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "ml",
+      "raw_file": "backend/data/raw/ml.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "networking",
+      "raw_file": "backend/data/raw/networking.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "oops",
+      "raw_file": "backend/data/raw/oops.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "operating_system",
+      "raw_file": "backend/data/raw/operating_system.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "python",
+      "raw_file": "backend/data/raw/python.jsonl",
+      "raw_record_count": 14,
+      "difficulty_counts": {
+        "Advanced": 1,
+        "Beginner": 9,
+        "Intermediate": 4
+      },
+      "processed_stage_counts": {
+        "classified.jsonl": 41,
+        "cleaned.jsonl": 42,
+        "deduplicated.jsonl": 42,
+        "duplicate_review.jsonl": 0,
+        "duplicates.jsonl": 0,
+        "extracted.jsonl": 42,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 41
+      },
+      "raw_record_status_counts": {
+        "approved": 14,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 14,
+        "needs_review": 27,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 1,
+        "train": 11,
+        "validation": 2
+      },
+      "license_status": "APPROVED",
+      "license_evidence": [
+        {
+          "evidence_file": "backend/data/manifests/python_sources.json",
+          "source_id": "pyshine_python",
+          "name": "PyShine Python Interview Questions",
+          "url": "https://github.com/pyshine-labs/python-interview-questions",
+          "license": "CC0-1.0",
+          "attribution": "CC0 1.0 Public Domain",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/python_sources.json",
+          "source_id": "codeprep",
+          "name": "CodePrep Open Interview Questions",
+          "url": "https://github.com/codeprepdev/codeprep-questions",
+          "license": "CC-BY-4.0",
+          "attribution": "Questions from CodePrep (https://codeprep.dev), CC-BY-4.0.",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/python_license_audit.json",
+          "source_id": "pyshine_python",
+          "name": "PyShine Python Interview Questions",
+          "url": "https://github.com/pyshine-labs/python-interview-questions",
+          "license": "CC0-1.0",
+          "attribution": "CC0 1.0 Public Domain",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        },
+        {
+          "evidence_file": "backend/data/manifests/python_license_audit.json",
+          "source_id": "codeprep",
+          "name": "CodePrep Open Interview Questions",
+          "url": "https://github.com/codeprepdev/codeprep-questions",
+          "license": "CC-BY-4.0",
+          "attribution": "Questions from CodePrep (https://codeprep.dev), CC-BY-4.0.",
+          "status": "approved",
+          "reported_status": "APPROVED"
+        }
+      ],
+      "processing_status": "APPROVED_RAW_RECORDS_SPLIT"
+    },
+    {
+      "subject": "react",
+      "raw_file": "backend/data/raw/react.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    },
+    {
+      "subject": "software_engineering",
+      "raw_file": "backend/data/raw/software_engineering.jsonl",
+      "raw_record_count": 0,
+      "difficulty_counts": {},
+      "processed_stage_counts": {
+        "classified.jsonl": 0,
+        "cleaned.jsonl": 0,
+        "deduplicated.jsonl": 0,
+        "duplicate_review.jsonl": 0,
+        "extracted.jsonl": 0,
+        "followups.jsonl": 0,
+        "needs_review.jsonl": 0,
+        "validated.jsonl": 0
+      },
+      "raw_record_status_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "audit_pool_counts": {
+        "approved": 0,
+        "needs_review": 0,
+        "rejected": 0,
+        "unverified": 0
+      },
+      "approved_audit_records_not_in_raw": 0,
+      "training_split_counts": {
+        "test": 0,
+        "train": 0,
+        "validation": 0
+      },
+      "license_status": "NOT_AUDITED",
+      "license_evidence": [],
+      "processing_status": "NO_RAW_RECORDS"
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "subjects": {
+    "python": {
+      "original_approved_count": 41,
+      "audit": {
+        "status": {
+          "APPROVED": 14,
+          "NEEDS_REVIEW": 27
+        },
+        "difficulty": {
+          "Advanced": {
+            "APPROVED": 1,
+            "NEEDS_REVIEW": 4
+          },
+          "Beginner": {
+            "APPROVED": 9,
+            "NEEDS_REVIEW": 15
+          },
+          "Intermediate": {
+            "APPROVED": 4,
+            "NEEDS_REVIEW": 8
+          }
+        }
+      },
+      "approved_output_count": 14,
+      "needs_review_output_count": 27,
+      "rejected_output_count": 0
+    },
+    "java": {
+      "original_approved_count": 940,
+      "audit": {
+        "status": {
+          "APPROVED": 899,
+          "NEEDS_REVIEW": 28,
+          "REJECTED": 13
+        },
+        "difficulty": {
+          "Advanced": {
+            "APPROVED": 165,
+            "NEEDS_REVIEW": 4
+          },
+          "Beginner": {
+            "APPROVED": 486,
+            "NEEDS_REVIEW": 11,
+            "REJECTED": 13
+          },
+          "Intermediate": {
+            "APPROVED": 248,
+            "NEEDS_REVIEW": 13
+          }
+        }
+      },
+      "approved_output_count": 899,
+      "needs_review_output_count": 28,
+      "rejected_output_count": 13
+    },
+    "dsa": {
+      "original_approved_count": 36,
+      "audit": {
+        "status": {
+          "APPROVED": 34,
+          "NEEDS_REVIEW": 2
+        },
+        "difficulty": {
+          "Beginner": {
+            "APPROVED": 30,
+            "NEEDS_REVIEW": 1
+          },
+          "Intermediate": {
+            "APPROVED": 4,
+            "NEEDS_REVIEW": 1
+          }
+        }
+      },
+      "approved_output_count": 34,
+      "needs_review_output_count": 2,
+      "rejected_output_count": 0
+    }
+  },
+  "duplicate_conflicts": 34,
+  "correction_and_rejection_log_entries": 115,
+  "original_instruction_approved_files_unchanged": true
+}

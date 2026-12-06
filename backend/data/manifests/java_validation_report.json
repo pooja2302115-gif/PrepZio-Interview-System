@@ -1,0 +1,10 @@
+{
+  "subject": "java",
+  "schema": "PASS",
+  "duplicates": "NEEDS_REVIEW",
+  "technical_accuracy": "NOT_FULLY_AUTOMATED",
+  "difficulty": "PASS",
+  "subject_relevance": "PASS",
+  "licensing": "PASS",
+  "source_leakage": "PASS"
+}

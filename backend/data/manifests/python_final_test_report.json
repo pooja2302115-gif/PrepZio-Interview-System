@@ -1,0 +1,16 @@
+{
+  "approved": 41,
+  "rejected": 1,
+  "needs_review": 0,
+  "tests_passed": [
+    "schema",
+    "duplicate_check",
+    "difficulty",
+    "subject_relevance",
+    "licensing",
+    "source_leakage"
+  ],
+  "tests_not_automated": [
+    "technical_accuracy"
+  ]
+}

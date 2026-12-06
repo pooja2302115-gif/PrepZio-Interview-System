@@ -1,0 +1,126 @@
+{
+  "subject": "c",
+  "candidate_discovery_status": "COMPLETED",
+  "target_primary_q_and_a": 1200,
+  "target_by_difficulty": {
+    "beginner": 400,
+    "intermediate": 400,
+    "advanced": 400
+  },
+  "candidate_count": 4,
+  "candidates": [
+    {
+      "source_id": "C-CAND-001",
+      "repository_or_document_name": "mrkem598/C-interview-q-a",
+      "source_url": "https://github.com/mrkem598/C-interview-q-a",
+      "license": "MIT License",
+      "copyright_holder": "Moh (license copyright line)",
+      "attribution": "GitHub repository mrkem598/C-interview-q-a; copyright (c) 2017 Moh",
+      "reuse_permission": "Permitted by the MIT License, subject to the copyright and permission notice conditions",
+      "commercial_use_permission": "Permitted",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted",
+      "training_use_assessment": "Appears compatible if license text and attribution are retained; final human review still required",
+      "third_party_content_notes": "No third-party source list was found in the repository. README explicitly describes the collection as an infant-stage work and individual contributions should be reviewed.",
+      "technical_quality": "Actual C question-and-answer entries are present, but the collection is small and explicitly incomplete. Includes basic preprocessor, headers, functions, and programming examples.",
+      "topic_coverage": "Beginner-oriented C fundamentals, preprocessor directives, headers, printf/scanf, simple functions and loops",
+      "audit_status": "APPROVED_FOR_REVIEW",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE contains the standard MIT License and copyright 2017 Moh.",
+        "README contains numbered C questions and answers.",
+        "The README explicitly says it is infantile/incomplete and does not expect advanced content."
+      ],
+      "unresolved_questions": [
+        "Question count and answer completeness must be checked before extraction.",
+        "Some examples may use outdated or nonportable functions.",
+        "Contributed changes and third-party copied text should be audited.",
+        "Advanced and intermediate coverage is insufficient by itself."
+      ]
+    },
+    {
+      "source_id": "C-CAND-002",
+      "repository_or_document_name": "ThusharaX/C-programming",
+      "source_url": "https://github.com/ThusharaX/C-programming",
+      "license": "MIT License",
+      "copyright_holder": "Thushara Thiwanka",
+      "attribution": "Thushara Thiwanka and repository contributors; retain copyright notice and MIT license",
+      "reuse_permission": "MIT License appears to permit reuse, but repository third-party course and past-paper material needs manual review",
+      "commercial_use_permission": "Permitted for repository-owned material under MIT",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted subject to attribution",
+      "training_use_assessment": "License appears compatible, but third-party exam papers and lab sheets may have separate rights",
+      "third_party_content_notes": "Repository contains lab sheets, past papers, model papers, exercises and many contributed solutions; licensing of those embedded documents is not established.",
+      "technical_quality": "Repository contains C assessments and code solutions, but it is course-material oriented rather than a clean interview Q&A collection.",
+      "topic_coverage": "C fundamentals, lab exercises, assessment questions, model/past-paper programming tasks",
+      "audit_status": "NEEDS_MANUAL_REVIEW",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE contains the MIT License and copyright 2020 Thushara Thiwanka.",
+        "README describes C programming questions and lists contributors.",
+        "The repository tree contains C assessments, lab sheets, past papers and MID questions."
+      ],
+      "unresolved_questions": [
+        "Rights for embedded lab sheets, model papers and past papers require separate verification.",
+        "Many PDF/DOCX/image files may contain unlicensed third-party content.",
+        "The repository does not show a clean, complete question-and-answer schema.",
+        "Contributor-authored code and answers need provenance review."
+      ]
+    },
+    {
+      "source_id": "C-CAND-003",
+      "repository_or_document_name": "TheAlgorithms/C",
+      "source_url": "https://github.com/TheAlgorithms/C",
+      "license": "GNU General Public License v3.0",
+      "copyright_holder": "TheAlgorithms and contributors",
+      "attribution": "TheAlgorithms and contributors; GPL-3.0 notices and source obligations",
+      "reuse_permission": "GPL-3.0 permits use and modification but imposes copyleft conditions on covered distribution",
+      "commercial_use_permission": "Permitted under GPL-3.0 terms",
+      "modification_permission": "Permitted, subject to GPL-3.0",
+      "redistribution_permission": "Permitted only subject to GPL-3.0 source and license obligations",
+      "training_use_assessment": "Not suitable for an unrestricted PrepZio primary Q&A corpus without legal and product-policy review",
+      "third_party_content_notes": "Third-party algorithm sources and contributor provenance are not fully documented in the repository-level license evidence.",
+      "technical_quality": "Large collection of C implementations and algorithms, but it does not provide a primary question-and-answer interview bank.",
+      "topic_coverage": "C data structures, algorithms, conversions, ciphers, dynamic programming and numerical implementations",
+      "audit_status": "REJECTED",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE begins Copyright 2016-2023 TheAlgorithms and contributors and contains GPL-3.0.",
+        "Repository is primarily source code organized by algorithm topic."
+      ],
+      "unresolved_questions": [
+        "Determine whether any code-derived dataset excerpts trigger GPL compliance obligations.",
+        "Verify third-party algorithm citations and contribution provenance.",
+        "No established interview answer structure."
+      ]
+    },
+    {
+      "source_id": "C-CAND-004",
+      "repository_or_document_name": "cppreference C reference",
+      "source_url": "https://en.cppreference.com/w/c",
+      "license": "Reported as Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "copyright_holder": "cppreference.com contributors",
+      "attribution": "Must attribute cppreference.com contributors and provide/link the CC BY-SA license",
+      "reuse_permission": "Potentially permitted for attribution and share-alike compliant reuse",
+      "commercial_use_permission": "Potentially permitted under CC BY-SA 3.0",
+      "modification_permission": "Permitted with attribution and compatible-share-alike obligations",
+      "redistribution_permission": "Permitted under CC BY-SA 3.0 conditions",
+      "training_use_assessment": "Potentially compatible but final legal and license-version review is required",
+      "third_party_content_notes": "Official documentation may contain examples and referenced standards; exact third-party attribution and example provenance require page-by-page review.",
+      "technical_quality": "Authoritative technical reference rather than a structured interview Q&A bank.",
+      "topic_coverage": "C language standard, library, headers, keywords, declarations, memory, strings, I/O and numerics",
+      "audit_status": "NEEDS_MANUAL_REVIEW",
+      "evidence": [
+        "The C reference page URL is established.",
+        "cppreference is generally identified by the CC BY-SA 3.0 notice on its copyright page.",
+        "Direct access to the copyright page was blocked by HTTP 403 in this environment."
+      ],
+      "unresolved_questions": [
+        "Manually verify the current exact CC BY-SA license version on the copyright page.",
+        "Confirm whether any pages or code examples carry different terms.",
+        "Determine extraction method and attribution format.",
+        "The target dataset requires generated or licensed primary Q&A, not reference-only text."
+      ]
+    }
+  ]
+}

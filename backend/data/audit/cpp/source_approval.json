@@ -1,0 +1,56 @@
+{
+  "subject": "cpp",
+  "reviewed_at": "2026-12-06",
+  "sources": [
+    {
+      "source_id": "CPP-CAND-002",
+      "repository_or_document_name": "SashaNullptr/CPP-Interview-Questions",
+      "repository_url": "https://github.com/SashaNullptr/CPP-Interview-Questions",
+      "commit_hash": "75734ca3b8a515dd26c746ae3c84956ef54668aa",
+      "license": "MIT License",
+      "license_url": "https://github.com/SashaNullptr/CPP-Interview-Questions/blob/master/LICENSE.txt",
+      "copyright_holder": "Benjamin J Phillips",
+      "attribution_requirements": "Retain the MIT copyright and permission notice.",
+      "third_party_content_review": "No separate third-party content notice or source list was found. The README states the questions were authored for an undergraduate research assistant interview.",
+      "readme_and_contribution_guidance": "README explains the question set and directs readers to With_Answers and Without_Answers. No CONTRIBUTING file was found.",
+      "interview_relevance": "Directly relevant C++ interview questions on algorithms, templates, metaprogramming and floating-point correctness.",
+      "decision": "APPROVED",
+      "evidence": [
+        "LICENSE.txt at the current commit is MIT-style permission text.",
+        "Copyright: 2017 Benjamin J Phillips.",
+        "README explicitly describes C++ interview questions.",
+        "With_Answers contains a TeX interview source with four complete numbered question/answer sections."
+      ],
+      "unresolved_questions": [
+        "The source intentionally contains a limited, math-heavy set.",
+        "Code in answers requires separate technical validation."
+      ],
+      "extraction_limit": 50
+    },
+    {
+      "source_id": "CPP-CAND-005",
+      "repository_or_document_name": "TheAlgorithms/C-Plus-Plus",
+      "repository_url": "https://github.com/TheAlgorithms/C-Plus-Plus",
+      "commit_hash": "88da58de75280a005fd694426afbc979a5c24517",
+      "license": "MIT License",
+      "license_url": "https://github.com/TheAlgorithms/C-Plus-Plus/blob/master/LICENSE",
+      "copyright_holder": "TheAlgorithms and contributors",
+      "attribution_requirements": "Retain the copyright notice and MIT permission text.",
+      "third_party_content_review": "Repository-wide third-party provenance is not complete; file-level citations and copied solutions require review.",
+      "readme_and_contribution_guidance": "Repository has README, CONTRIBUTING and reviewer guidance.",
+      "interview_relevance": "Technical C++ code reference, not a primary interview Q&A source.",
+      "decision": "NEEDS_MANUAL_REVIEW",
+      "evidence": [
+        "LICENSE at the current commit is MIT.",
+        "Copyright line: 2016-2024 TheAlgorithms and contributors.",
+        "Repository is primarily executable algorithm and data-structure implementations."
+      ],
+      "unresolved_questions": [
+        "No primary Q&A records should be copied from this repository in the first batch.",
+        "File-level third-party provenance and attribution require review.",
+        "It may remain a technical reference only after final review."
+      ],
+      "extraction_limit": 0
+    }
+  ]
+}

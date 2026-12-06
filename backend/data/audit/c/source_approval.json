@@ -1,0 +1,57 @@
+{
+  "subject": "c",
+  "reviewed_at": "2026-12-06",
+  "sources": [
+    {
+      "source_id": "C-CAND-001",
+      "repository_or_document_name": "mrkem598/C-interview-q-a",
+      "repository_url": "https://github.com/mrkem598/C-interview-q-a",
+      "commit_hash": "f99ffddb4edd2f0261708dccc140a23d335713a0",
+      "license": "MIT License",
+      "license_url": "https://github.com/mrkem598/C-interview-q-a/blob/master/LICENSE",
+      "copyright_holder": "Moh",
+      "attribution_requirements": "Retain the MIT copyright notice and permission notice.",
+      "third_party_content_review": "No separate third-party content notice or source list was found. The repository is small and the README describes the collection as the author's interview notes.",
+      "readme_and_contribution_guidance": "The README states the collection is an infant-stage learning project and welcomes contributions. No CONTRIBUTING file was found.",
+      "interview_relevance": "Relevant C language interview questions and answers, including preprocessor usage, pointers, algorithms, expressions and basic programs.",
+      "decision": "APPROVED",
+      "evidence": [
+        "The LICENSE file at the current commit contains a standard MIT License.",
+        "Copyright line: 2017 Moh.",
+        "README contains numbered C interview questions and answers.",
+        "Repository relevance is directly C-specific."
+      ],
+      "unresolved_questions": [
+        "Contributed records must be checked as the repository evolves.",
+        "Some answers contain spelling, portability and technical-quality issues that require per-record review."
+      ],
+      "extraction_limit": 50
+    },
+    {
+      "source_id": "C-CAND-002",
+      "repository_or_document_name": "ThusharaX/C-programming",
+      "repository_url": "https://github.com/ThusharaX/C-programming",
+      "commit_hash": "fac75d0a665cb8d615b6804e17941c1d5893f4d3",
+      "license": "MIT License",
+      "license_url": "https://github.com/ThusharaX/C-programming/blob/main/LICENSE",
+      "copyright_holder": "Thushara Thiwanka",
+      "attribution_requirements": "Retain the MIT copyright notice and permission notice.",
+      "third_party_content_review": "Repository includes lab sheets, past papers, model papers, images and many contributor-authored solutions. Separate third-party ownership is not established.",
+      "readme_and_contribution_guidance": "README describes C programming course questions and lists contributors. No repository-specific CONTRIBUTING file was found.",
+      "interview_relevance": "Relevant to C programming, but largely course assessments and lab work rather than a clean interview Q&A bank.",
+      "decision": "NEEDS_MANUAL_REVIEW",
+      "evidence": [
+        "The LICENSE file at the current commit contains a standard MIT License.",
+        "Copyright line: 2020 Thushara Thiwanka.",
+        "Repository contains embedded PDF, DOCX and image course materials.",
+        "Those materials may contain third-party or institutional content."
+      ],
+      "unresolved_questions": [
+        "Verify ownership and redistribution rights for lab sheets and past papers.",
+        "Verify whether embedded documents include proprietary examination material.",
+        "No extraction is permitted until manual review is complete."
+      ],
+      "extraction_limit": 0
+    }
+  ]
+}

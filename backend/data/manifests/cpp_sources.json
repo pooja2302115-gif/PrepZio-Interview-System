@@ -1,0 +1,58 @@
+{
+  "subject": "cpp",
+  "audit_scope": "Source identification and provenance for C++ PDFs",
+  "sources": [
+    {
+      "filename": "C++ (1).pdf",
+      "title": "A Complete Guide to Programming in C++",
+      "author": "Peter Prinz and Ulla Kirch-Prinz",
+      "publisher": "Jones and Bartlett Publishers, Inc.",
+      "publication_date": "2002",
+      "source_url": "http://www.jbpub.com",
+      "download_url": "http://completecpp.jbpub.com",
+      "license": "All rights reserved; written permission required",
+      "attribution": "Ulla Kirch-Prinz and Peter Prinz; Jones and Bartlett Publishers, Inc.",
+      "copyright_information": "Copyright © 2002 by Jones and Bartlett Publishers, Inc.",
+      "reuse_permission": "Not permitted for the intended reuse or training on the supplied evidence",
+      "audit_status": "PROHIBITED",
+      "evidence": [
+        "The title page identifies Ulla Kirch-Prinz and Peter Prinz.",
+        "Page 3 states Copyright © 2002 by Jones and Bartlett Publishers, Inc.",
+        "Page 3 states 'All rights reserved.'",
+        "Page 3 explicitly prohibits reproduction or utilization in any form, including electronic/mechanical reproduction or information storage/retrieval, without written permission from the copyright owner.",
+        "The preface identifies http://completecpp.jbpub.com for sample programs and exercise solutions.",
+        "The ISBN is 0-7637-1817-3."
+      ],
+      "unresolved_questions": [
+        "No written permission or separate reuse license is included.",
+        "The exercise/sample-program download URL does not grant rights to reproduce or train on the book text."
+      ]
+    },
+    {
+      "filename": "c++.pdf",
+      "title": "C++ Programming Interview Questions",
+      "author": "Prithvi Raj",
+      "publisher": "Unknown",
+      "publication_date": "Unknown (PDF metadata has creation/modification date 2021-07-07)",
+      "source_url": "http://www.iies.in",
+      "alternate_download_url": "http://www.turboc8.com/p/download.html",
+      "license": "Unknown; no explicit license found",
+      "attribution": "Headers identify IIES and the PDF metadata identifies PRITHVI RAJ",
+      "copyright_information": "No copyright notice or copyright holder identified in inspected text",
+      "reuse_permission": "Cannot be established",
+      "audit_status": "LICENSE_UNVERIFIED",
+      "evidence": [
+        "Page 1 identifies C++ Programming Interview Questions and repeats www.iies.in.",
+        "PDF metadata identifies the author as PRITHVI RAJ.",
+        "The PDF creation/modification metadata is dated 20210707.",
+        "No copyright notice or explicit license text appears in the title or final page inspected.",
+        "The document links to http://www.turboc8.com/p/download.html for Turbo C++ instructions, which is external software-download content rather than a source/license grant."
+      ],
+      "unresolved_questions": [
+        "Confirm whether PRITHVI RAJ or IIES owns the copyright.",
+        "Confirm the authoritative original publication or download page.",
+        "Verify current IIES terms and obtain explicit reuse permission if required."
+      ]
+    }
+  ]
+}

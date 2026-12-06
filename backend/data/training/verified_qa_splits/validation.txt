@@ -1,0 +1,1307 @@
+Subject: java
+Question: Check anagrams.
+Answer: ```java
+boolean isAnagram(String a, String b) {
+ char[] x = a.toCharArray(), y = b.toCharArray();
+ Arrays.sort(x); Arrays.sort(y);
+ return Arrays.equals(x, y);
+}
+```
+**Better (O(n)):** 26-size frequency array se count compare karo — interviews me ye follow-up aata hai.
+
+Subject: java
+Question: Implement a stack using two queues.
+Answer: ```java
+class StackViaQueue {
+ private Queue<Integer> q = new LinkedList<>();
+ public void push(int x) {
+ q.add(x);
+ for (int i = 1; i < q.size(); i++) q.add(q.remove()); // rotate
+ }
+ public int pop() { return q.remove(); }
+ public int top() { return q.peek(); }
+}
+```
+
+Subject: java
+Question: String immutability trick question.
+Answer: ```java
+String s = "hello";
+s.concat(" world");
+System.out.println(s); // ???
+```
+**Output:** `hello` — concat ne **naya** object banaya jo assign hi nahi hua. String immutable hai; result `s = s.concat(...)` karna padega. Ye question 90% candidates confuse karta hai! 🎯
+
+Subject: java
+Question: Print all primes up to n (Sieve of Eratosthenes).
+Answer: ```java
+static void sieve(int n) {
+ boolean[] composite = new boolean[n + 1];
+ for (int i = 2; (long) i * i <= n; i++)
+ if (!composite[i])
+ for (int j = i * i; j <= n; j += i) composite[j] = true;
+ for (int i = 2; i <= n; i++)
+ if (!composite[i]) System.out.print(i + " ");
+}
+```
+
+Subject: java
+Question: Anatomy of a method
+Answer: ```java
+// who can what it
+// access it gives back name ingredients it needs
+// │ │ │ │
+public static int addNumbers(int a, int b) {
+ int sum = a + b;
+ return sum; // hand back the result & exit
+}
+```
+Calling it:
+```java
+int result = addNumbers(5, 3); // result = 8
+```
+- **Parameters** = the ingredient list in the recipe (`int a, int b`)
+- **Arguments** = the actual ingredients you pass (`5, 3`)
+- `void` = "this method returns NOTHING" — no `return value;` needed
+> 💡 Why `static` for now? So `main` (which is static) can call it directly. The full static story was in Chapter 1 — and gets deeper in OOPs (Chapter 9).
+
+Subject: java
+Question: What are sealed classes (Java 17+)?
+Answer: Classes that **restrict which classes may extend them** — the compiler knows all subtypes, enabling exhaustive switch pattern matching:
+```java
+sealed interface Shape permits Circle, Square, Triangle { }
+```
+
+Subject: java
+Question: Which overload runs?
+Answer: ```java
+static void show(int x) { System.out.println("int"); }
+static void show(double x) { System.out.println("double"); }
+show(5);
+show(5.0);
+show('A');
+```
+<details><summary>✅ Answer</summary>
+```
+int
+double
+int
+```
+Surprise on the third: `char` fits into `int` (widening: char → int) before it would widen to `double`. Java always picks the **narrowest fitting** overload.
+</details>
+⬅️ [Prev: Loops](06-loops.md) | 🏠 [Index](../README.md) | ➡️ [Next: Strings](08-strings.md)
+
+Subject: java
+Question: How do you create an immutable class?
+Answer: 1. Declare the class `final` (no subclassing).
+2. All fields `private final`.
+3. No setters; initialize via constructor.
+4. **Defensive copies** for mutable fields (lists, dates) in constructor AND getters.
+```java
+final class Person {
+ private final String name;
+ private final List<String> hobbies;
+ Person(String name, List<String> hobbies) {
+ this.name = name;
+ this.hobbies = List.copyOf(hobbies); // defensive copy
+ }
+ public List<String> getHobbies() { return hobbies; } // already unmodifiable
+}
+// Or just use a record!
+```
+⬅️ [Prev: Java 8+](07-java8-and-beyond.md) | 🏠 [Back to Index](README.md)
+
+Subject: java
+Question: Power of 2 check karo
+Answer: One-liner:
+```java
+static boolean isPowerOfTwo(int n) {
+ return n > 0 && (n & (n - 1)) == 0;
+}
+```
+**Logic:** power of 2 me **sirf ek** bit set hoti hai. `n & (n-1)` wo hata deta hai → `0` bachta hai.
+```
+8 = 1000
+7 = 0111
+8 & 7 = 0000 ✅ power of 2
+12 = 1100
+11 = 1011
+12 & 11 = 1000 ❌ power of 2 nahi
+```
+⚠️ **`n > 0` check zaroori hai** — warna `0` aur negative numbers galat `true` de denge.
+
+Subject: java
+Question: Binary search ka basic code likho
+Answer: ```java
+static int binarySearch(int[] arr, int target) {
+ int left = 0, right = arr.length - 1;
+ while (left <= right) { // <= zaroori hai!
+ int mid = left + (right - left) / 2; // overflow-safe
+ if (arr[mid] == target) return mid;
+ else if (arr[mid] < target) left = mid + 1;
+ else right = mid - 1;
+ }
+ return -1;
+}
+```
+**Time:** `O(log n)` | **Space:** `O(1)`
+⚠️ **Pre-condition:** array **sorted** hona chahiye. Ye bolna mat bhoolna — interviewer specifically dekhta hai.
+
+Subject: java
+Question: QuickSort implementation.
+Answer: ```java
+static void quickSort(int[] a, int lo, int hi) {
+ if (lo >= hi) return;
+ int pivot = a[hi], i = lo - 1;
+ for (int j = lo; j < hi; j++)
+ if (a[j] < pivot) { int t = a[++i]; a[i] = a[j]; a[j] = t; }
+ int t = a[i + 1]; a[i + 1] = a[hi]; a[hi] = t;
+ quickSort(a, lo, i);
+ quickSort(a, i + 2, hi);
+}
+```
+
+Subject: java
+Question: Longest substring without repeating characters (sliding window).
+Answer: ```java
+static int lengthOfLongestSubstring(String s) {
+ Map<Character, Integer> lastSeen = new HashMap<>();
+ int max = 0, start = 0;
+ for (int end = 0; end < s.length(); end++) {
+ char c = s.charAt(end);
+ if (lastSeen.containsKey(c) && lastSeen.get(c) >= start)
+ start = lastSeen.get(c) + 1;
+ lastSeen.put(c, end);
+ max = Math.max(max, end - start + 1);
+ }
+ return max;
+}
+```
+
+Subject: java
+Question: `>>` aur `>>>` me kya farak hai?
+Answer: Negative numbers pe farak dikhta hai.
+```java
+-8 >> 1 // -4 — sign bit copy hota hai
+-8 >>> 1 // 2147483644 — left me 0 aata hai, number positive ho gaya!
+```
+⚠️ Java me **`<<<` hota hi nahi** — left shift me sign ka issue hi nahi aata. Ye trick question hai.
+👉 `>>>` ka asli use: `mid = (low + high) >>> 1` — overflow-safe binary search (topic 44). Java ki apni library yahi use karti hai.
+
+Subject: java
+Question: Kaam ke built-in methods
+Answer: Ye pata hone chahiye — manually likhne ki zaroorat nahi:
+```java
+Integer.bitCount(n) // kitne 1 hain
+Integer.toBinaryString(n) // binary string me
+Integer.highestOneBit(n) // sabse left wali set bit
+Integer.lowestOneBit(n) // sabse right wali set bit
+Integer.reverse(n) // bits ulte kar do
+Integer.numberOfLeadingZeros(n)
+Integer.numberOfTrailingZeros(n)
+```
+
+Subject: java
+Question: First occurrence (lower bound) kaise dhoondhein?
+Answer: Duplicates hone pe **sabse pehla** index chahiye.
+```java
+static int firstOccurrence(int[] arr, int target) {
+ int left = 0, right = arr.length - 1, result = -1;
+ while (left <= right) {
+ int mid = left + (right - left) / 2;
+ if (arr[mid] == target) {
+ result = mid; // mil gaya, par...
+ right = mid - 1; // ...left me aur dhoondho
+ } else if (arr[mid] < target) left = mid + 1;
+ else right = mid - 1;
+ }
+ return result;
+}
+```
+**Key insight:** match milne pe **turant return mat karo** — answer store karke usi direction me search continue karo.
+
+Subject: java
+Question: Fibonacci with memoization (avoid exponential recursion).
+Answer: ```java
+static long fib(int n, long[] memo) {
+ // Base cases: F(0) = 0, F(1) = 1
+ if (n <= 1) return n;
+ // If result already computed, return it
+ if (memo[n] != 0) return memo[n];
+ // Compute and store result
+ return memo[n] = fib(n - 1, memo) + fib(n - 2, memo);
+}
+// fib(50, new long[51]) — O(n) instead of O(2^n)
+```
+
+Subject: java
+Question: Array me linked-list cycle detect karna (Floyd's algorithm)
+Answer: Fast pointer 2 kadam, slow 1 kadam. Cycle hui to dono milenge — "tortoise and hare".
+```java
+static boolean hasCycle(Node head) {
+ Node slow = head, fast = head;
+ while (fast != null && fast.next != null) {
+ slow = slow.next;
+ fast = fast.next.next;
+ if (slow == fast) return true; // mil gaye = cycle hai
+ }
+ return false;
+}
+```
+**Space `O(1)`** — `HashSet` wale solution se yahi better hai.
+
+Subject: java
+Question: `mid = (left + right) / 2` kyun galat hai?
+Answer: **Integer overflow.** Agar `left` aur `right` dono bade hon, to `left + right` `int` ki limit (~2.1 billion) cross kar jaayega aur **negative** ban jaayega → `ArrayIndexOutOfBoundsException`.
+```java
+int left = 2_000_000_000, right = 2_000_000_000;
+(left + right) / 2 // ❌ negative ho gaya!
+left + (right - left) / 2 // ✅ safe — kabhi overflow nahi
+```
+👉 Ye bug **Java ki khud ki library me 9 saal** tak tha (`Arrays.binarySearch`), 2006 me fix hua. Ye kahani interview me sunana strong impression banata hai.
+
+Subject: java
+Question: Rotated sorted array me search kaise karein?
+Answer: Classic question — `[4,5,6,7,0,1,2]` me `0` dhoondho.
+```java
+static int searchRotated(int[] arr, int target) {
+ int left = 0, right = arr.length - 1;
+ while (left <= right) {
+ int mid = left + (right - left) / 2;
+ if (arr[mid] == target) return mid;
+ if (arr[left] <= arr[mid]) { // left half sorted hai
+ if (target >= arr[left] && target < arr[mid]) right = mid - 1;
+ else left = mid + 1;
+ } else { // right half sorted hai
+ if (target > arr[mid] && target <= arr[right]) left = mid + 1;
+ else right = mid - 1;
+ }
+ }
+ return -1;
+}
+```
+**Logic:** rotated array me **kam se kam ek half hamesha properly sorted** hoti hai. Pehle wo pehchano, phir dekho target uske range me hai ya nahi.
+
+Subject: java
+Question: The call stack — how Java tracks calls 🥞
+Answer: Remember the **stack** from Chapter 3? Every method call = a new plate on the pile. `return` = that plate is removed.
+```java
+main() calls greet() calls getName()
+┌───────────┐ ← getName() (top, runs now)
+├───────────┤
+│ greet() │ ← waiting...
+├───────────┤
+│ main() │ ← waiting...
+└───────────┘
+```
+When `getName()` returns → its plate pops → `greet()` resumes. This is why infinite recursion gives **StackOverflowError** — the pile of plates hits the ceiling!
+
+Subject: java
+Question: Binary search (iterative).
+Answer: ```java
+static int binarySearch(int[] arr, int target) {
+ int lo = 0, hi = arr.length - 1;
+ while (lo <= hi) {
+ int mid = lo + (hi - lo) / 2; // avoids int overflow!
+ if (arr[mid] == target) return mid;
+ if (arr[mid] < target) lo = mid + 1;
+ else hi = mid - 1;
+ }
+ return -1;
+}
+```
+
+Subject: java
+Question: Method Overloading — same name, different ingredients
+Answer: ```java
+static int area(int side) { return side * side; } // square
+static int area(int l, int b) { return l * b; } // rectangle
+static double area(double radius) { return 3.14 * radius * radius; } // circle
+```
+Java picks the right one by looking at the **arguments** (count + types). Return type alone is NOT enough to overload!
+
+Subject: java
+Question: What does Collectors.groupingBy do?
+Answer: SQL GROUP BY for streams:
+```java
+Map<String, List<Employee>> byDept = employees.stream()
+ .collect(Collectors.groupingBy(Employee::getDept));
+Map<String, Long> countByDept = employees.stream()
+ .collect(Collectors.groupingBy(Employee::getDept, Collectors.counting()));
+```
+
+Subject: java
+Question: Reverse each word in a sentence.
+Answer: ```java
+String sentence = "java is fun";
+String result = Arrays.stream(sentence.split(" "))
+ .map(w -> new StringBuilder(w).reverse().toString())
+ .collect(Collectors.joining(" "));
+// "avaj si nuf"
+```
+
+Subject: java
+Question: Square root binary search se kaise nikalein?
+Answer: "Answer pe binary search" — ye pattern samajhna zaroori hai.
+```java
+static int sqrt(int n) {
+ if (n < 2) return n;
+ int left = 1, right = n / 2, result = 0;
+ while (left <= right) {
+ int mid = left + (right - left) / 2;
+ long square = (long) mid * mid; // long! overflow se bacho
+ if (square == n) return mid;
+ else if (square < n) { result = mid; left = mid + 1; }
+ else right = mid - 1;
+ }
+ return result; // floor value
+}
+```
+👉 Yahan array hi nahi hai! Binary search **kisi bhi monotonic answer space** pe lag sakta hai — yahi advanced insight hai.
+
+Subject: java
+Question: What are switch expressions and text blocks?
+Answer: ```java
+// Switch expression (Java 14+): returns a value, no fall-through
+String type = switch (day) {
+ case SATURDAY, SUNDAY -> "Weekend";
+ default -> "Weekday";
+};
+// Text block (Java 15+): multi-line strings
+String json = """
+ { "name": "Ashu", "role": "dev" }
+ """;
+```
+⬅️ [Prev: Multithreading](06-multithreading.md) | ➡️ [Next: Advanced Coding Problems](08-advanced-coding-problems.md)
+
+Subject: java
+Question: Single Number — XOR ka jaadu
+Answer: Array me har element **do baar** hai, sirf ek **ek baar**. Usse dhoondho.
+```java
+static int singleNumber(int[] arr) {
+ int result = 0;
+ for (int num : arr) result ^= num;
+ return result;
+}
+```
+**Time:** `O(n)` | **Space:** `O(1)` — HashMap ki zaroorat hi nahi!
+**XOR ke teen properties** (yahi poore jaadu ki jad hain):
+```java
+a ^ a = 0 // khud se XOR = 0
+a ^ 0 = a // 0 se XOR = wahi
+a ^ b = b ^ a // order matter nahi karta
+```
+Isliye saare duplicates aapas me cancel ho jaate hain, sirf akela bachta hai.
+
+Subject: java
+Question: Palindrome check
+Answer: ```java
+static boolean isPalindrome(String s) {
+ int left = 0, right = s.length() - 1;
+ while (left < right) {
+ if (s.charAt(left) != s.charAt(right)) return false;
+ left++;
+ right--;
+ }
+ return true;
+}
+```
+**Follow-up** (bahut poocha jaata hai): sirf alphanumeric dekho, case ignore karo:
+```java
+while (left < right && !Character.isLetterOrDigit(s.charAt(left))) left++;
+while (left < right && !Character.isLetterOrDigit(s.charAt(right))) right--;
+if (Character.toLowerCase(s.charAt(left)) != Character.toLowerCase(s.charAt(right)))
+ return false;
+```
+
+Subject: java
+Question: What are method references?
+Answer: Shorthand for lambdas that just call an existing method. Four kinds: `ClassName::staticMethod`, `object::instanceMethod`, `ClassName::instanceMethod`, `ClassName::new` (constructor).
+
+Subject: java
+Question: Find duplicate characters with counts.
+Answer: ```java
+Map<Character, Long> dups = s.chars()
+ .mapToObj(c -> (char) c)
+ .collect(Collectors.groupingBy(c -> c, Collectors.counting()))
+ .entrySet().stream()
+ .filter(e -> e.getValue() > 1)
+ .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+```
+
+Subject: java
+Question: Factorial using recursion (with BigInteger for large n).
+Answer: ```java
+static BigInteger factorial(int n) {
+ return n <= 1 ? BigInteger.ONE
+ : BigInteger.valueOf(n).multiply(factorial(n - 1));
+}
+```
+
+Subject: java
+Question: What are records (Java 16+)?
+Answer: Immutable data classes in one line — auto-generates constructor, getters, `equals`, `hashCode`, `toString`:
+```java
+record Point(int x, int y) { }
+Point p = new Point(1, 2);
+p.x(); // 1
+```
+
+Subject: java
+Question: Sorted array se duplicates remove karo (in-place)
+Answer: Slow/fast pointer ka classic use.
+```java
+static int removeDuplicates(int[] arr) {
+ if (arr.length == 0) return 0;
+ int slow = 0; // last unique ki position
+ for (int fast = 1; fast < arr.length; fast++) {
+ if (arr[fast] != arr[slow]) {
+ slow++;
+ arr[slow] = arr[fast];
+ }
+ }
+ return slow + 1; // unique elements ki count
+}
+```
+**Time:** `O(n)` | **Space:** `O(1)` — koi nayi array nahi banayi.
+
+Subject: java
+Question: Count vowels and consonants.
+Answer: ```java
+String s = "programming".toLowerCase();
+int vowels = 0, consonants = 0;
+for (char c : s.toCharArray()) {
+ if ("aeiou".indexOf(c) >= 0) vowels++;
+ else if (Character.isLetter(c)) consonants++;
+}
+```
+
+Subject: java
+Question: Thread-safe Singleton (double-checked locking).
+Answer: ```java
+class Singleton {
+ private static volatile Singleton instance;
+ private Singleton() { }
+ public static Singleton getInstance() {
+ if (instance == null) {
+ synchronized (Singleton.class) {
+ if (instance == null) instance = new Singleton();
+ }
+ }
+ return instance;
+ }
+}
+// Even simpler: use an enum — enum Singleton { INSTANCE; }
+```
+
+Subject: java
+Question: Design an LRU Cache.
+Answer: ```java
+class LRUCache<K, V> extends LinkedHashMap<K, V> {
+ private final int capacity;
+ LRUCache(int capacity) {
+ super(capacity, 0.75f, true); // true = access order
+ this.capacity = capacity;
+ }
+ @Override
+ protected boolean removeEldestEntry(Map.Entry<K, V> eldest) {
+ return size() > capacity;
+ }
+}
+```
+
+Subject: java
+Question: Sabse right wala set bit nikalo
+Answer: ```java
+int rightmostSetBit = n & (-n);
+```
+`12 (1100)` → `4 (0100)`
+**Logic:** `-n` two's complement hota hai (`~n + 1`). AND karne pe sirf rightmost set bit bachti hai.
+👉 Ye Fenwick Tree / Binary Indexed Tree ka base hai.
+
+Subject: java
+Question: Last occurrence (upper bound)?
+Answer: Bas ek line badalti hai — `right = mid - 1` ki jagah `left = mid + 1`.
+```java
+if (arr[mid] == target) {
+ result = mid;
+ left = mid + 1; // right me aur dhoondho
+}
+```
+👉 **Bonus:** `lastOccurrence - firstOccurrence + 1` = element ki **total count** in `O(log n)`. Ye follow-up question aata hai.
+
+Subject: java
+Question: map() vs flatMap()?
+Answer: `map` transforms each element 1→1. `flatMap` transforms each element into a **stream** and flattens all of them into one:
+```java
+List<List<Integer>> nested = List.of(List.of(1,2), List.of(3,4));
+List<Integer> flat = nested.stream()
+ .flatMap(List::stream) // [1, 2, 3, 4]
+ .toList();
+```
+
+Subject: java
+Question: Reverse a linked list (iterative).
+Answer: ```java
+static Node reverse(Node head) {
+ Node prev = null;
+ while (head != null) {
+ Node next = head.next;
+ head.next = prev;
+ prev = head;
+ head = next;
+ }
+ return prev;
+}
+```
+
+Subject: java
+Question: Set bits count karo (Hamming weight)
+Answer: Kitne `1` hain — do tareeke:
+```java
+// Tareeka 1: har bit check karo — O(32)
+static int countBits(int n) {
+ int count = 0;
+ while (n != 0) {
+ count += (n & 1);
+ n >>>= 1; // >>> use karo, negative ke liye zaroori
+ }
+ return count;
+}
+// Tareeka 2: Brian Kernighan — O(set bits) ✅ tez
+static int countBitsFast(int n) {
+ int count = 0;
+ while (n != 0) {
+ n = n & (n - 1); // sabse right wala 1 hata do
+ count++;
+ }
+ return count;
+}
+```
+👉 **`n & (n - 1)` kya karta hai?** Sabse right wala set bit **hata** deta hai. `12 (1100)` → `8 (1000)` → `0`. Sirf 2 iterations!
+**Built-in:** `Integer.bitCount(n)` — real code me yahi use karo.
+
+Subject: java
+Question: Fixed window: size k ka maximum sum
+Answer: ```java
+static int maxSumSubarray(int[] arr, int k) {
+ int windowSum = 0;
+ for (int i = 0; i < k; i++) windowSum += arr[i]; // pehla window
+ int maxSum = windowSum;
+ for (int i = k; i < arr.length; i++) {
+ windowSum += arr[i] - arr[i - k]; // naya add, purana minus
+ maxSum = Math.max(maxSum, windowSum);
+ }
+ return maxSum;
+}
+```
+👉 Yahi **core trick** hai: har window ka sum dobara `O(k)` me nikalne ki jagah `O(1)` me update kar liya. `O(n*k)` se `O(n)`.
+
+Subject: java
+Question: — Bit Manipulation 🔢
+Answer: Bit manipulation dikhne me daraavni lagti hai, par sirf **5-6 tricks** yaad karne se 90% questions ho jaate hain. Aur XOR wale questions to interview me favourite hain.
+
+Subject: java
+Question: Reverse a string.
+Answer: ```java
+String s = "hello";
+String reversed = new StringBuilder(s).reverse().toString();
+// "olleh"
+```
+Manual (interview me bina built-in ke poochhein to):
+```java
+char[] chars = s.toCharArray();
+for (int i = 0, j = chars.length - 1; i < j; i++, j--) {
+ char temp = chars[i]; chars[i] = chars[j]; chars[j] = temp;
+}
+```
+
+Subject: java
+Question: Bit tricks ka cheat sheet
+Answer: | Kaam | Trick |
+|---|---|
+| Even check | `(n & 1) == 0` |
+| 2 se multiply | `n << 1` |
+| 2 se divide | `n >> 1` |
+| Rightmost set bit hatao | `n & (n - 1)` |
+| Rightmost set bit nikalo | `n & (-n)` |
+| Power of 2 check | `n > 0 && (n & (n-1)) == 0` |
+| Kth bit check | `(n >> k) & 1` |
+| Duplicates cancel | XOR sab |
+| Sign flip | `~n + 1` |
+> 💡 **Interview reality check:** bit manipulation real production code me kam use hoti hai — readability marr jaati hai. Interview me ye **problem-solving depth** test karne ke liye poochi jaati hai. **XOR wale questions** (single number, missing number, swap) sabse zyada aate hain — kam se kam wo teen properties (`a^a=0`, `a^0=a`, commutative) zaroor yaad rakho.
+
+Subject: java
+Question: Number even hai ya odd — bit se?
+Answer: ```java
+if ((n & 1) == 0) even();
+else odd();
+```
+**Logic:** last bit `1` ho to number odd hai. `n % 2` se tez hai (modulo division karta hai, `&` nahi).
+⚠️ Brackets zaroori hain! `n & 1 == 0` galat hai — Java me `==` ki precedence `&` se **zyada** hai, to ye `n & (1 == 0)` ban jaayega → compile error.
+
+Subject: java
+Question: Kth bit check / set / clear / toggle karo
+Answer: Ye chaar operations base hain — yaad kar lo:
+```java
+// Check — kth bit 1 hai?
+boolean isSet = (n & (1 << k)) != 0;
+// Set — kth bit 1 kar do
+n = n | (1 << k);
+// Clear — kth bit 0 kar do
+n = n & ~(1 << k);
+// Toggle — ulta kar do
+n = n ^ (1 << k);
+```
+👉 `1 << k` ek **mask** banata hai jisme sirf kth position pe 1 hai. Baaki sab operations usi mask se hote hain.
+
+Subject: java
+Question: First non-repeated character.
+Answer: ```java
+Map<Character, Integer> count = new LinkedHashMap<>();
+for (char c : s.toCharArray()) count.merge(c, 1, Integer::sum);
+char result = count.entrySet().stream()
+ .filter(e -> e.getValue() == 1)
+ .findFirst().get().getKey();
+```
+`LinkedHashMap` insertion order preserve karta hai — isliye "first" wala logic kaam karta hai. ⭐
+
+Subject: java
+Question: When should you use parallel streams?
+Answer: Only for **large datasets** with **CPU-heavy, independent** operations and no shared mutable state. For small lists or I/O-bound work, parallel overhead makes it *slower*. Always measure before using `.parallelStream()`.
+
+Subject: java
+Question: `TreeMap` se binary search jaisa kaam?
+Answer: Agar data structure choose kar sakte ho to manually likhne ki zaroorat nahi:
+```java
+TreeMap<Integer, String> map = new TreeMap<>();
+map.floorKey(25); // 25 se chhota ya barabar, sabse bada
+map.ceilingKey(25); // 25 se bada ya barabar, sabse chhota
+map.headMap(25); // 25 se chhote saare
+```
+Andar se Red-Black tree hai — `O(log n)` guaranteed. (Details topic 38 me.)
+> 💡 **Interview tip:** binary search likhne se pehle **teen cheezein** bolo — (1) array sorted hai, (2) `mid` overflow-safe formula se nikaal raha hoon, (3) loop condition `<=` hai kyunki `right = mid - 1` use kar raha hoon. Ye teen line bolne se interviewer ko lagta hai tumne ye pattern samajh ke yaad kiya hai, ratta nahi maara.
+
+Subject: java
+Question: Write factorial using a method, then dry run fact(4).
+Answer: <details><summary>✅ Solution + dry run</summary>
+```java
+static long fact(int n) {
+ long result = 1;
+ for (int i = 2; i <= n; i++) {
+ result *= i; // 1→2→6→24
+ }
+ return result;
+}
+```
+**Dry run fact(4):** i=2 result=2 → i=3 result=6 → i=4 result=24 → return 24. (Recursive version lives in [Recursion Q&A](../27-recursion-coding-questions.md)!)
+</details>
+
+Subject: java
+Question: Bitwise operators ka basic
+Answer: | Operator | Naam | Kaam |
+|---|---|---|
+| `&` | AND | dono 1 → 1 |
+| `\|` | OR | koi ek 1 → 1 |
+| `^` | XOR | **alag** hon → 1 |
+| `~` | NOT | ulta kar do |
+| `<<` | Left shift | `× 2` per shift |
+| `>>` | Right shift | `÷ 2` per shift (sign rakhta hai) |
+| `>>>` | Unsigned right shift | left me hamesha 0 bharta hai |
+```java
+5 & 3 // 101 & 011 = 001 → 1
+5 | 3 // 101 | 011 = 111 → 7
+5 ^ 3 // 101 ^ 011 = 110 → 6
+5 << 1 // 1010 → 10 (5 × 2)
+5 >> 1 // 10 → 2 (5 ÷ 2)
+```
+
+Subject: java
+Question: Variable window: sum >= target wala smallest subarray
+Answer: Standard expand-shrink template.
+```java
+static int minSubArrayLen(int target, int[] arr) {
+ int start = 0, sum = 0, minLen = Integer.MAX_VALUE;
+ for (int end = 0; end < arr.length; end++) {
+ sum += arr[end]; // window badhao
+ while (sum >= target) { // condition puri? ab chhoti karo
+ minLen = Math.min(minLen, end - start + 1);
+ sum -= arr[start];
+ start++;
+ }
+ }
+ return minLen == Integer.MAX_VALUE ? 0 : minLen;
+}
+```
+👉 **Ye universal template hai:** bahar wala loop window **expand** karta hai, andar wala `while` **shrink** karta hai. Har element zyada se zyada 2 baar touch hota hai → `O(n)`, `O(n2)` nahi.
+
+Subject: java
+Question: — String Coding Questions 💻
+Answer: Classic string problems jo har interview me aate hain — with clean solutions.
+
+Subject: java
+Question: Missing number dhoondho
+Answer: `0` se `n` tak me ek number missing hai.
+```java
+static int missingNumber(int[] arr) {
+ int result = arr.length; // n se shuru
+ for (int i = 0; i < arr.length; i++) {
+ result ^= i ^ arr[i]; // index aur value dono XOR
+ }
+ return result;
+}
+```
+**Logic:** saare indexes aur saari values XOR karo — jo present hain wo cancel ho jaate hain, missing bachta hai.
+👉 **Sum formula se bhi hota hai:** `n*(n+1)/2 - actualSum`. Par bade arrays me wo **overflow** kar sakta hai — XOR nahi karta. Ye baat bolna accha point hai.
+
+Subject: java
+Question: What is Optional? Why use it?
+Answer: A container that may or may not hold a value — an explicit alternative to returning `null`:
+```java
+Optional<User> user = findById(42);
+String name = user.map(User::getName).orElse("Guest");
+```
+> Avoid `optional.get()` without checking — that just recreates the NPE problem.
+
+Subject: java
+Question: What is a lambda expression?
+Answer: A concise anonymous function implementing a functional interface:
+```java
+// Before
+Runnable r = new Runnable() { public void run() { System.out.println("hi"); } };
+// After
+Runnable r2 = () -> System.out.println("hi");
+```
+
+Subject: java
+Question: Check if a string contains only digits.
+Answer: ```java
+boolean onlyDigits = s.chars().allMatch(Character::isDigit);
+// ya regex: s.matches("\\d+")
+```
+
+Subject: java
+Question: What is the Stream API?
+Answer: Declarative, functional-style processing of collections:
+```java
+List<String> names = employees.stream()
+ .filter(e -> e.getSalary() > 50000)
+ .map(Employee::getName)
+ .sorted()
+ .collect(Collectors.toList());
+```
+> Streams don't store data and don't modify the source; they're consumed once.
+
+Subject: java
+Question: Intermediate vs terminal operations?
+Answer: **Intermediate** (filter, map, sorted, distinct) return a stream and are **lazy**. **Terminal** (collect, forEach, count, reduce, findFirst) trigger execution and produce a result. Nothing runs until a terminal op is called.
+
+Subject: java
+Question: Write a method to check if a number is prime.
+Answer: <details><summary>✅ Solution + logic</summary>
+```java
+static boolean isPrime(int n) {
+ if (n <= 1) return false; // 0, 1, negatives → not prime
+ for (int i = 2; i * i <= n; i++) { // only check up to √n
+ if (n % i == 0) return false; // found a divisor → done, exit early
+ }
+ return true;
+}
+```
+**Logic:** if `n` has a divisor bigger than √n, its partner is smaller than √n — so checking till √n is enough. Early `return` = clean exit, no `break` gymnastics.
+</details>
+
+Subject: java
+Question: Check palindrome.
+Answer: ```java
+boolean isPalindrome(String s) {
+ int i = 0, j = s.length() - 1;
+ while (i < j) {
+ if (s.charAt(i) != s.charAt(j)) return false;
+ i++; j--;
+ }
+ return true;
+}
+```
+Two-pointer technique — O(n) time, O(1) space.
+
+Subject: java
+Question: Java me integers kaise store hote hain?
+Answer: **Two's complement** me. Ye samajhna zaroori hai:
+```java
+ int 5 = 00000000 00000000 00000000 00000101
+ int -5 = 11111111 11111111 11111111 11111011
+```
+`-5` nikalne ka tareeka: `5` ke saare bits ulto (`~`), phir `1` jodo.
+**Isliye:**
+- `Integer.MIN_VALUE = -2147483648`, `MAX_VALUE = 2147483647` (ek negative extra)
+- `Math.abs(Integer.MIN_VALUE)` **negative** return karta hai! Overflow ho jaata hai — ye classic trap question hai.
+- Leftmost bit **sign bit** hai
+
+Subject: java
+Question: Binary search kab use kar sakte hain?
+Answer: Do conditions:
+1. Search space **sorted** ya **monotonic** ho
+2. `mid` dekh ke **aadha space discard** kar sako
+Pehchanne ke signals:
+- Array **sorted** likha ho
+- `O(log n)` maanga jaaye
+- "minimum/maximum value jisme condition satisfy ho"
+- "kth smallest/largest"
+
+Subject: java
+Question: Why methods?
+Answer: Same 10 lines needed in 5 places? Copy-paste = 5× the bugs. A **method** is a named block of code you write once and call whenever needed.
+**Analogy ☕:** A coffee machine — you press a button (call), maybe insert coins (arguments), it does its internal work, and hands you coffee (return value). You don't care HOW it works inside.
+
+Subject: java
+Question: Do numbers swap karo — bina temp variable
+Answer: ```java
+a = a ^ b;
+b = a ^ b; // (a^b)^b = a
+a = a ^ b; // (a^b)^a = b
+```
+⚠️ **Interview me ye bolna:** ye trick dikhne me smart hai par **real code me use mat karo** — agar `a` aur `b` **same variable** hon to dono `0` ho jaate hain! Aur modern compilers temp variable wala code waise bhi optimize kar dete hain. Ye caveat batana zyada impress karta hai trick se.
+
+Subject: java
+Question: What is a functional interface?
+Answer: An interface with **exactly one abstract method** (SAM). Marked with `@FunctionalInterface` (optional but recommended). Built-ins: `Function<T,R>`, `Predicate<T>`, `Consumer<T>`, `Supplier<T>`, `BiFunction<T,U,R>`.
+
+Subject: java
+Question: Detect a cycle in a linked list (Floyd's algorithm).
+Answer: ```java
+static boolean hasCycle(Node head) {
+ Node slow = head, fast = head;
+ while (fast != null && fast.next != null) {
+ slow = slow.next; // 1 step
+ fast = fast.next.next; // 2 steps
+ if (slow == fast) return true;
+ }
+ return false;
+}
+```
+> Tortoise 🐢 and hare 🐇 — if there's a loop, fast eventually laps slow.
+
+Subject: java
+Question: Check balanced parentheses using a stack.
+Answer: ```java
+static boolean isBalanced(String s) {
+ Deque<Character> stack = new ArrayDeque<>();
+ for (char c : s.toCharArray()) {
+ switch (c) {
+ case '(' -> stack.push(')');
+ case '[' -> stack.push(']');
+ case '{' -> stack.push('}');
+ default -> {
+ if (stack.isEmpty() || stack.pop() != c) return false;
+ }
+ }
+ }
+ return stack.isEmpty();
+}
+```
+
+Subject: java
+Question: Kaunsa pattern kab pehchanein?
+Answer: Ye recognition table interview me time bacha deti hai:
+| Question me ye dikhe | Pattern |
+|---|---|
+| **Sorted** array + pair/triplet dhoondho | Two pointers (opposite ends) |
+| Palindrome / reverse | Two pointers (opposite ends) |
+| In-place duplicates hatao / rearrange | Two pointers (slow-fast) |
+| Cycle detection | Fast & slow pointer |
+| "Size k ka subarray/substring" | Fixed sliding window |
+| "Longest / shortest subarray jisme..." | Variable sliding window |
+| "Contiguous" shabd aaye | Sliding window |
+| Subsequence (contiguous nahi) | ❌ Sliding window nahi — DP |
+⚠️ **Important trap:** sliding window sirf **contiguous** (lagatar) elements pe kaam karta hai. "Subsequence" ka matlab beech ke elements chhod sakte ho — wahan ye pattern fail ho jaayega.
+⚠️ **Negative numbers wala trap:** "sum >= target" wala shrink logic sirf tab kaam karta hai jab saare numbers **positive** hon. Negative allowed hai to window shrink karne pe sum badh bhi sakta hai — tab **prefix sum + HashMap** use karo.
+> 💡 **Interview strategy:** Pehle brute force bolo ("`O(n2)` me nested loop se ho jaayega"), phir bolo *"par ise two pointers se `O(n)` me kar sakte hain"* — aur optimize karke likho. Interviewer ko yahi thought process chahiye hota hai, seedha optimal code nahi.
+
+Subject: java
+Question: What are default and static methods in interfaces?
+Answer: Java 8 lets interfaces carry implementation: `default` methods (inheritable, overridable) and `static` methods (called on the interface). This is how `List.sort()` was added without breaking every existing implementation.
+
+Subject: java
+Question: Two pointers pattern kya hai?
+Answer: Ek hi array pe **do index** rakho aur unhe smartly move karo — taaki nested loop ki zaroorat hi na pade.
+Do main variants:
+- **Opposite ends** — `left = 0`, `right = n-1`, beech me milte hain (sorted array me)
+- **Same direction** — dono aage badhte hain, alag speed se (fast/slow)
+
+Subject: java
+Question: `while (left <= right)` vs `while (left < right)` — kya farak?
+Answer: Ye sabse common bug source hai.
+- **`left <= right`** — jab `right = mid - 1` / `left = mid + 1` use kar rahe ho. Single element wala case bhi check hota hai.
+- **`left < right`** — jab `right = mid` use kar rahe ho (boundary search). Loop khatam hone pe `left == right` hi answer hota hai.
+⚠️ **Infinite loop ka trap:** `left < right` ke saath `right = mid` likha aur `left = mid` bhi likh diya → `mid` badalta hi nahi → hamesha loop. `left = mid + 1` hona hi chahiye.
+
+Subject: java
+Question: — Binary Search & Variants 🔎
+Answer: Binary search sabko "pata" hota hai, par interview me **infinite loop** ya **off-by-one** bug me phas jaate hain. Aur asli test variants me hota hai — first occurrence, rotated array waghera.
+
+Subject: java
+Question: Variable window: longest substring without repeating characters
+Answer: Ye sabse famous sliding window question hai.
+```java
+static int longestUnique(String s) {
+ Map<Character, Integer> lastSeen = new HashMap<>();
+ int maxLen = 0, start = 0;
+ for (int end = 0; end < s.length(); end++) {
+ char c = s.charAt(end);
+ if (lastSeen.containsKey(c) && lastSeen.get(c) >= start) {
+ start = lastSeen.get(c) + 1; // window ko aage khiska do
+ }
+ lastSeen.put(c, end);
+ maxLen = Math.max(maxLen, end - start + 1);
+ }
+ return maxLen;
+}
+```
+`"abcabcbb"` → `3` (`"abc"`)
+⚠️ `lastSeen.get(c) >= start` wali condition **zaroori** hai — warna window ke bahar wale purane character ki wajah se `start` peeche chala jaayega. Ye sabse common bug hai is question me.
+
+Subject: java
+Question: Java ki built-in `binarySearch` kya deti hai?
+Answer: ```java
+Arrays.binarySearch(arr, target); // arrays ke liye
+Collections.binarySearch(list, target); // List ke liye
+```
+⚠️ **Do important baatein:**
+1. **Na mile to negative** return karta hai: `-(insertionPoint) - 1`. Isliye `>= 0` check karo, `!= -1` nahi.
+ ```java
+ int i = Arrays.binarySearch(arr, 5);
+ if (i >= 0) found(); else insertAt(-i - 1);
+ ```
+2. **Duplicates me kaunsa index milega, guarantee nahi hai.** First/last occurrence chahiye to khud likhna padega.
+
+Subject: java
+Question: Rotated array ka minimum element?
+Answer: ```java
+static int findMin(int[] arr) {
+ int left = 0, right = arr.length - 1;
+ while (left < right) { // yahan < use hua
+ int mid = left + (right - left) / 2;
+ if (arr[mid] > arr[right]) left = mid + 1; // min right me hai
+ else right = mid; // min mid ya left me
+ }
+ return arr[left];
+}
+```
+⚠️ Yahan `right = mid` hai (`mid - 1` nahi) — kyunki `mid` khud answer ho sakta hai. Isliye condition bhi `left < right` hai.
+
+Subject: java
+Question: — Two Pointers & Sliding Window 🎯
+Answer: Coding round me `O(n2)` brute force likh dena aur `O(n)` solution likhna — isi se selection decide hota hai. Ye do patterns aadhe array/string problems solve kar dete hain.
+
+Subject: java
+Question: Sorted array me pair with given sum
+Answer: Brute force `O(n2)` hai. Two pointers se `O(n)`.
+```java
+static int[] twoSumSorted(int[] arr, int target) {
+ int left = 0, right = arr.length - 1;
+ while (left < right) {
+ int sum = arr[left] + arr[right];
+ if (sum == target) return new int[]{left, right};
+ else if (sum < target) left++; // aur bada chahiye
+ else right--; // aur chhota chahiye
+ }
+ return new int[]{-1, -1};
+}
+```
+**Logic:** array sorted hai, isliye sum chhota hai to `left` badhao (bada number lo), bada hai to `right` ghatao. Har step pe ek possibility permanently khatam ho jaati hai.
+**Time:** `O(n)` | **Space:** `O(1)`
+⚠️ Array **sorted nahi** hai to ye kaam nahi karega — tab `HashMap` wala classic Two Sum use karo.
+
+Subject: java
+Question: 💥 Pass by VALUE — Java's most misunderstood rule
+Answer: Java **always copies** what you pass into a method.
+```java
+static void change(int x) {
+ x = 100; // changes the COPY only
+}
+int a = 5;
+change(a);
+System.out.println(a); // still 5!
+```
+But with objects/arrays, the **address is copied** — both copies point to the SAME object:
+```java
+static void update(int[] arr) {
+ arr[0] = 99; // follows the address → changes the real array!
+}
+int[] nums = {1, 2, 3};
+update(nums);
+System.out.println(nums[0]); // 99 😱
+```
+**One-liner for interviews:** *"Java is always pass-by-value — but for objects, the value being copied is the reference."*
+
+Subject: java
+Question: Remove duplicate characters (order preserved).
+Answer: ```java
+String result = s.chars()
+ .distinct()
+ .collect(StringBuilder::new,
+ StringBuilder::appendCodePoint,
+ StringBuilder::append)
+ .toString();
+```
+Loop version: `LinkedHashSet<Character>` me add karke join karo.
+
+Subject: java
+Question: Sliding window pattern kya hai?
+Answer: Ek "window" (subarray/substring) ko array pe **slide** karo. Har baar poora dobara calculate karne ki jagah, **jo nikla wo minus, jo aaya wo plus**.
+Do types:
+- **Fixed size** — window ka size constant (k)
+- **Variable size** — condition ke hisaab se window chhoti-badi hoti hai
+
+Subject: python
+Question: What are Python's built-in data types?
+Answer: | Category | Types |
+|----------|-------|
+| Numeric | `int`, `float`, `complex` |
+| Sequence | `str`, `list`, `tuple`, `range` |
+| Mapping | `dict` |
+| Set | `set`, `frozenset` |
+| Boolean | `bool` |
+| None | `NoneType` |
+```python
+# Mutable vs Immutable
+# Immutable: int, float, str, tuple, frozenset, bool
+# Mutable: list, dict, set
+# Immutable example
+a = "hello"
+a += " world" # Creates a NEW string, doesn't modify original
+# Mutable example
+lst = [1, 2, 3]
+lst.append(4) # Modifies the list in-place
+```
+
+Subject: python
+Question: Use generators for large data?
+Answer: # Bad: loads everything into memory
+# data = [line for line in open("huge_file.txt")]
+# Good: lazy evaluation
+# data = (line for line in open("huge_file.txt"))
+
+Subject: python
+Question: What is the difference between `==` and `is`?
+Answer: - `==` checks **value equality** (are the contents the same?)
+- `is` checks **identity** (are they the same object in memory?)
+```python
+a = [1, 2, 3]
+b = [1, 2, 3]
+c = a
+print(a == b) # True -- same values
+print(a is b) # False -- different objects
+print(a is c) # True -- same object
+# Python caches small integers (-5 to 256)
+x = 256
+y = 256
+print(x is y) # True -- cached
+x = 257
+y = 257
+print(x is y) # False -- not cached (may vary by interpreter)
+```
+
+Subject: python
+Question: What is the `os` module used for?
+Answer: ```python
+import os
+# Path operations
+os.path.join("folder", "subfolder", "file.txt") # Cross-platform paths
+os.path.exists("/path/to/file")
+os.path.basename("/path/to/file.txt") # "file.txt"
+os.path.dirname("/path/to/file.txt") # "/path/to"
+os.path.splitext("file.txt") # ("file", ".txt")
+# Directory operations
+os.getcwd() # Current working directory
+os.listdir(".") # List directory contents
+os.makedirs("new/dir", exist_ok=True)
+# Environment variables
+os.environ.get("HOME")
+os.environ["MY_VAR"] = "value"
+# Using pathlib (modern, preferred)
+from pathlib import Path
+p = Path("folder") / "subfolder" / "file.txt"
+p.exists()
+p.parent
+p.suffix # ".txt"
+p.stem # "file"
+list(Path(".").glob("*.py"))
+```
+### 112-125 (Abbreviated -- full list includes)
+112. What is the `sys` module?
+113. What is the `json` module?
+114. What is the `datetime` module?
+115. What is the `re` module (regex)?
+116. What is the `logging` module?
+117. What is the `subprocess` module?
+118. What is the `argparse` module?
+119. What is the `pathlib` module?
+120. What is the `typing` module?
+121. What is the `uuid` module?
+122. What is the `hashlib` module?
+123. What is the `pickle` module?
+124. What is the `csv` module?
+125. What is the `sqlite3` module?
+---
+
+Subject: python
+Question: Polymorphism -- same interface, different behavior?
+Answer: class Dog:
+ def speak(self): return "Woof!"
+class Cat:
+ def speak(self): return "Meow!"
+def make_sound(animal):
+ return animal.speak() # Works for any animal with speak()
+
+Subject: python
+Question: Use multiprocessing for CPU-bound work?
+Answer: # Use asyncio/threading for I/O-bound work
+```
+**Deep dive:** [Python Performance Tips - Write Faster Code](https://pyshine.com/Tips-for-faster-python-code/)
+### 137-145 (Abbreviated -- full list includes)
+137. What is the time complexity of common Python operations?
+138. What is Big O notation?
+139. How do you find memory usage?
+140. What is `__slots__` and when to use it?
+141. What is the difference between `timeit` and `time`?
+142. What is profiling? How to use `cProfile`?
+143. What is memoization?
+144. What are NumPy vectorized operations?
+145. What is Cython?
+---
+
+Subject: python
+Question: What is list comprehension? Provide examples.?
+Answer: List comprehension is a concise way to create lists using a single expression.
+```python
+# Basic
+squares = [x**2 for x in range(10)]
+# With condition
+evens = [x for x in range(20) if x % 2 == 0]
+# With function
+words = ["hello", "world", "python"]
+upper = [w.upper() for w in words]
+# Nested
+matrix = [[i*j for j in range(3)] for i in range(3)]
+# [[0, 0, 0], [0, 1, 2], [0, 2, 4]]
+# Dict comprehension
+square_dict = {x: x**2 for x in range(5)}
+# Set comprehension
+unique_lens = {len(w) for w in words}
+```
+**Deep dive:** [75+ Good Python Coding Examples](https://pyshine.com/Quick-Python-Tips/)
+
+Subject: python
+Question: What is the difference between `deepcopy` and `shallow copy`?
+Answer: ```python
+import copy
+original = [[1, 2, 3], [4, 5, 6]]
+# Shallow copy -- copies the outer container, shares inner objects
+shallow = copy.copy(original)
+shallow[0][0] = 99
+print(original) # [[99, 2, 3], [4, 5, 6]] -- AFFECTED!
+original = [[1, 2, 3], [4, 5, 6]]
+# Deep copy -- copies everything recursively
+deep = copy.deepcopy(original)
+deep[0][0] = 99
+print(original) # [[1, 2, 3], [4, 5, 6]] -- NOT affected
+```
+
+Subject: python
+Question: Abstraction -- hide complexity, expose interface?
+Answer: from abc import ABC, abstractmethod
+class Shape(ABC):
+ @abstractmethod
+ def area(self): pass
+ @abstractmethod
+ def perimeter(self): pass
+class Circle(Shape):
+ def __init__(self, radius):
+ self.radius = radius
+ def area(self):
+ return 3.14159 * self.radius ** 2
+ def perimeter(self):
+ return 2 * 3.14159 * self.radius
+```
+### 62-80 (Abbreviated -- full list includes)
+62. What is `super()` and why use it?
+63. What is multiple inheritance? What is MRO?
+64. What is a mixin?
+65. Implement the Singleton pattern
+66. Implement the Factory pattern
+67. Implement the Observer pattern
+68. Implement the Strategy pattern
+69. What is duck typing?
+70. What are magic/dunder methods?
+71. What is `__slots__`?
+72. What is a dataclass?
+73. What is the difference between composition and inheritance?
+74. What is the Open/Closed Principle?
+75. Implement a context manager as a class
+76. What is `@property`?
+77. What is abstract base class (ABC)?
+78. What is `__enter__` and `__exit__`?
+79. What is `__iter__` and `__next__`?
+80. What is `__call__`?
+**Deep dive:** [75+ Good Python Coding Examples](https://pyshine.com/Quick-Python-Tips/)
+---
+
+Subject: python
+Question: What is Python? What are its key features?
+Answer: Python is a high-level, interpreted, general-purpose programming language. Key features:
+- **Dynamically typed** -- no need to declare variable types
+- **Interpreted** -- executed line by line, no compilation step
+- **Object-oriented** -- supports classes, inheritance, polymorphism
+- **Cross-platform** -- runs on Windows, macOS, Linux
+- **Large standard library** -- batteries included
+- **Readable syntax** -- clean, English-like syntax
+```python
+# Python's readable syntax
+numbers = [1, 2, 3, 4, 5]
+squares = [n ** 2 for n in numbers]
+print(squares) # [1, 4, 9, 16, 25]
+```
+
+Subject: python
+Question: How do you optimize Python code?
+Answer: ```python
+import timeit
+from functools import lru_cache
+
+Subject: python
+Question: Use appropriate data structures?
+Answer: # Membership test: set is O(1), list is O(n)
+items = set(range(1000))
+# `x in items` is ~100x faster than `x in list(range(1000))`
+
+Subject: python
+Question: Use list comprehensions instead of loops?
+Answer: # Bad
+squares = []
+for x in range(1000):
+ squares.append(x ** 2)
+# Good
+squares = [x ** 2 for x in range(1000)] # ~30% faster
+
+Subject: python
+Question: What is the difference between a list and a tuple?
+Answer: | Feature | List | Tuple |
+|---------|------|-------|
+| Syntax | `[1, 2, 3]` | `(1, 2, 3)` |
+| Mutability | Mutable | Immutable |
+| Methods | Many (append, remove, sort...) | Few (count, index) |
+| Memory | More | Less |
+| Speed | Slower | Faster |
+| Use as dict key | No | Yes |
+| Use as set element | No | Yes |
+```python
+import sys
+lst = [1, 2, 3, 4, 5]
+tpl = (1, 2, 3, 4, 5)
+print(sys.getsizeof(lst)) # ~104 bytes (overhead for mutability)
+print(sys.getsizeof(tpl)) # ~64 bytes
+# Tuple as dict key (lists can't do this)
+locations = {(40.7128, -74.0060): "New York", (34.0522, -118.2437): "LA"}
+```

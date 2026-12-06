@@ -1,0 +1,45 @@
+{
+  "subject": "cpp",
+  "audit_status": "LICENSE_AUDIT_COMPLETE_PENDING_MANUAL_SOURCE_VERIFICATION",
+  "intended_reuse": "No extraction, rewriting, training, or approval should proceed until source reuse is authorized.",
+  "sources": [
+    {
+      "filename": "C++ (1).pdf",
+      "identified_source": "Jones and Bartlett Publishers; http://www.jbpub.com",
+      "license": "All rights reserved; written permission required",
+      "reuse_decision": "PROHIBITED",
+      "training_permission": "Not established",
+      "evidence": [
+        "Copyright notice: Copyright © 2002 by Jones and Bartlett Publishers, Inc.",
+        "Explicit statement: 'All rights reserved.'",
+        "Explicit restriction on reproduction or utilization in electronic or mechanical form or through information storage/retrieval systems.",
+        "Written permission must come from the copyright owner.",
+        "Sample-program download URL is provided but does not grant a license to the book text."
+      ],
+      "manual_verification_required": true,
+      "unresolved_questions": [
+        "No rights grant or written license was included.",
+        "Publisher permission would be required before reuse or training."
+      ]
+    },
+    {
+      "filename": "c++.pdf",
+      "identified_source": "Unverified: document headers identify IIES (www.iies.in); PDF metadata identifies PRITHVI RAJ",
+      "license": "LICENSE_UNVERIFIED",
+      "reuse_decision": "LICENSE_UNVERIFIED",
+      "training_permission": "Not established",
+      "evidence": [
+        "No explicit copyright notice was found in inspected text.",
+        "No license text or reuse permission was found.",
+        "The document header identifies iies.in but does not state terms.",
+        "PDF metadata names an author but does not establish ownership or rights."
+      ],
+      "manual_verification_required": true,
+      "unresolved_questions": [
+        "Verify whether PRITHVI RAJ or IIES owns the copyright.",
+        "Verify the original host and current website terms.",
+        "Obtain explicit written reuse permission if required."
+      ]
+    }
+  ]
+}

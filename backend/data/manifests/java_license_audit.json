@@ -1,0 +1,15 @@
+{
+  "subject": "java",
+  "sources": [
+    {
+      "source_id": "ashudhanda_java",
+      "name": "Java Made Easy",
+      "url": "https://github.com/ashudhanda/java-interview-questions",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2026 Ashu Dhanda",
+      "attribution": "MIT License, Copyright (c) 2026 Ashu Dhanda",
+      "status": "APPROVED",
+      "reuse_decision": "APPROVED"
+    }
+  ]
+}

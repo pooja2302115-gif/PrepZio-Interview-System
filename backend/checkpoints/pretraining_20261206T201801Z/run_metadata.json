@@ -1,0 +1,36 @@
+{
+  "training_mode": "subject_dataset_pretraining",
+  "epochs": 1,
+  "batch_size": 32,
+  "block_size": 128,
+  "learning_rate": 0.0003,
+  "model_config": {
+    "vocab_size": 8000,
+    "max_seq_len": 128,
+    "d_model": 64,
+    "num_heads": 4,
+    "num_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1
+  },
+  "device": "cpu",
+  "train_records": 13567,
+  "validation_records": 2407,
+  "data_manifest": "backend/data/processed/training_data_manifest.json",
+  "resumed": false,
+  "completed_at": "2026-12-06T20:23:34.806683+00:00",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 6.655243159132542,
+      "val_loss": 6.134596967697144
+    }
+  ],
+  "best_validation_loss": 6.134596967697144,
+  "checkpoint_files": [
+    "best_model.pt",
+    "latest_model.pt",
+    "tokenizer.json",
+    "training_config.json"
+  ]
+}

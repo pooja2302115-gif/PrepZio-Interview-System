@@ -1,0 +1,18 @@
+{
+  "subject": "java",
+  "target_primary": 1200,
+  "extracted": 974,
+  "cleaned": 974,
+  "deduplicated": 940,
+  "duplicates_removed": 0,
+  "duplicate_conflicts": 34,
+  "approved_primary": 940,
+  "rejected": 0,
+  "needs_review": 0,
+  "Beginner": 505,
+  "Intermediate": 256,
+  "Advanced": 179,
+  "followups": 0,
+  "knowledge_content": 0,
+  "status": "NOT SATISFIED"
+}

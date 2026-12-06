@@ -1,0 +1,44 @@
+{
+  "status": "WEAKLY_DERIVED_EXAMPLES_PREPARED_NOT_HUMAN_ANNOTATED",
+  "source": "Processed subject Q&A records only; no new technical facts or candidate-answer records were fabricated.",
+  "task_coverage": {
+    "technical_question_generation": {
+      "train": 8684,
+      "validation": 1086,
+      "supervision": "available_but_weak"
+    },
+    "answer_evaluation": {
+      "train": 8684,
+      "validation": 1086,
+      "supervision": "available_but_weak"
+    },
+    "score_generation": {
+      "train": 8684,
+      "validation": 1086,
+      "supervision": "available_but_weak"
+    },
+    "feedback_generation": {
+      "train": 8684,
+      "validation": 1086,
+      "supervision": "available_but_weak"
+    },
+    "missing_point_identification": {
+      "train": 8684,
+      "validation": 1086,
+      "supervision": "available_but_weak"
+    },
+    "follow_up_question_generation": {
+      "train": 8677,
+      "validation": 1085,
+      "supervision": "available_but_weak"
+    }
+  },
+  "limitations": [
+    "Evaluation, score, feedback, and missing-point targets are reference-identity positive examples only.",
+    "There are no human-labeled incorrect or partial candidate answers, calibrated scores, or mistake annotations.",
+    "Follow-up examples choose another existing question with the same subject/topic; they are weak retrieval labels, not human-annotated conversation turns.",
+    "These data do not establish reliable semantic evaluation or general follow-up generation."
+  ],
+  "train_examples": 52097,
+  "validation_examples": 6515
+}

@@ -1,0 +1,971 @@
+Subject: java
+Question: What is serialVersionUID?
+Answer: A version number for the class. If it doesn't match during deserialization, you get `InvalidClassException`. Best practice: declare it explicitly.
+
+Subject: java
+Question: What types of inheritance does Java support?
+Answer: Single, multilevel, and hierarchical inheritance with classes. **Multiple inheritance of classes is NOT supported** (diamond problem) — but a class can implement multiple **interfaces**.
+
+Subject: java
+Question: Database per Service — kyun?
+Answer: Har service ka **apna database** — shared database = tight coupling.
+```
+❌ Sab services ek DB share → schema change = sab toot jaate hain
+✅ Har service apna DB → independent deploy/change
+```
+**Problem:** doosri service ka data chahiye to? 
+- ❌ Uski DB directly mat kholo
+- ✅ Uski API call karo, ya events se apni local copy maintain karo
+
+Subject: java
+Question: Microservices kya hain?
+Answer: App ko **chhote independent services** me todo — har service ek business capability.
+```
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│ User │ │ Order │ │ Payment │
+│ Service │ │ Service │ │ Service │
+└────┬─────┘ └────┬─────┘ └────┬─────┘
+ │ │ │
+ own DB own DB own DB
+```
+**Har service:**
+- Apna codebase, apna database
+- Alag deploy hoti hai
+- Doosri se **API (REST/gRPC)** ya **events (Kafka)** se baat karti hai
+
+Subject: java
+Question: What is a constructor? How is it different from a method?
+Answer: A constructor initializes a new object. It has the **same name as the class**, **no return type**, and is called automatically by `new`. If you define none, Java adds a no-arg **default constructor**.
+
+Subject: java
+Question: What is the advantage of BufferedReader?
+Answer: It buffers input in memory, reducing disk reads — much faster for large files. Also gives handy `readLine()`.
+```java
+try (BufferedReader br = new BufferedReader(new FileReader("data.txt"))) {
+ String line;
+ while ((line = br.readLine()) != null) System.out.println(line);
+}
+```
+
+Subject: java
+Question: Check if two strings are anagrams.
+Answer: ```java
+static boolean isAnagram(String a, String b) {
+ if (a.length() != b.length()) return false;
+ int[] count = new int[26];
+ for (int i = 0; i < a.length(); i++) {
+ count[a.charAt(i) - 'a']++;
+ count[b.charAt(i) - 'a']--;
+ }
+ for (int c : count) if (c != 0) return false;
+ return true;
+}
+```
+
+Subject: java
+Question: — Dynamic Programming Basics 🧩
+Answer: DP se sabse zyada log darte hain. Par asli baat sirf ek hai — **same subproblem baar-baar solve mat karo, answer store kar lo.** Bas itna hi hai.
+
+Subject: java
+Question: What is a `final` class? Name a real example.
+Answer: A class that **cannot be extended**. Example: `java.lang.String` — final so its immutability and security guarantees can't be broken by subclassing.
+
+Subject: java
+Question: Virtual threads ki limitations
+Answer: Do important caveats:
+**1. Pinning** — `synchronized` block me block hua to carrier bhi block:
+```java
+// ⚠️ synchronized ke andar blocking call = carrier thread pin ho gaya
+synchronized (lock) {
+ Thread.sleep(1000); // ye poora carrier block kar deta hai!
+}
+// ✅ ReentrantLock use karo — pinning nahi hota
+lock.lock();
+try {
+ Thread.sleep(1000); // virtual thread unmount ho jaayega
+} finally {
+ lock.unlock();
+}
+```
+Java 24 ne synchronized wala issue mostly fix kar diya, par jaanna zaroori hai.
+
+Subject: java
+Question: What is constructor overloading and constructor chaining?
+Answer: Multiple constructors with different parameters = overloading. Calling one constructor from another = chaining: `this(...)` for same class, `super(...)` for parent (must be the first statement).
+```java
+class Pizza {
+ Pizza() { this("Medium"); } // chains to below
+ Pizza(String size) { /* ... */ }
+}
+```
+
+Subject: java
+Question: Synchronous (REST/gRPC)
+Answer: ```
+Order Service → Payment Service: "charge karo"
+ ← response ka wait karta hai
+```
+- Simple, par **coupling** — Payment down → Order bhi fail
+
+Subject: java
+Question: Tabulation (Bottom-Up) kya hai?
+Answer: Recursion hataao, chhote se bade ki taraf table bharo.
+```java
+static long fib(int n) {
+ if (n <= 1) return n;
+ long[] dp = new long[n + 1];
+ dp[0] = 0;
+ dp[1] = 1;
+ for (int i = 2; i <= n; i++) {
+ dp[i] = dp[i - 1] + dp[i - 2];
+ }
+ return dp[n];
+}
+```
+**Space optimized** — sirf pichhle do chahiye:
+```java
+static long fib(int n) {
+ if (n <= 1) return n;
+ long prev2 = 0, prev1 = 1;
+ for (int i = 2; i <= n; i++) {
+ long curr = prev1 + prev2;
+ prev2 = prev1;
+ prev1 = curr;
+ }
+ return prev1;
+}
+```
+**Space:** `O(n)` → **`O(1)`** ✅
+
+Subject: java
+Question: What is the ternary operator?
+Answer: A one-line if-else: `condition ? valueIfTrue : valueIfFalse`
+```java
+int max = (a > b) ? a : b;
+```
+
+Subject: java
+Question: Is Java pass-by-value or pass-by-reference?
+Answer: **Always pass-by-value.** For objects, the *value of the reference* is copied — so you can modify the object's state through it, but reassigning the parameter doesn't affect the caller's reference.
+
+Subject: java
+Question: What is the `instanceof` operator?
+Answer: Checks if an object is an instance of a class/interface. Java 16+ adds **pattern matching**:
+```java
+if (obj instanceof String s) {
+ System.out.println(s.length()); // no explicit cast needed
+}
+```
+⬅️ [Prev: Java Basics](01-java-basics.md) | ➡️ [Next: Strings & Arrays](03-strings-and-arrays.md)
+
+Subject: java
+Question: What is serialization?
+Answer: Converting an object into a byte stream (to save to file / send over network). Class must implement `Serializable` (marker interface). Deserialization = reverse process.
+
+Subject: java
+Question: `File` vs `Path` (NIO.2) — which one to use?
+Answer: `File` purana API hai (Java 1.0 se). Modern code me `java.nio.file.Path` + `Files` prefer karo — better error messages, symbolic link support, aur handy one-liners:
+```java
+List<String> lines = Files.readAllLines(Path.of("data.txt"));
+```
+
+Subject: java
+Question: Structured Concurrency kya hai?
+Answer: Java 21 me preview — related tasks ko ek unit ki tarah manage karna.
+```java
+try (var scope = new StructuredTaskScope.ShutdownOnFailure()) {
+ Supplier<User> user = scope.fork(() -> fetchUser(id));
+ Supplier<Orders> orders = scope.fork(() -> fetchOrders(id));
+ scope.join(); // dono ka wait
+ scope.throwIfFailed(); // koi fail hua to exception
+ return new Dashboard(user.get(), orders.get());
+}
+```
+👉 **Faayda:** ek task fail → baaki **automatic cancel**. Scope band → sab threads clean up. Thread leak ka chance zero.
+
+Subject: java
+Question: Rotate an array to the right by k steps.
+Answer: ```java
+static void rotate(int[] arr, int k) {
+ k %= arr.length;
+ reverse(arr, 0, arr.length - 1);
+ reverse(arr, 0, k - 1);
+ reverse(arr, k, arr.length - 1);
+}
+static void reverse(int[] a, int i, int j) {
+ while (i < j) { int t = a[i]; a[i++] = a[j]; a[j--] = t; }
+}
+```
+
+Subject: java
+Question: Monolith vs Microservices — kya choose karein?
+Answer: | | Monolith | Microservices |
+|---|---|---|
+| Develop karna | Aasan ✅ | Complex |
+| Deploy | Ek unit — simple | Kai services — complex |
+| Scale | Poori app ek saath | Sirf zaroori service ✅ |
+| Team | Chhoti team | Badi teams, independent ✅ |
+| Debug | Ek jagah logs ✅ | Distributed tracing chahiye |
+| Data consistency | ACID transactions ✅ | Eventual consistency |
+| Startup ke liye | ✅ Best | ❌ Overkill |
+👉 **Senior-level jawab:** *"Main monolith se start karunga — microservices tab jab team badi ho ya scaling needs aayein. Premature microservices sirf complexity badhate hain."* Yahi sahi answer hai.
+
+Subject: java
+Question: Print frequency of each character in a string.
+Answer: ```java
+static void charFrequency(String s) {
+ Map<Character, Integer> freq = new TreeMap<>();
+ for (char c : s.toCharArray()) freq.merge(c, 1, Integer::sum);
+ freq.forEach((ch, count) -> System.out.println(ch + " → " + count));
+}
+```
+⬅️ [Prev: OOPs Concepts](02-oops-concepts.md) | ➡️ [Next: Collections Framework](04-collections-framework.md)
+
+Subject: java
+Question: Why doesn't Java support multiple inheritance of classes?
+Answer: The **diamond problem** — if two parents have the same method, the compiler can't decide which one the child inherits. Interfaces avoid this because (before default methods) they carry no implementation, and with default methods Java **forces you to override** the conflicting method.
+
+Subject: java
+Question: What is type casting? Implicit vs explicit?
+Answer: - **Implicit (widening):** small → big, automatic. `int → long → double`
+- **Explicit (narrowing):** big → small, manual, may lose data.
+```java
+int i = 100;
+long l = i; // implicit
+int back = (int) l; // explicit
+```
+
+Subject: java
+Question: Check if a string is a palindrome.
+Answer: ```java
+static boolean isPalindrome(String s) {
+ int i = 0, j = s.length() - 1;
+ while (i < j) {
+ if (s.charAt(i++) != s.charAt(j--)) return false;
+ }
+ return true;
+}
+```
+
+Subject: java
+Question: Distributed transactions — Saga pattern
+Answer: Microservices me ek transaction kai services pe phaili ho:
+```
+Order banao → Payment kato → Inventory ghatao → Ship karo
+```
+Agar **inventory step fail** ho jaaye? Payment to ho chuki! 😱
+**Saga = har step ka ek compensating action:**
+```
+1. Order banao (undo: order cancel)
+2. Payment kato (undo: refund)
+3. Inventory fail! → compensating: refund + order cancel
+```
+👉 Har step fail pe **ulte actions** chalao. Isliye microservices me **eventual consistency** hoti hai — turant nahi, thodi der me sab theek.
+
+Subject: java
+Question: What are Java access modifiers?
+Answer: | Modifier | Class | Package | Subclass | World |
+|----------|-------|---------|----------|-------|
+| `private` | ✅ | ❌ | ❌ | ❌ |
+| *default* | ✅ | ✅ | ❌ | ❌ |
+| `protected` | ✅ | ✅ | ✅ | ❌ |
+| `public` | ✅ | ✅ | ✅ | ✅ |
+
+Subject: java
+Question: What is the difference between `==` and `.equals()`?
+Answer: `==` compares **references** (memory addresses) for objects; `.equals()` compares **content** (if overridden).
+```java
+String a = new String("hi");
+String b = new String("hi");
+System.out.println(a == b); // false (different objects)
+System.out.println(a.equals(b)); // true (same content)
+```
+
+Subject: java
+Question: Composition vs inheritance — which to prefer?
+Answer: **Favor composition** ("has-a") over inheritance ("is-a"). Composition is more flexible, avoids fragile base-class problems, and lets you change behavior at runtime.
+```java
+class Engine { }
+class Car { private Engine engine; } // Car HAS-A Engine
+```
+
+Subject: java
+Question: 0/1 Knapsack
+Answer: DP ka "hello world". 2D table chahiye.
+```java
+static int knapsack(int[] weights, int[] values, int capacity) {
+ int n = weights.length;
+ int[][] dp = new int[n + 1][capacity + 1];
+ for (int i = 1; i <= n; i++) {
+ for (int w = 0; w <= capacity; w++) {
+ if (weights[i - 1] <= w) {
+ dp[i][w] = Math.max(
+ dp[i - 1][w], // na lo
+ values[i - 1] + dp[i - 1][w - weights[i - 1]] // lo
+ );
+ } else {
+ dp[i][w] = dp[i - 1][w]; // fit hi nahi hota
+ }
+ }
+ }
+ return dp[n][capacity];
+}
+```
+**Time:** `O(n × capacity)` | **Space:** `O(n × capacity)`
+👉 `dp[i][w]` ka matlab: *"pehle `i` items me se, `w` capacity me, max value kitni?"* — **DP me state ka matlab clearly define karna** sabse zaroori step hai.
+
+Subject: java
+Question: Scanner vs BufferedReader?
+Answer: Scanner parses tokens (`nextInt()`, `nextLine()`) — convenient but slower. BufferedReader just reads text fast; parsing is manual. For competitive coding, BufferedReader wins.
+
+Subject: java
+Question: Interview me kaise bolein?
+Answer: > *"Microservices har business capability ki alag service hai — apna DB, apna deploy. Fayda: independent scaling aur teams. Par complexity badhti hai — service discovery, circuit breakers, distributed tracing sab chahiye. Main chhote project me monolith se start karunga, aur jab scale ya team ki zaroorat ho tab services todunga."*
+⚠️ **Kabhi mat bolna** "microservices hamesha best hain" — ye junior lagta hai. Trade-offs samajhna hi asli answer hai.
+> 💡 **Interview tip:** fresher ho to production microservices ka experience fake mat karo. Bolo: *"maine ek Spring Boot monolith banaya hai, aur microservices ke concepts — API gateway, circuit breaker, saga — samajhta hoon aur ek chhote demo me try kiye hain."* Honesty + concepts = perfect combination.
+
+Subject: java
+Question: Reverse a string (without built-in reverse).
+Answer: ```java
+static String reverse(String s) {
+ // Reverses a given string without using built-in reverse methods.
+ char[] arr = s.toCharArray();
+ int left = 0, right = arr.length - 1;
+ while (left < right) {
+ char tmp = arr[left];
+ arr[left++] = arr[right];
+ arr[right--] = tmp;
+ }
+ return new String(arr);
+}
+```
+
+Subject: java
+Question: Virtual Thread kya hai?
+Answer: JVM ka khud ka **halka thread** — OS thread pe depend nahi karta directly.
+```java
+// Purana tareeka — OS thread
+new Thread(task).start();
+// Naya tareeka — virtual thread (Java 21+)
+Thread.startVirtualThread(task);
+// Ya builder se
+Thread vt = Thread.ofVirtual().name("my-vt").start(task);
+```
+| | Platform Thread (purana) | Virtual Thread (naya) |
+|---|---|---|
+| Kahan chalta hai | OS thread pe | JVM manage karta hai |
+| Memory per thread | ~1-2 MB | **~kuch KB** ✅ |
+| Kitne bana sakte ho | Hazaar | **Lakhon** ✅ |
+| Blocking pe kya hota hai | OS thread block | JVM usko utha ke doosra chala deta hai ✅ |
+👉 **Ek million virtual threads** bana sakte ho normal laptop pe. Ye pehle impossible tha.
+
+Subject: java
+Question: What is the role of `transient`?
+Answer: `transient` fields are **skipped** during serialization (e.g. passwords, cached data). After deserialization they get default values (`null`, `0`, `false`).
+
+Subject: java
+Question: Why is the `main` method `public static void`?
+Answer: - `public` — JVM must call it from outside the class.
+- `static` — JVM calls it **without creating an object** of the class.
+- `void` — it returns nothing to the JVM.
+```java
+public static void main(String[] args) { }
+```
+
+Subject: java
+Question: Platform thread se virtual thread kab ban jata hai?
+Answer: **Kabhi nahi.** Ye do alag cheezein hain:
+- Platform thread = OS thread ka wrapper
+- Virtual thread = JVM object jo carrier pe **chalta hai**
+```java
+Thread.currentThread().isVirtual(); // true/false se check karo
+```
+
+Subject: java
+Question: What are the 4 pillars of OOP?
+Answer: 1. **Encapsulation** — bundling data + methods, hiding internals (`private` fields + getters/setters).
+2. **Inheritance** — child class reuses parent's code (`extends`).
+3. **Polymorphism** — one interface, many forms (overloading + overriding).
+4. **Abstraction** — exposing *what* something does, hiding *how* (abstract classes, interfaces).
+
+Subject: java
+Question: What is runtime polymorphism?
+Answer: Method overriding resolved at runtime based on the **actual object type**, not the reference type.
+```java
+Animal a = new Dog();
+a.sound(); // "Woof" — Dog's version runs, decided at runtime
+```
+
+Subject: java
+Question: Andar se kaise kaam karta hai?
+Answer: JVM virtual threads ko **carrier threads** (chhote set of OS threads) pe chalata hai.
+```
+10,000 virtual threads
+ ↓ (JVM schedule karta hai)
+ ~8 carrier (OS) threads ← CPU cores ke barabar
+```
+**Jab virtual thread block hota hai** (database call, file read):
+- JVM usse carrier se **utha leta hai** (unmount)
+- Carrier thread kisi **doosre** virtual thread ko chalata hai
+- Blocked kaam complete ho → virtual thread **wapas mount**
+👉 Matlab: **blocking code bhi threads waste nahi karta.** Isliye connection pool ki zaroorat kam ho gayi.
+
+Subject: java
+Question: DP problem pehchano kaise?
+Answer: Ye signals dikhein to DP socho:
+| Signal | Matlab |
+|---|---|
+| "maximum / minimum ... nikalo" | Optimization → DP |
+| "kitne tareeke hain" | Counting → DP |
+| "possible hai ya nahi" | Decision → DP |
+| Har step pe **choice** ho | Take / not-take → DP |
+| Recursion likha aur **TLE** aaya | Memo lagao |
+| "longest / shortest ... subsequence" | DP |
+⚠️ **DP nahi hai jab:** har step ka best choice locally decide ho sakta hai — wo **greedy** hai. Ya subproblems overlap hi nahi karte — wo simple **divide & conquer** hai (jaise merge sort).
+
+Subject: java
+Question: Virtual vs Platform vs Reactive — comparison
+Answer: | | Platform Threads | Virtual Threads | Reactive (WebFlux) |
+|---|---|---|---|
+| Code style | Simple, blocking | Simple, blocking ✅ | Complex, callbacks |
+| Scale | ~thousands | ~millions ✅ | ~millions ✅ |
+| Debug karna | Aasan | Aasan ✅ | **Mushkil** ❌ |
+| Seekhna | Aasan | Aasan ✅ | Steep curve ❌ |
+| Stack traces | Clear | Clear ✅ | Confusing ❌ |
+👉 **Virtual threads ka asli selling point:** reactive jaisi scale, **simple blocking code ke saath.** Isliye kai teams WebFlux se wapas aa rahi hain.
+> 💡 **Interview tip:** agar interviewer Java 21 poochhe to virtual threads **sabse pehle** mention karo — ye hot topic hai. Aur yeh line bolna: *"Virtual threads ne reactive programming ki zaroorat kam kar di — ab simple blocking code bhi million requests handle kar sakta hai."* Ye dikhata hai tum **industry trends** follow karte ho, sirf syntax nahi.
+
+Subject: java
+Question: Abstract class vs interface?
+Answer: | | Abstract class | Interface |
+|--|---------------|-----------|
+| Methods | Abstract + concrete | Abstract + default/static (Java 8+) |
+| Fields | Any | `public static final` only |
+| Constructor | ✅ | ❌ |
+| Multiple inheritance | ❌ | ✅ (implement many) |
+| Use when | Shared code + state | Contract/capability |
+
+Subject: java
+Question: Difference between `break` and `continue`?
+Answer: `break` exits the loop entirely; `continue` skips the current iteration and moves to the next one.
+
+Subject: java
+Question: Circuit Breaker kya hai?
+Answer: Ek service down hai → usse **baar-baar call mat karo** — fail fast.
+```
+Normal: Payment → [call] → OK
+Down hui: Payment → [call] → timeout (5 sec waste!)
+Circuit OPEN: Payment → [turant fallback] → "Payment abhi unavailable"
+```
+**Teen states:**
+- **CLOSED** — normal, calls jaati hain
+- **OPEN** — calls block, fallback return (failures threshold cross hone pe)
+- **HALF-OPEN** — thodi der baad ek test call — pass hui to CLOSED
+👉 **Resilience4j** library Java me ye deti hai. Bina circuit breaker ke ek slow service **poori chain** ko hang kar sakti hai (cascading failure).
+
+Subject: java
+Question: Problem kya thi purane threads me?
+Answer: Java ka thread = **OS thread** = mehenga.
+```java
+// Har thread = OS thread
+new Thread(() -> handleRequest()).start();
+```
+**Problem:**
+- Ek OS thread ≈ **1-2 MB** stack memory
+- OS maximum ~**kuch hazaar** threads handle karta hai
+- Thread switch karna **mehenga** hai (context switch)
+👉 **Example:** Server pe 10,000 users ek saath aayein — 10,000 OS threads banane me memory khatam. Isliye thread pools (`ExecutorService`) aaye — par wo bhi limit hai.
+
+Subject: java
+Question: Difference between local, instance, and static variables?
+Answer: | Type | Declared | Lifetime | Default value |
+|------|----------|----------|---------------|
+| Local | Inside method | Method call | ❌ must initialize |
+| Instance | Inside class, no `static` | Object lifetime | ✅ (0, null, false) |
+| Static | Inside class, with `static` | Class lifetime | ✅ (0, null, false) |
+
+Subject: java
+Question: Microservices ki challenges
+Answer: Interview me ye bhi poochte hain:
+| Challenge | Solution |
+|---|---|
+| Service dhoondhna | Service Discovery (Eureka) |
+| Ek down → sab down | Circuit Breaker (Resilience4j) |
+| Cross-service transactions | Saga pattern |
+| Config har jagah | Config Server |
+| Logs bikhar jaana | Centralized logging (ELK) |
+| Testing mushkil | Contract testing |
+| Deploy complex | Docker + Kubernetes |
+
+Subject: java
+Question: What is encapsulation? Give an example.
+Answer: Hiding fields behind `private` and exposing controlled access via methods.
+```java
+class Account {
+ private double balance;
+ public void deposit(double amt) {
+ if (amt > 0) balance += amt; // validation possible!
+ }
+ public double getBalance() { return balance; }
+}
+```
+
+Subject: java
+Question: ThreadLocal dhyan se:
+Answer: - Lakhon threads = lakhon ThreadLocal copies = memory blast
+- Virtual threads me ThreadLocal **inheritance** off hoti hai by default
+
+Subject: java
+Question: DP hai kya?
+Answer: Do conditions poori hon to DP lagta hai:
+1. **Overlapping subproblems** — wahi chhote problems baar-baar solve ho rahe hain
+2. **Optimal substructure** — chhote answers se bada answer ban sakta hai
+**Fibonacci ka example** — dekho kitna waste ho raha hai:
+```
+ fib(5)
+ / \
+ fib(4) fib(3)
+ / \ / \
+ fib(3) fib(2) fib(2) fib(1)
+ / \
+fib(2) fib(1)
+```
+`fib(3)` **do baar**, `fib(2)` **teen baar** calculate hua. `n` bada hote hi ye exponential ho jaata hai.
+
+Subject: java
+Question: Longest Common Subsequence (LCS)
+Answer: String DP ka base question.
+```java
+static int lcs(String a, String b) {
+ int[][] dp = new int[a.length() + 1][b.length() + 1];
+ for (int i = 1; i <= a.length(); i++) {
+ for (int j = 1; j <= b.length(); j++) {
+ if (a.charAt(i - 1) == b.charAt(j - 1)) {
+ dp[i][j] = dp[i - 1][j - 1] + 1; // match → diagonal + 1
+ } else {
+ dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+ }
+ }
+ }
+ return dp[a.length()][b.length()];
+}
+```
+👉 **Subsequence ≠ substring.** Subsequence me characters continuous hone zaroori nahi (par order same rehna chahiye). `"ace"` `"abcde"` ka subsequence hai, substring nahi.
+
+Subject: java
+Question: What is garbage collection in Java?
+Answer: Automatic memory management — the JVM removes objects that are **no longer reachable** from memory. You can't force it; `System.gc()` is only a *request*. This prevents most memory leaks and dangling-pointer bugs.
+⬅️ [Back to Index](README.md) | ➡️ [Next: OOPs Concepts](02-oops-concepts.md)
+
+Subject: java
+Question: Count vowels and consonants in a string.
+Answer: ```java
+static void count(String s) {
+ int vowels = 0, consonants = 0;
+ for (char c : s.toLowerCase().toCharArray()) {
+ if (c >= 'a' && c <= 'z') {
+ if ("aeiou".indexOf(c) >= 0) vowels++;
+ else consonants++;
+ }
+ }
+ System.out.println(vowels + " vowels, " + consonants + " consonants");
+}
+```
+
+Subject: java
+Question: Climbing Stairs
+Answer: `n` seedhi, ek baar me 1 ya 2 step. Kitne tareeke?
+```java
+static int climbStairs(int n) {
+ if (n <= 2) return n;
+ int prev2 = 1, prev1 = 2;
+ for (int i = 3; i <= n; i++) {
+ int curr = prev1 + prev2;
+ prev2 = prev1;
+ prev1 = curr;
+ }
+ return prev1;
+}
+```
+👉 **Ye Fibonacci hi hai!** `nth` step pe pahunchne ke tareeke = `(n-1)` se aane ke + `(n-2)` se aane ke. Interview me ye pehchan-na hi asli skill hai.
+
+Subject: java
+Question: Distributed tracing
+Answer: Ek request 5 services se guzri aur fail hui — **kahan?**
+**Correlation ID se track karo:**
+```
+Request aayi → ID: abc123
+User Service [abc123] ...
+Order Service [abc123] ...
+Payment [abc123] ERROR! ← yahan mili
+```
+Tools: **Sleuth + Zipkin** / OpenTelemetry. Har log me same ID — poori journey ek jagah dikh jaati hai.
+
+Subject: java
+Question: What does the `static` keyword do?
+Answer: `static` members belong to the **class**, not to objects. One copy is shared by all instances. Static methods can be called without creating an object, and can only directly access other static members.
+
+Subject: java
+Question: Why are Strings immutable in Java?
+Answer: Security (safe as map keys, class names, file paths), **string pool** memory sharing, thread-safety, and cached hashcode. Any "modification" creates a new String object.
+
+Subject: java
+Question: Can we override static methods?
+Answer: **No.** Static methods belong to the class, not objects. Declaring the same static method in a child is **method hiding**, not overriding — the version called depends on the *reference type*, not the object.
+
+Subject: java
+Question: Kab virtual threads use karein?
+Answer: ✅ **Perfect for:**
+- **I/O bound kaam** — database calls, API calls, file read/write
+- Web servers — har request pe ek thread
+- Microservices — thousands of parallel calls
+❌ **NAHI for:**
+- **CPU bound kaam** — video processing, calculations, hashing
+- Kyunki CPU bound me threads ki sankhya se farak nahi padta — cores fixed hain
+👉 **Rule:** *"Wait zyada, kaam kam"* → virtual threads. *"Kaam zyada, wait kam"* → platform threads (ya parallel streams).
+
+Subject: java
+Question: Two Sum — find indices of two numbers adding to a target.
+Answer: ```java
+static int[] twoSum(int[] nums, int target) {
+ Map<Integer, Integer> seen = new HashMap<>();
+ for (int i = 0; i < nums.length; i++) {
+ int need = target - nums[i];
+ if (seen.containsKey(need)) return new int[]{seen.get(need), i};
+ seen.put(nums[i], i);
+ }
+ return new int[]{-1, -1};
+}
+```
+> O(n) time using HashMap — the classic interview favorite.
+
+Subject: java
+Question: What is the `var` keyword (Java 10+)?
+Answer: Local variable type inference — the compiler infers the type from the right-hand side. It is still **statically typed**, not dynamic.
+```java
+var list = new ArrayList<String>(); // inferred as ArrayList<String>
+```
+
+Subject: java
+Question: Recursion → DP conversion ka shortcut
+Answer: Kisi bhi recursive solution ko DP banane ka mechanical tareeka:
+```java
+// Step 1: Plain recursion likho
+int solve(int i) {
+ if (base) return baseValue;
+ return f(solve(i - 1), solve(i - 2));
+}
+// Step 2: memo array banao, 2 line add karo
+int solve(int i) {
+ if (base) return baseValue;
+ if (memo[i] != -1) return memo[i]; // ← line 1
+ return memo[i] = f(solve(i-1), solve(i-2)); // ← line 2
+}
+```
+⚠️ `memo` ko `-1` se fill karo (`Arrays.fill(memo, -1)`), `0` se nahi — kyunki `0` valid answer ho sakta hai.
+> 💡 **Interview tip:** DP question me **turant table mat banane lago.** Pehle bolo *"main brute force recursion se start karta hoon"*, wo likho, phir bolo *"yahan `fib(3)` do baar calculate ho raha hai — overlapping subproblems hain, memo laga deta hoon"*. Ye soch ka safar dikhana **seedha optimal code likhne se zyada** marks deta hai.
+
+Subject: java
+Question: Difference between `this` and `super`?
+Answer: `this` refers to the **current object** (fields, methods, constructor of the same class). `super` refers to the **parent class** (parent's fields, methods, constructor).
+
+Subject: java
+Question: — Microservices Basics 🧩
+Answer: Monolith vs Microservices — ye ab har backend interview me aata hai. Fresher se production design nahi maangte, par **concepts aur trade-offs** zaroor poochte hain.
+
+Subject: java
+Question: Memoization vs Tabulation — kaunsa better?
+Answer: | | Memoization (Top-Down) | Tabulation (Bottom-Up) |
+|---|---|---|
+| Sochna | Aasan — recursion jaisa ✅ | Thoda mushkil |
+| Speed | Thoda dheema (function calls) | **Tez** ✅ |
+| Stack overflow | Ho sakta hai ❌ | Nahi hota ✅ |
+| Sirf zaroori subproblems | Haan ✅ | Nahi, saare bharta hai |
+| Space optimize karna | Mushkil | **Aasan** ✅ |
+👉 **Interview strategy:** pehle **recursion** likho, phir **memo** lagao, phir bolo *"ise tabulation me convert kar sakta hoon aur space `O(1)` kar sakta hoon"*. Ye progression dikhana bahut accha impression deta hai.
+
+Subject: java
+Question: What is the difference between `++i` and `i++`?
+Answer: `++i` increments **then** returns the value; `i++` returns the value **then** increments.
+```java
+int i = 5;
+System.out.println(++i); // 6
+int j = 5;
+System.out.println(j++); // 5 (j is now 6)
+```
+
+Subject: java
+Question: Difference between byte streams and character streams?
+Answer: Byte streams (`InputStream`/`OutputStream`) handle raw binary data (images, files). Character streams (`Reader`/`Writer`) handle text with proper character encoding.
+
+Subject: java
+Question: What does the `final` keyword do?
+Answer: - `final` variable → constant (can't be reassigned)
+- `final` method → can't be overridden
+- `final` class → can't be extended (e.g. `String`)
+
+Subject: java
+Question: Asynchronous (Events/Message Queue)
+Answer: ```
+Order Service → Kafka: "OrderCreated event"
+Payment Service: apne time pe consume karke process karega
+```
+- **Loosely coupled** — Payment down ho to event queue me wait karega
+- Par complex — event ordering, duplicates handle karne padte hain
+
+Subject: java
+Question: Remove duplicates from an array.
+Answer: ```java
+static int[] removeDuplicates(int[] arr) {
+ return Arrays.stream(arr).distinct().toArray();
+}
+// Or without streams: use a LinkedHashSet to preserve order
+```
+
+Subject: java
+Question: Why is Java called platform-independent?
+Answer: Java source code compiles to **bytecode** (`.class` files), not machine code. Bytecode runs on any OS that has a JVM — *"Write Once, Run Anywhere"*.
+
+Subject: java
+Question: What are JDK, JRE, and JVM?
+Answer: - **JVM (Java Virtual Machine)** — runs Java bytecode; makes Java platform-independent.
+- **JRE (Java Runtime Environment)** — JVM + libraries needed to *run* Java programs.
+- **JDK (Java Development Kit)** — JRE + compiler (`javac`) + tools needed to *develop* Java programs.
+> JDK ⊃ JRE ⊃ JVM
+
+Subject: java
+Question: What is the String pool?
+Answer: A special memory area where string **literals** are stored and reused.
+```java
+String a = "hi"; // pool
+String b = "hi"; // same pool object
+String c = new String("hi"); // new heap object
+System.out.println(a == b); // true
+System.out.println(a == c); // false
+```
+
+Subject: java
+Question: Service Discovery aur API Gateway
+Answer: **API Gateway** — sab requests ka ek entry point:
+```
+Client → API Gateway → User Service
+ → Order Service
+ → Payment Service
+```
+Kaam: routing, auth, rate limiting, logging. (Spring Cloud Gateway)
+**Service Discovery** — services ek dusre ko dhoondhein kaise:
+- Har service registry (Eureka/Consul) me register hoti hai
+- Kisi ko call karna ho → registry se address poochho
+- Kyunki cloud me instances up/down hote rehte hain, IPs dynamic hoti hain
+
+Subject: java
+Question: — Virtual Threads (Java 21) 🚀
+Answer: Java 21 ka sabse bada feature. **Project Loom** se aaya — aur ye server-side Java ka poora game badal deta hai. Interviews me ab regularly poocha jaata hai.
+
+Subject: java
+Question: What are the 8 primitive data types in Java?
+Answer: `byte` (1B), `short` (2B), `int` (4B), `long` (8B), `float` (4B), `double` (8B), `char` (2B), `boolean` (~1 bit, JVM-dependent).
+
+Subject: java
+Question: Merge two sorted arrays into one sorted array.
+Answer: ```java
+static int[] merge(int[] a, int[] b) {
+ int[] res = new int[a.length + b.length];
+ int i = 0, j = 0, k = 0;
+ while (i < a.length && j < b.length)
+ res[k++] = (a[i] <= b[j]) ? a[i++] : b[j++];
+ while (i < a.length) res[k++] = a[i++];
+ while (j < b.length) res[k++] = b[j++];
+ return res;
+}
+```
+
+Subject: java
+Question: ExecutorService ke saath
+Answer: ```java
+// Java 21 — har task ko apna virtual thread
+try (ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor()) {
+ for (int i = 0; i < 10_000; i++) {
+ int taskId = i;
+ executor.submit(() -> {
+ Thread.sleep(1000); // blocking OK — thread waste nahi hota
+ return "Task " + taskId;
+ });
+ }
+} // auto-close — saare tasks ka wait
+```
+👉 **`newVirtualThreadPerTaskExecutor()`** — pool nahi, har task pe naya virtual thread. Thread pool sizing ka tension khatam.
+
+Subject: java
+Question: What is the difference between a class and an object?
+Answer: A **class** is a blueprint/template; an **object** is a real instance of that blueprint in memory.
+```java
+class Car { String color; } // blueprint
+Car myCar = new Car(); // object
+```
+
+Subject: java
+Question: Coin Change — minimum coins
+Answer: Classic DP question.
+```java
+static int coinChange(int[] coins, int amount) {
+ int[] dp = new int[amount + 1];
+ Arrays.fill(dp, amount + 1); // "infinity" ki jagah
+ dp[0] = 0; // 0 banane ke liye 0 coins
+ for (int i = 1; i <= amount; i++) {
+ for (int coin : coins) {
+ if (coin <= i) {
+ dp[i] = Math.min(dp[i], dp[i - coin] + 1);
+ }
+ }
+ }
+ return dp[amount] > amount ? -1 : dp[amount];
+}
+```
+⚠️ **Greedy yahan kaam nahi karta!** `coins = [1, 3, 4]`, `amount = 6`:
+- Greedy: `4 + 1 + 1` = **3 coins**
+- Optimal: `3 + 3` = **2 coins** ✅
+Ye example yaad rakho — interviewer greedy try karwata hai aur phir yahi counter-example poochta hai.
+
+Subject: java
+Question: Find the largest and second largest element in an array.
+Answer: ```java
+static void twoLargest(int[] arr) {
+ int max = Integer.MIN_VALUE, second = Integer.MIN_VALUE;
+ for (int n : arr) {
+ if (n > max) { second = max; max = n; }
+ else if (n > second && n != max) second = n;
+ }
+ System.out.println("Largest: " + max + ", Second: " + second);
+}
+```
+
+Subject: java
+Question: Serializable vs Externalizable?
+Answer: `Serializable` me JVM sab kuch automatic karta hai (reflection-based, thoda slow). `Externalizable` me tumhe `writeExternal()` / `readExternal()` khud implement karne padte hain — full control over *kya* aur *kaise* serialize ho. Performance-critical cases me useful, warna `Serializable` kaafi hai.
+
+Subject: java
+Question: Find the missing number from 1 to n.
+Answer: ```java
+static int missingNumber(int[] arr, int n) {
+ long expected = (long) n * (n + 1) / 2;
+ long actual = 0;
+ for (int x : arr) actual += x;
+ return (int) (expected - actual);
+}
+```
+
+Subject: java
+Question: DP problem kaise solve karein — 5 step method
+Answer: Ye process follow karo, DP darawni nahi lagegi:
+1. **State define karo** — `dp[i]` ka matlab kya hai? (sabse important step)
+2. **Recurrence relation** — `dp[i]` chhote answers se kaise banega?
+3. **Base case** — sabse chhota answer kya hai?
+4. **Order** — table kis direction me bharna hai?
+5. **Answer kahan hai** — `dp[n]`? `dp[n][m]`? ya max of all?
+
+Subject: java
+Question: Spring Boot me virtual threads
+Answer: Ek line ki config:
+```properties
+
+Subject: java
+Question: House Robber
+Answer: Bagal wale ghar nahi loot sakte. Max kitna milega?
+```java
+static int rob(int[] houses) {
+ int prev2 = 0, prev1 = 0;
+ for (int money : houses) {
+ int curr = Math.max(prev1, // ye ghar chhod do
+ prev2 + money); // ye ghar loot lo
+ prev2 = prev1;
+ prev1 = curr;
+ }
+ return prev1;
+}
+```
+**DP ka core question:** har step pe **do choice** — lo ya chhodo. Dono ka max le lo.
+
+Subject: java
+Question: What happens during Java compilation and execution?
+Answer: `javac` compiles `.java` → `.class` (bytecode). JVM loads the class (ClassLoader), verifies bytecode, and executes it — interpreting it and JIT-compiling hot code paths to native machine code.
+
+Subject: java
+Question: What are wrapper classes? What is autoboxing/unboxing?
+Answer: Wrapper classes wrap primitives into objects: `int → Integer`, `char → Character`, etc.
+- **Autoboxing:** primitive → object automatically (`Integer x = 5;`)
+- **Unboxing:** object → primitive automatically (`int y = x;`)
+
+Subject: java
+Question: Can we overload the `main` method?
+Answer: **Yes** — but JVM only calls `main(String[] args)`. Other overloads must be called manually.
+```java
+public static void main(String[] args) { main(10); }
+public static void main(int x) { System.out.println(x); }
+```
+
+Subject: java
+Question: Interview me kaise explain karein?
+Answer: > *"Virtual threads JVM-managed hain, OS threads nahi. Ek million tak bana sakte ho kyunki har thread sirf kuch KB leta hai. Jab virtual thread block hota hai — jaise database call pe — JVM usse carrier thread se hata deta hai aur carrier doosra virtual thread chalata hai. Isliye I/O-heavy apps me thread pool sizing ka tension khatam. Par CPU-bound kaam me fayda nahi, kyunki wahan cores hi limit hain. Aur synchronized blocks pinning kar sakte hain, isliye ReentrantLock better hai."*
+👉 Ye 30-second answer **saare important points** cover karta hai.
+
+Subject: java
+Question: What are default values of data types?
+Answer: For instance/static variables: numbers → `0`/`0.0`, `char` → `'\u0000'`, `boolean` → `false`, objects → `null`. **Local variables have no defaults** — using them uninitialized is a compile error.
+
+Subject: java
+Question: Method overloading vs method overriding?
+Answer: | | Overloading | Overriding |
+|--|------------|------------|
+| Where | Same class | Parent-child |
+| Signature | Different params | Same signature |
+| Binding | Compile-time | Runtime |
+| Return type | Can differ | Same or covariant |
+
+Subject: java
+Question: Find the first non-repeated character.
+Answer: ```java
+static char firstNonRepeated(String s) {
+ Map<Character, Integer> freq = new LinkedHashMap<>();
+ for (char c : s.toCharArray()) freq.merge(c, 1, Integer::sum);
+ for (var e : freq.entrySet())
+ if (e.getValue() == 1) return e.getKey();
+ return '\0';
+}
+```
+
+Subject: java
+Question: Memoization (Top-Down) kya hai?
+Answer: Recursion + answers ko cache karna.
+```java
+static long[] memo;
+static long fib(int n) {
+ if (n <= 1) return n;
+ if (memo[n] != 0) return memo[n]; // pehle se calculated?
+ memo[n] = fib(n - 1) + fib(n - 2); // store karo
+ return memo[n];
+}
+// Call
+memo = new long[n + 1];
+fib(n);
+```
+**Time:** `O(2n)` → **`O(n)`** | **Space:** `O(n)` + recursion stack
+👉 Sirf **do line** add ki (cache check + cache store) aur exponential se linear ho gaya. Yahi DP ka poora essence hai.
+
+Subject: java
+Question: Monolith kya hai?
+Answer: Poora application **ek hi codebase + ek hi deployable unit**.
+```
+┌─────────────────────────────┐
+│ MY APP │
+│ Users + Orders + Payments │
+│ + Products + Notifications │
+└─────────────────────────────┘
+ ↓
+ Ek database
+```
+**Faayde:** simple, develop/test/deploy aasan, chhoti team ke liye best
+**Problems:**
+- Ek feature ka bug → poori app down
+- Ek module ko scale karna ho → poori app scale karni padti hai
+- 50 developers ek codebase pe → merge conflicts daily

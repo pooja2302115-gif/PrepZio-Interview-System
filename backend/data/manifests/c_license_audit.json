@@ -1,0 +1,44 @@
+{
+  "subject": "c",
+  "audit_status": "LICENSE_AUDIT_COMPLETE_PENDING_MANUAL_SOURCE_VERIFICATION",
+  "intended_reuse": "No extraction, rewriting, training, or approval should proceed until source reuse is authorized.",
+  "sources": [
+    {
+      "filename": "C Programming.pdf",
+      "identified_source": "Thomson Course Technology PTR publisher front matter; http://www.courseptr.com",
+      "license": "All rights reserved; written permission required",
+      "reuse_decision": "PROHIBITED",
+      "training_permission": "Not established",
+      "evidence": [
+        "Copyright notice: © 2008 Thomson Course Technology.",
+        "Explicit statement: 'All rights reserved.'",
+        "Explicit restriction against reproduction or transmission, including electronic/mechanical reproduction and information storage/retrieval systems.",
+        "Permission must come from Thomson Course Technology PTR."
+      ],
+      "manual_verification_required": true,
+      "unresolved_questions": [
+        "No rights grant or written license was included.",
+        "Publisher permission would be required before reuse or training."
+      ]
+    },
+    {
+      "filename": "C question and answer.pdf",
+      "identified_source": "Unverified: likely source references www.cpp-progams.blogspot.com and http://www.freejobalert.com/clanguage-",
+      "license": "LICENSE_UNVERIFIED",
+      "reuse_decision": "LICENSE_UNVERIFIED",
+      "training_permission": "Not established",
+      "evidence": [
+        "No explicit copyright statement was found in inspected text.",
+        "No license text or reuse permission was found.",
+        "The document includes interview reference material but does not state publication terms.",
+        "No author or publisher is identified in the PDF metadata."
+      ],
+      "manual_verification_required": true,
+      "unresolved_questions": [
+        "Verify the copyright holder and original host.",
+        "Verify current terms at the original source.",
+        "Obtain explicit written reuse permission if required."
+      ]
+    }
+  ]
+}

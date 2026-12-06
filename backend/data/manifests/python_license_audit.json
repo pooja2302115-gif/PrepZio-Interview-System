@@ -1,0 +1,25 @@
+{
+  "subject": "python",
+  "sources": [
+    {
+      "source_id": "pyshine_python",
+      "name": "PyShine Python Interview Questions",
+      "url": "https://github.com/pyshine-labs/python-interview-questions",
+      "license": "CC0-1.0",
+      "copyright": "PyShine",
+      "attribution": "CC0 1.0 Public Domain",
+      "status": "APPROVED",
+      "reuse_decision": "APPROVED"
+    },
+    {
+      "source_id": "codeprep",
+      "name": "CodePrep Open Interview Questions",
+      "url": "https://github.com/codeprepdev/codeprep-questions",
+      "license": "CC-BY-4.0",
+      "copyright": "CodePrep",
+      "attribution": "Questions from CodePrep (https://codeprep.dev), CC-BY-4.0.",
+      "status": "APPROVED",
+      "reuse_decision": "APPROVED"
+    }
+  ]
+}

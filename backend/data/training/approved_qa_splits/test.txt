@@ -1,0 +1,954 @@
+Subject: java
+Question: Difference table
+Answer: | | `Comparable` | `Comparator` |
+|---|---|---|
+| Package | `java.lang` | `java.util` |
+| Method | `compareTo(o)` | `compare(a, b)` |
+| Kahan likha jaata hai | Class ke **andar** | Class ke **bahar** |
+| Kitne ordering | Sirf 1 (natural) | Unlimited |
+| Class modify karni padti? | ✅ Haan | ❌ Nahi |
+| Kab use karo | Ek obvious default order ho (age, id) | Multiple / situational ordering |
+👉 **Third-party class** (jiska code tumhare paas nahi) sort karna ho to `Comparator` hi ek option hai.
+
+Subject: java
+Question: Quick sort ka worst case kab aata hai?
+Answer: Jab pivot hamesha **sabse chhota ya sabse bada** nikle — tab partition `1` aur `n-1` me batta hai, balanced nahi.
+👉 **Ironic baat:** already **sorted array** pe (last element pivot lene par) quick sort ka **worst case** aata hai! Ye favourite trick question hai.
+**Bachne ke tareeke:**
+- **Random pivot** chuno
+- **Median-of-three** — first, mid, last ka median lo
+- Java ka **Dual-Pivot QuickSort** do pivots use karta hai
+
+Subject: java
+Question: Remove duplicates while keeping order.
+Answer: ```java
+List<Integer> unique = nums.stream()
+ .distinct()
+ .collect(Collectors.toList());
+```
+`distinct()` first occurrence rakhta hai — LinkedHashSet wala logic internally.
+
+Subject: java
+Question: `TreeSet` me `null` kyun nahi daal sakte?
+Answer: `TreeSet` har element ko sort karne ke liye `compareTo()` call karta hai. `null.compareTo(...)` → **NPE**.
+```java
+TreeSet<String> set = new TreeSet<>();
+set.add(null); // 💥 NullPointerException
+```
+`HashSet` me `null` chalta hai kyunki wo sirf hash nikalta hai, compare nahi karta (`null` ka hash 0 maan leta hai).
+
+Subject: java
+Question: Shortest path in unweighted graph
+Answer: **BFS hi hai** — level by level jaa raha hai, pehli baar pahunche wahi shortest.
+```java
+static int shortestPath(List<List<Integer>> graph, int src, int dest) {
+ boolean[] visited = new boolean[graph.size()];
+ Queue<int[]> queue = new LinkedList<>();
+ queue.offer(new int[]{src, 0}); // {node, distance}
+ visited[src] = true;
+ while (!queue.isEmpty()) {
+ int[] curr = queue.poll();
+ int node = curr[0], dist = curr[1];
+ if (node == dest) return dist;
+ for (int neighbor : graph.get(node)) {
+ if (!visited[neighbor]) {
+ visited[neighbor] = true;
+ queue.offer(new int[]{neighbor, dist + 1});
+ }
+ }
+ }
+ return -1;
+}
+```
+⚠️ **BFS shortest kyun deta hai?** Kyunki level 0 pe source, level 1 pe 1-doori wale, level 2 pe 2-doori wale... **pehli baar** milne pe wahi shortest hai. DFS se pehli baar milna shortest **nahi** hota.
+
+Subject: java
+Question: What is the diamond operator `<>`?
+Answer: Java 7+ me compiler khud type infer kar leta hai, so right side pe type repeat karne ki zaroorat nahi:
+```java
+Map<String, List<Integer>> map = new HashMap<>(); // pehle new HashMap<String, List<Integer>>() likhna padta tha
+```
+
+Subject: java
+Question: Template Method Pattern
+Answer: Algorithm ka **skeleton fix**, steps subclasses bharein.
+```java
+abstract class DataProcessor {
+ // Template method — final, order fix hai
+ final void process() {
+ readData();
+ processData();
+ saveData();
+ }
+ abstract void readData(); // subclasses define karenge
+ abstract void processData();
+ void saveData() { // common — sabke liye same
+ System.out.println("Saving to DB");
+ }
+}
+class CsvProcessor extends DataProcessor {
+ void readData() { System.out.println("Reading CSV"); }
+ void processData() { System.out.println("Parsing CSV"); }
+}
+class JsonProcessor extends DataProcessor {
+ void readData() { System.out.println("Reading JSON"); }
+ void processData() { System.out.println("Parsing JSON"); }
+}
+```
+👉 **"Hollywood principle":** *"Don't call us, we'll call you"* — parent class flow control karta hai, child sirf steps deta hai.
+
+Subject: java
+Question: Why must you override `equals()` AND `hashCode()` together?
+Answer: - `hashCode()` decides **kaunsa bucket**.
+- `equals()` decides **bucket ke andar kaunsi entry**.
+Sirf `equals()` override kiya → equal objects different buckets me → `get()` null dega. Sirf `hashCode()` → saare objects ek bucket me → O(n) performance. **Contract:** equal objects ka same hashCode hona chahiye.
+
+Subject: java
+Question: Top K Frequent Elements
+Answer: ```java
+static int[] topKFrequent(int[] nums, int k) {
+ // Step 1: frequency count
+ Map<Integer, Integer> freq = new HashMap<>();
+ for (int num : nums) freq.merge(num, 1, Integer::sum);
+ // Step 2: min-heap by frequency
+ PriorityQueue<Map.Entry<Integer, Integer>> minHeap = 
+ new PriorityQueue<>((a, b) -> a.getValue() - b.getValue());
+ for (Map.Entry<Integer, Integer> entry : freq.entrySet()) {
+ minHeap.offer(entry);
+ if (minHeap.size() > k) minHeap.poll();
+ }
+ // Step 3: collect
+ int[] result = new int[k];
+ for (int i = k - 1; i >= 0; i--) result[i] = minHeap.poll().getKey();
+ return result;
+}
+```
+👉 **Pattern yaad rakho:** frequency + min-heap = top-K problems ka 90% solution.
+
+Subject: java
+Question: Number of Islands — DFS on grid
+Answer: Topic 49 me tha — ab samjho **kyun** kaam karta hai.
+```java
+static int numIslands(char[][] grid) {
+ int count = 0;
+ for (int i = 0; i < grid.length; i++)
+ for (int j = 0; j < grid[0].length; j++)
+ if (grid[i][j] == '1') {
+ count++;
+ dfs(grid, i, j); // poora island "doobo" do
+ }
+ return count;
+}
+static void dfs(char[][] grid, int i, int j) {
+ if (i < 0 || i >= grid.length || j < 0 || j >= grid[0].length
+ || grid[i][j] != '1') return;
+ grid[i][j] = '0'; // visited mark
+ dfs(grid, i+1, j); dfs(grid, i-1, j);
+ dfs(grid, i, j+1); dfs(grid, i, j-1);
+}
+```
+👉 **Grid = graph.** Har cell ek node hai, char neighbors uske edges. DFS se connected component ka count nikal jaata hai.
+
+Subject: java
+Question: Find Median from Stream
+Answer: Do heaps — **max-heap** (left half) + **min-heap** (right half).
+```java
+class MedianFinder {
+ PriorityQueue<Integer> left = new PriorityQueue<>((a, b) -> b - a); // max-heap
+ PriorityQueue<Integer> right = new PriorityQueue<>(); // min-heap
+ void addNum(int num) {
+ left.offer(num);
+ right.offer(left.poll()); // left ka max right me
+ if (right.size() > left.size()) {
+ left.offer(right.poll()); // balance karo
+ }
+ }
+ double findMedian() {
+ if (left.size() > right.size()) return left.peek();
+ return (left.peek() + right.peek()) / 2.0;
+ }
+}
+```
+**Logic:**
+- `left` = chhota aadha (max-heap, top pe sabse bada)
+- `right` = bada aadha (min-heap, top pe sabse chhota)
+- Median = dono ke tops ka average (ya left ka top)
+**Time:** add `O(log n)`, median `O(1)`
+
+Subject: dsa
+Question: Contains Duplicate Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+Answer: """
+Contains Duplicate
+Given an integer array nums, return true if any value appears at least twice in the array, and return false if every element is distinct.
+
+Example :
+Input: nums = [1,2,3,1]
+Output: true
+Hint: Use sets
+"""
+
+def contains_duplicate(nums):
+ return len(nums) != len(set(nums))
+
+nums = [1,2,3,1]
+print(contains_duplicate(nums)) # Output: true
+
+"""
+Since the set() method runs n times, the overall time complexity of the contains_duplicate function is O(n), where n is the
+length of the input array nums. O(n), where n is the length of the input array nums, as in the worst case, the set seen may 
+store all unique elements of the array.
+"""
+
+Subject: python
+Question: What is the difference between a list and a tuple?
+Answer: | Feature | List | Tuple |
+|---------|------|-------|
+| Syntax | `[1, 2, 3]` | `(1, 2, 3)` |
+| Mutability | Mutable | Immutable |
+| Methods | Many (append, remove, sort...) | Few (count, index) |
+| Memory | More | Less |
+| Speed | Slower | Faster |
+| Use as dict key | No | Yes |
+| Use as set element | No | Yes |
+```python
+import sys
+lst = [1, 2, 3, 4, 5]
+tpl = (1, 2, 3, 4, 5)
+print(sys.getsizeof(lst)) # ~104 bytes (overhead for mutability)
+print(sys.getsizeof(tpl)) # ~64 bytes
+# Tuple as dict key (lists can't do this)
+locations = {(40.7128, -74.0060): "New York", (34.0522, -118.2437): "LA"}
+```
+
+Subject: java
+Question: Interview me complexity kaise batayein?
+Answer: Sirf `O(n)` bolna kaafi nahi — **wajah** bhi batao:
+> ❌ *"Ye `O(n)` hai."*
+>
+> ✅ *"Time `O(n)` hai kyunki main array ek hi baar traverse kar raha hoon, aur HashMap ka lookup `O(1)` hai. Space bhi `O(n)` hai worst case me, jab saare elements distinct hon aur map me chale jaayein."*
+**Dono batao — time aur space.** Log space bhool jaate hain, aur interviewer aksar wahi follow-up karta hai.
+> 💡 **Interview tip:** code likhne ke **turant baad, bina pooche** complexity bol do — *"iska time `O(n log n)` hai aur space `O(n)`"*. Ye chhoti si aadat bahut mature dikhati hai. Aur agar solution optimal nahi hai to **khud bol do** — *"abhi `O(n2)` hai, HashMap se `O(n)` kar sakta hoon"*. Ye honesty interviewer ko impress karti hai.
+
+Subject: java
+Question: Linked list reverse karo
+Answer: Sabse zyada poocha jaane wala question. Teen pointers chahiye.
+```java
+static Node reverse(Node head) {
+ Node prev = null, curr = head;
+ while (curr != null) {
+ Node nextTemp = curr.next; // aage ka reference bachao
+ curr.next = prev; // arrow ulta karo
+ prev = curr; // dono aage badhao
+ curr = nextTemp;
+ }
+ return prev; // prev hi naya head hai
+}
+```
+**Time:** `O(n)` | **Space:** `O(1)`
+⚠️ `nextTemp` bachana **zaroori** hai. `curr.next = prev` karte hi aage ka link kho jaata hai — phir list ka baaki hissa gum.
+**Recursive version** (bhi poocha jaata hai):
+```java
+static Node reverseRec(Node head) {
+ if (head == null || head.next == null) return head;
+ Node newHead = reverseRec(head.next);
+ head.next.next = head; // peeche wale ka arrow ulta
+ head.next = null;
+ return newHead;
+}
+```
+
+Subject: java
+Question: Teen threads se "ABC ABC ABC" print karo
+Answer: Turn variable se control:
+```java
+class ABCPrinter {
+ private int turn = 0; // 0=A, 1=B, 2=C
+ private final Object lock = new Object();
+ private final int times = 3;
+ void printLetter(int myTurn, String letter) {
+ for (int i = 0; i < times; i++) {
+ synchronized (lock) {
+ while (turn != myTurn) {
+ try { lock.wait(); } catch (InterruptedException e) { }
+ }
+ System.out.print(letter);
+ turn = (turn + 1) % 3; // agle ka turn
+ lock.notifyAll();
+ }
+ }
+ }
+}
+new Thread(() -> p.printLetter(0, "A")).start();
+new Thread(() -> p.printLetter(1, "B")).start();
+new Thread(() -> p.printLetter(2, "C")).start();
+```
+👉 `turn` variable hi conductor hai — kiska turn hai wahi chalega, baaki wait.
+
+Subject: java
+Question: Message Queue kyun?
+Answer: Slow kaam ko **baad me** karo — user ko turant response do.
+```
+❌ Bina queue: Order place → email bhejo (2 sec) → payment SMS (2 sec) → response (user 5 sec wait!)
+✅ Queue ke saath: Order place → queue me daalo → turant response
+ Email worker: apne time pe bhejega
+```
+**Use cases:** emails, notifications, image processing, report generation
+**Tools:** Kafka (high-throughput events), RabbitMQ (task queues)
+
+Subject: java
+Question: Strings are IMMUTABLE 🔒
+Answer: Once created, a String object **can never be changed**. Every "change" secretly creates a **new** object.
+```java
+String s = "hello";
+s.toUpperCase(); // creates "HELLO"... and throws it away!
+System.out.println(s); // hello (original untouched)
+s = s.toUpperCase(); // ✅ catch the NEW string
+System.out.println(s); // HELLO
+```
+**Analogy 📜:** A String is a **printed page**, not a whiteboard. To "edit" it, the printer prints a fresh page — the old one stays in the bin until the garbage collector empties it.
+
+Subject: java
+Question: Difference between local, instance, and static variables?
+Answer: | Type | Declared | Lifetime | Default value |
+|------|----------|----------|---------------|
+| Local | Inside method | Method call | ❌ must initialize |
+| Instance | Inside class, no `static` | Object lifetime | ✅ (0, null, false) |
+| Static | Inside class, with `static` | Class lifetime | ✅ (0, null, false) |
+
+Subject: java
+Question: What is the String pool?
+Answer: A special memory area where string **literals** are stored and reused.
+```java
+String a = "hi"; // pool
+String b = "hi"; // same pool object
+String c = new String("hi"); // new heap object
+System.out.println(a == b); // true
+System.out.println(a == c); // false
+```
+
+Subject: java
+Question: HashSet — the "no duplicates" bouncer 🚪
+Answer: ```java
+import java.util.HashSet;
+HashSet<Integer> seen = new HashSet<>();
+seen.add(5); // true (added)
+seen.add(5); // false (already inside — rejected!)
+seen.size(); // 1
+```
+Perfect for: "count UNIQUE visitors", "have I seen this before?" questions.
+
+Subject: java
+Question: Builder Pattern
+Answer: Bahut parameters hone pe constructor ugly ho jaata hai.
+```java
+// ❌ Telescoping constructor
+new User("Ashu", "ashu@email.com", 22, "Delhi", "9999999999", true, false, "Male");
+// 8 parameters — kaunsa kya hai?!?!?
+// ✅ Builder
+User user = new User.Builder("Ashu", "ashu@email.com")
+ .age(22)
+ .city("Delhi")
+ .phone("9999999999")
+ .build();
+```
+```java
+class User {
+ private final String name, email, city, phone;
+ private final int age;
+ private User(Builder b) {
+ this.name = b.name; this.email = b.email;
+ this.age = b.age; this.city = b.city; this.phone = b.phone;
+ }
+ static class Builder {
+ private String name, email, city, phone;
+ private int age;
+ Builder(String name, String email) { // required fields
+ this.name = name; this.email = email;
+ }
+ Builder age(int age) { this.age = age; return this; }
+ Builder city(String city) { this.city = city; return this; }
+ Builder phone(String phone) { this.phone = phone; return this; }
+ User build() { return new User(this); }
+ }
+}
+```
+👉 **`return this`** — method chaining possible hoti hai. Lombok ka `@Builder` ye automatically generate kar deta hai.
+
+Subject: java
+Question: Virtual Thread kya hai?
+Answer: JVM ka khud ka **halka thread** — OS thread pe depend nahi karta directly.
+```java
+// Purana tareeka — OS thread
+new Thread(task).start();
+// Naya tareeka — virtual thread (Java 21+)
+Thread.startVirtualThread(task);
+// Ya builder se
+Thread vt = Thread.ofVirtual().name("my-vt").start(task);
+```
+| | Platform Thread (purana) | Virtual Thread (naya) |
+|---|---|---|
+| Kahan chalta hai | OS thread pe | JVM manage karta hai |
+| Memory per thread | ~1-2 MB | **~kuch KB** ✅ |
+| Kitne bana sakte ho | Hazaar | **Lakhon** ✅ |
+| Blocking pe kya hota hai | OS thread block | JVM usko utha ke doosra chala deta hai ✅ |
+👉 **Ek million virtual threads** bana sakte ho normal laptop pe. Ye pehle impossible tha.
+
+Subject: dsa
+Question: Key with the Highest Value Define a function which takes a dictionary as a parameter and returns the key with the highest value in a dictionary.
+Answer: """
+Key with the Highest Value
+Define a function which takes a dictionary as a parameter and returns the key with the highest value in a dictionary.
+
+Example:
+my_dict = {'a': 5, 'b': 9, 'c': 2}
+max_value_key(my_dict))
+Output: b
+"""
+
+def max_value_key(my_dict): 
+ max_value = float('-inf')
+ result_key = None
+ for current_key, current_value in my_dict.items():
+ if current_value > max_value:
+ max_value = current_value
+ result_key = current_key
+ return result_key
+
+# def max_value_key(my_dict):
+# return max(my_dict, key=my_dict.get)
+
+my_dict = {'a': 5, 'b': 9, 'c': 2}
+print(max_value_key(my_dict)) # Output: b
+
+"""
+Time Complexity:
+The overall time complexity of the max_value_key function is O(n), where n is the number of elements in the dictionary my_dict.
+The function iterates through all the key-value pairs in my_dict using the for loop.
+Each iteration involves a comparison (if current_value > max_value) and a potential assignment, both of which are O(1) perations.
+
+Space Complexity:
+The space complexity of the max_value_key function is O(1).
+The function uses a constant amount of extra space to store two variables: max_value (to track the maximum value) and 
+result_key (to track the corresponding key). No additional data structures or intermediate results are created during execution.
+"""
+
+Subject: cpp
+Question: Suppose your team decides that the number of iterations/recursions necessary to guarantee required precision can be determined at compile time. Further it has been determined that double-precision floating-point numbers are the only type that needs to be supported. How would you re-write your algorithm to be computed at compile time instead of run time?
+Answer: Possible answer if starting with the Gregory Sum is stated below -- answer for
+other series methods are similar.
+
+\begin{minted}[mathescape,
+               linenos,
+               numbersep=5pt,
+               gobble=2,
+               frame=lines,
+               framesep=2mm]{cpp}
+
+    \* meta_pi.h *\
+    namespace wbp {
+
+    // General case
+    template<unsigned int N, typename T = double>
+    struct GregorySum {
+        static constexpr T sum =
+         ( (N % 2) ? 1.0 : -1.0 ) / ( 2*N - 1 ) +  GregorySum<N - 1, T>::sum;
+    };
+
+    // Specialized stop case
+    template<typename T>
+    struct GregorySum<1, T> {
+        static constexpr T sum = 1;
+    };
+
+    template< unsigned int N >
+    double compute_meta_pi() {
+        return 4.0*GregorySum< N >::sum;
+    }
+
+    }
+\end{minted}
+
+Usage: \verb|wbp::compute_meta_pi<101>()|
+
+Subject: java
+Question: Fibonacci number
+Answer: ```java
+static int fib(int n) {
+ if (n <= 1) return n; // fib(0)=0, fib(1)=1
+ return fib(n - 1) + fib(n - 2); // two branches!
+}
+// 0 1 1 2 3 5 8 13 ... → fib(6) = 8
+```
+⚠️ **Interview follow-up:** "Why is this slow for n=50?" — because it recalculates the same values millions of times (fib(48) computed twice, fib(47) three times...). Fix = memoization or a simple loop. Saying this out loud = instant bonus points 🏆
+
+Subject: java
+Question: Common complexities — tez se slow
+Answer: | Big-O | Naam | Example |
+|---|---|---|
+| `O(1)` | Constant | `arr[5]`, `map.get()` |
+| `O(log n)` | Logarithmic | Binary search |
+| `O(n)` | Linear | Ek loop |
+| `O(n log n)` | Linearithmic | Merge sort, `Arrays.sort()` |
+| `O(n2)` | Quadratic | Nested loop |
+| `O(2n)` | Exponential | Bina memo wala recursion |
+| `O(n!)` | Factorial | Saare permutations |
+**Feel ke liye** — `n = 1,000,000` pe roughly:
+| Complexity | Steps |
+|---|---|
+| `O(log n)` | ~20 |
+| `O(n)` | 10 lakh |
+| `O(n log n)` | 2 crore |
+| `O(n2)` | 10 kharab ❌ (ghanton lagega) |
+
+Subject: java
+Question: `HashSet`, `LinkedHashSet`, `TreeSet` — difference?
+Answer: | | `HashSet` | `LinkedHashSet` | `TreeSet` |
+|---|---|---|---|
+| Order | Koi nahi | **Insertion order** | **Sorted order** |
+| add/remove/contains | `O(1)` | `O(1)` | `O(log n)` |
+| Andar se | `HashMap` | `LinkedHashMap` | `TreeMap` (Red-Black tree) |
+| `null` allowed | ✅ ek | ✅ ek | ❌ (NPE dega) |
+| Kya chahiye object me | `equals`+`hashCode` | `equals`+`hashCode` | `Comparable`/`Comparator` |
+👉 Speed chahiye → `HashSet`. Order yaad rakhna hai → `LinkedHashSet`. Sorted chahiye → `TreeSet`.
+
+Subject: java
+Question: Print all primes up to n (Sieve of Eratosthenes).
+Answer: ```java
+static void sieve(int n) {
+ boolean[] composite = new boolean[n + 1];
+ for (int i = 2; (long) i * i <= n; i++)
+ if (!composite[i])
+ for (int j = i * i; j <= n; j += i) composite[j] = true;
+ for (int i = 2; i <= n; i++)
+ if (!composite[i]) System.out.print(i + " ");
+}
+```
+
+Subject: java
+Question: — Custom Exceptions & Best Practices ⚠️
+Answer: Exception handling ki basics topic 05 me hain. Ye topic un galtiyon pe hai jo real projects me hoti hain aur senior interviewer specifically poochta hai.
+
+Subject: java
+Question: JPA vs Hibernate — farak kya hai?
+Answer: - **JPA (Jakarta Persistence API)** = **specification/interface** — sirf rules batata hai
+- **Hibernate** = **implementation** — asli kaam karta hai
+👉 Jaise `List` interface hai aur `ArrayList` implementation. Spring Data JPA default me Hibernate use karta hai.
+```java
+// JDBC me itna code:
+Connection con = DriverManager.getConnection(...);
+PreparedStatement ps = con.prepareStatement("SELECT * FROM users WHERE id=?");
+ps.setLong(1, 42);
+ResultSet rs = ps.executeQuery();
+// ... rs se fields nikalo, object banao ...
+// JPA me bas:
+User user = userRepository.findById(42).orElseThrow();
+```
+
+Subject: java
+Question: Implement a stack using two queues.
+Answer: ```java
+class StackViaQueue {
+ private Queue<Integer> q = new LinkedList<>();
+ public void push(int x) {
+ q.add(x);
+ for (int i = 1; i < q.size(); i++) q.add(q.remove()); // rotate
+ }
+ public int pop() { return q.remove(); }
+ public int top() { return q.peek(); }
+}
+```
+
+Subject: java
+Question: — Spring Boot Interview Questions 🍃
+Answer: Java backend = Spring Boot. Ye topic core annotations, DI, aur layer structure cover karta hai — fresher interviews ka sabse common set.
+
+Subject: java
+Question: Difference between byte streams and character streams?
+Answer: Byte streams (`InputStream`/`OutputStream`) handle raw binary data (images, files). Character streams (`Reader`/`Writer`) handle text with proper character encoding.
+
+Subject: java
+Question: Longest Common Subsequence (LCS)
+Answer: String DP ka base question.
+```java
+static int lcs(String a, String b) {
+ int[][] dp = new int[a.length() + 1][b.length() + 1];
+ for (int i = 1; i <= a.length(); i++) {
+ for (int j = 1; j <= b.length(); j++) {
+ if (a.charAt(i - 1) == b.charAt(j - 1)) {
+ dp[i][j] = dp[i - 1][j - 1] + 1; // match → diagonal + 1
+ } else {
+ dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+ }
+ }
+ }
+ return dp[a.length()][b.length()];
+}
+```
+👉 **Subsequence ≠ substring.** Subsequence me characters continuous hone zaroori nahi (par order same rehna chahiye). `"ace"` `"abcde"` ka subsequence hai, substring nahi.
+
+Subject: dsa
+Question: Given two binary trees, check if they are the same or not.
+Answer: ```java
+class TreeNode {
+    int val;
+    TreeNode left;
+    TreeNode right;
+}
+
+public boolean isSameTree(TreeNode p, TreeNode q) {
+    if (p == null || q == null) {
+        return p == q;
+    }
+    if (p.val != q.val) {
+        return false;
+    }
+    return isSameTree(p.left, q.left)
+        && isSameTree(p.right, q.right);
+}
+```
+
+The corrected return for two null nodes is `true`, not `null`. The recursive calls compare corresponding left and right subtrees.
+Time complexity: O(n). Space complexity: O(h), where h is the tree height.
+
+Subject: dsa
+Question: Insert at the Beginning Write a function that takes a tuple and a value, and returns a new tuple with the value inserted at the beginning of the original tuple.
+Answer: """
+Insert at the Beginning
+Write a function that takes a tuple and a value, and returns a new tuple with the value inserted at the beginning of the original tuple.
+
+Example
+input_tuple = (2, 3, 4)
+value_to_insert = 1
+output_tuple = insert_value_front(input_tuple, value_to_insert)
+print(output_tuple) # Expected output: (1, 2, 3, 4)
+"""
+
+def insert_value_front(input_tuple, value_to_insert):
+ return (value_to_insert,) + input_tuple
+
+input_tuple = (2, 3, 4)
+value_to_insert = 1
+output_tuple = insert_value_front(input_tuple, value_to_insert)
+print(output_tuple) # Expected output: (1, 2, 3, 4)
+
+"""
+The overall time complexity of the function is O(n) because it iterates through the elements of the input tuple once to create
+a new tuple. The overall space complexity is O(n) because it creates a new tuple with n+1 elements.
+"""
+
+Subject: java
+Question: Insertion Sort
+Answer: Taash ke patte sort karne jaisa — har naya element apni sahi jagah pe ghusaa do.
+```java
+static void insertionSort(int[] arr) {
+ for (int i = 1; i < arr.length; i++) {
+ int key = arr[i];
+ int j = i - 1;
+ while (j >= 0 && arr[j] > key) { // bade elements ko aage khisakao
+ arr[j + 1] = arr[j];
+ j--;
+ }
+ arr[j + 1] = key;
+ }
+}
+```
+**Time:** best `O(n)`, worst `O(n2)` | **Space:** `O(1)` | **Stable:** ✅
+👉 **Chhoti arrays (< 10-15) pe ye quick sort se bhi tez hai** — isliye Java ka `Arrays.sort()` andar se chhote hisson pe insertion sort hi use karta hai.
+
+Subject: java
+Question: — Graph: BFS & DFS 🕸️
+Answer: Graph questions dikhne me daraavne lagte hain, par andar se sirf **BFS** aur **DFS** hi hote hain. Do patterns yaad kar lo — aadhe graph questions solve.
+
+Subject: java
+Question: — Java Memory Model & `volatile` 🧠
+Answer: Multithreading ka sabse confusing part. Interview me `volatile` vs `synchronized` almost guaranteed hai.
+
+Subject: java
+Question: `CountDownLatch` aur `Semaphore` kya hain?
+Answer: - **`CountDownLatch`** — ek thread tab tak wait kare jab tak N kaam pure na ho jaayein. Ek baar use hone ke baad reset nahi hota.
+ ```java
+ CountDownLatch latch = new CountDownLatch(3);
+ // har worker: latch.countDown();
+ latch.await(); // teeno khatam hone tak yahan ruko
+ ```
+- **`Semaphore`** — ek saath kitni threads andar ja sakti hain, ye limit karta hai (jaise 5 DB connections).
+ ```java
+ Semaphore sem = new Semaphore(5);
+ sem.acquire();
+ try { useConnection(); } finally { sem.release(); }
+ ```
+> 💡 **Interview tip:** Agar poochein "multithreading kaise handle karte ho?", to `new Thread()` mat bolna. Bolo: *"`ExecutorService` se thread pool banata hoon, async chaining ke liye `CompletableFuture` use karta hoon, aur `awaitTermination` ke saath graceful shutdown karta hoon."*
+
+Subject: java
+Question: Microservices kya hain?
+Answer: App ko **chhote independent services** me todo — har service ek business capability.
+```
+┌──────────┐ ┌──────────┐ ┌──────────┐
+│ User │ │ Order │ │ Payment │
+│ Service │ │ Service │ │ Service │
+└────┬─────┘ └────┬─────┘ └────┬─────┘
+ │ │ │
+ own DB own DB own DB
+```
+**Har service:**
+- Apna codebase, apna database
+- Alag deploy hoti hai
+- Doosri se **API (REST/gRPC)** ya **events (Kafka)** se baat karti hai
+
+Subject: java
+Question: BFS vs DFS — kab kya?
+Answer: | | BFS | DFS |
+|---|---|---|
+| Data structure | Queue | Stack / Recursion |
+| Jaata hai | Level by level | Pehle gehrai me |
+| Shortest path | ✅ **Yahi do** (unweighted) | ❌ |
+| Cycle detect | ✅ | ✅ |
+| Topological sort | ✅ (Kahn's) | ✅ |
+| Space | `O(V)` — wide tree me zyada | `O(depth)` |
+| Memory efficient | ❌ | ✅ deep graph me |
+👉 **Simple rule:** shortest path / level by level → **BFS**. Exhaustive search / path exists? → **DFS**.
+
+Subject: java
+Question: Reflection se private field access kaise karte hain?
+Answer: ```java
+Field field = obj.getClass().getDeclaredField("secret");
+field.setAccessible(true); // encapsulation bypass!
+Object value = field.get(obj);
+```
+⚠️ Ye **encapsulation tod deta hai**. Testing aur frameworks ke liye theek hai, normal application code me nahi. Java 9+ me modules ki wajah se `setAccessible(true)` internal JDK classes pe **fail** ho sakta hai.
+
+Subject: java
+Question: Palindrome Partitioning
+Answer: String ko palindromes me todne ke saare tareeke.
+```java
+static List<List<String>> partition(String s) {
+ List<List<String>> result = new ArrayList<>();
+ backtrack(s, 0, new ArrayList<>(), result);
+ return result;
+}
+static void backtrack(String s, int start, List<String> current, List<List<String>> result) {
+ if (start == s.length()) {
+ result.add(new ArrayList<>(current));
+ return;
+ }
+ for (int end = start + 1; end <= s.length(); end++) {
+ String piece = s.substring(start, end);
+ if (isPalindrome(piece)) {
+ current.add(piece);
+ backtrack(s, end, current, result);
+ current.remove(current.size() - 1);
+ }
+ }
+}
+```
+👉 Har `end` pe ek **cut** lagate hain — string ke beech me. `aab` → `[a,a,b], [aa,b], [a,ab✗ nahi hai]`.
+
+Subject: java
+Question: — final & static Keywords 🔒
+Answer: Do chhote keywords, par interviews me inke trick questions sabse zyada aate hain.
+
+Subject: java
+Question: String Pool kya hai?
+Answer: Heap ke andar ek special area jisme **unique string literals** store hote hain. Same literal dobara mile to **naya object nahi** banta — purane ka reference milta hai.
+```java
+String a = "hello";
+String b = "hello";
+System.out.println(a == b); // true — dono SAME object point karte hain
+System.out.println(a.equals(b)); // true
+```
+👉 **Memory bachane ke liye** — agar 1000 jagah `"hello"` likha hai to 1000 objects nahi, sirf **1** object hai.
+
+Subject: java
+Question: What is a lambda expression?
+Answer: A concise anonymous function implementing a functional interface:
+```java
+// Before
+Runnable r = new Runnable() { public void run() { System.out.println("hi"); } };
+// After
+Runnable r2 = () -> System.out.println("hi");
+```
+
+Subject: java
+Question: Duplicates dhoondho
+Answer: ```java
+// Koi duplicate hai ya nahi
+static boolean hasDuplicate(int[] arr) {
+ Set<Integer> seen = new HashSet<>();
+ for (int num : arr) {
+ if (!seen.add(num)) return true; // add() false = already tha
+ }
+ return false;
+}
+```
+👉 **`set.add()` `boolean` return karta hai** — `contains()` + `add()` do call karne ki zaroorat nahi. Chhota par accha optimization.
+
+Subject: java
+Question: Fail-fast vs Fail-safe iterator
+Answer: | | Fail-fast | Fail-safe |
+|---|---|---|
+| Kaun | `ArrayList`, `HashMap` | `ConcurrentHashMap`, `CopyOnWriteArrayList` |
+| Modify hone pe | **Exception** phenkta hai | Chalta rehta hai |
+| Kis pe chalta hai | Asli collection | **Snapshot / weakly consistent** |
+| Naye changes dikhte hain | — | Zaroori nahi |
+👉 Fail-safe ka matlab "hamesha latest data" nahi — matlab "crash nahi karega". Ye farak samajhna zaroori hai.
+
+Subject: java
+Question: Convert list of strings to uppercase.
+Answer: ```java
+List<String> upper = names.stream()
+ .map(String::toUpperCase)
+ .collect(Collectors.toList());
+```
+
+Subject: java
+Question: Sorted array me pair with given sum
+Answer: Brute force `O(n2)` hai. Two pointers se `O(n)`.
+```java
+static int[] twoSumSorted(int[] arr, int target) {
+ int left = 0, right = arr.length - 1;
+ while (left < right) {
+ int sum = arr[left] + arr[right];
+ if (sum == target) return new int[]{left, right};
+ else if (sum < target) left++; // aur bada chahiye
+ else right--; // aur chhota chahiye
+ }
+ return new int[]{-1, -1};
+}
+```
+**Logic:** array sorted hai, isliye sum chhota hai to `left` badhao (bada number lo), bada hai to `right` ghatao. Har step pe ek possibility permanently khatam ho jaati hai.
+**Time:** `O(n)` | **Space:** `O(1)`
+⚠️ Array **sorted nahi** hai to ye kaam nahi karega — tab `HashMap` wala classic Two Sum use karo.
+
+Subject: java
+Question: try-with-resources kya hai?
+Answer: Resources ko **automatically band** karta hai — `finally` likhne ki zaroorat hi nahi.
+```java
+// ❌ Purana tareeka — lamba aur bug-prone
+BufferedReader br = null;
+try {
+ br = new BufferedReader(new FileReader("a.txt"));
+ return br.readLine();
+} finally {
+ if (br != null) br.close(); // close() khud exception phenk sakta hai!
+}
+// ✅ try-with-resources
+try (BufferedReader br = new BufferedReader(new FileReader("a.txt"))) {
+ return br.readLine();
+} // automatically close ho gaya
+```
+Koi bhi class jo **`AutoCloseable`** implement karti hai, yahan chal sakti hai. Multiple resources semicolon se separate karo — wo **reverse order** me band hote hain.
+
+Subject: java
+Question: Concatenation in a loop = performance trap 🐌
+Answer: ```java
+String result = "";
+for (int i = 0; i < 10000; i++) {
+ result += i; // creates a NEW string EVERY time — 10,000 dead objects!
+}
+```
+Fix: **StringBuilder** — the whiteboard version of String (mutable):
+```java
+StringBuilder sb = new StringBuilder();
+for (int i = 0; i < 10000; i++) {
+ sb.append(i); // edits in place — fast 🚀
+}
+String result = sb.toString();
+```
+Bonus toys: `sb.reverse()`, `sb.insert(0, "hi")`, `sb.deleteCharAt(2)`.
+**When to use what?**
+| Situation | Use |
+|-----------|-----|
+| Fixed text, few joins | `String` |
+| Building text in a loop | `StringBuilder` |
+| Multiple threads editing same text (rare) | `StringBuffer` |
+
+Subject: java
+Question: Memoization (Top-Down) kya hai?
+Answer: Recursion + answers ko cache karna.
+```java
+static long[] memo;
+static long fib(int n) {
+ if (n <= 1) return n;
+ if (memo[n] != 0) return memo[n]; // pehle se calculated?
+ memo[n] = fib(n - 1) + fib(n - 2); // store karo
+ return memo[n];
+}
+// Call
+memo = new long[n + 1];
+fib(n);
+```
+**Time:** `O(2n)` → **`O(n)`** | **Space:** `O(n)` + recursion stack
+👉 Sirf **do line** add ki (cache check + cache store) aur exponential se linear ho gaya. Yahi DP ka poora essence hai.
+
+Subject: java
+Question: Matrix transpose karo
+Answer: Rows ko columns bana do.
+```java
+static void transpose(int[][] m) {
+ int n = m.length;
+ for (int i = 0; i < n; i++) {
+ for (int j = i + 1; j < n; j++) { // j = i+1 — sirf upper half!
+ int temp = m[i][j];
+ m[i][j] = m[j][i];
+ m[j][i] = temp;
+ }
+ }
+}
+```
+⚠️ **`j = i + 1` se shuru karo, `j = 0` se nahi!** Warna har element **do baar** swap hoga aur matrix wapas wahi ban jaayegi. Ye sabse common bug hai is question me.
+👉 In-place transpose sirf **square matrix** me hota hai. Rectangular ke liye nayi matrix banani padegi.
+
+Subject: java
+Question: What is the equals() and hashCode() contract?
+Answer: 1. If `a.equals(b)` → `a.hashCode() == b.hashCode()` **must** hold.
+2. Same hashCode does NOT mean equal (collisions allowed).
+3. Override **both together** — else HashMap/HashSet break (you can `put` an object and never find it again).
+
+Subject: java
+Question: Optimization 1 — Path Compression
+Answer: `find` karte waqt raaste ke sab nodes ko **seedha leader** se jod do. Agli baar `O(1)`.
+```java
+int find(int x) {
+ if (parent[x] != x) {
+ parent[x] = find(parent[x]); // ← recursion me hi shortcut bana do
+ }
+ return parent[x];
+}
+```
+```
+Pehle: 1 → 2 → 3 → 4 (leader)
+Baad me: 1 → 4, 2 → 4, 3 → 4 (sab seedha leader pe!)
+```
+
+Subject: java
+Question: How do time zones work?
+Answer: ```java
+ZonedDateTime india = ZonedDateTime.now(ZoneId.of("Asia/Kolkata"));
+ZonedDateTime london = india.withZoneSameInstant(ZoneId.of("Europe/London"));
+```
+`withZoneSameInstant` = same moment, different local representation. Interviews me timezone bug stories bahut poochhi jati hain — `Instant` store karo (UTC), display ke time zone lagao.
+
+Subject: java
+Question: Exception log kaise karein?
+Answer: Sabse common galti yahi hoti hai:
+```java
+try {
+ riskyOperation();
+} catch (Exception e) {
+ log.error("Kuch galat ho gaya"); // ❌ stack trace hi gaya!
+ log.error("Error: " + e.getMessage()); // ❌ sirf message, trace nahi
+ e.printStackTrace(); // ❌ console pe, log file me nahi
+ log.error("Order {} process nahi hua", orderId, e); // ✅ SAHI
+}
+```
+👉 **Exception ko last argument** me pass karo — bina placeholder ke. SLF4J khud samajh jaata hai aur **poora stack trace** print karta hai.
+⚠️ `e.getMessage()` aksar `null` hota hai (jaise `NullPointerException` me). Sirf message log karoge to kuch pata nahi chalega.
+
+Subject: java
+Question: — Lambda & Functional Interfaces λ
+Answer: Java 8 ka sabse bada feature — lambdas. Ye clear hai to Streams bhi aasaan.
+
+Subject: java
+Question: Fail-fast vs fail-safe iterators?
+Answer: - **Fail-fast** (ArrayList, HashMap): throw `ConcurrentModificationException` if collection is modified during iteration.
+- **Fail-safe** (ConcurrentHashMap, CopyOnWriteArrayList): iterate over a snapshot/live view without throwing — but may not reflect latest changes.

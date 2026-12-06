@@ -1,0 +1,179 @@
+{
+  "subject": "cpp",
+  "candidate_discovery_status": "COMPLETED",
+  "target_primary_q_and_a": 1200,
+  "target_by_difficulty": {
+    "beginner": 400,
+    "intermediate": 400,
+    "advanced": 400
+  },
+  "candidate_count": 6,
+  "candidates": [
+    {
+      "source_id": "CPP-CAND-001",
+      "repository_or_document_name": "ThusharaX/Cpp-programming",
+      "source_url": "https://github.com/ThusharaX/Cpp-programming",
+      "license": "MIT License",
+      "copyright_holder": "Thushara Thiwanka",
+      "attribution": "Thushara Thiwanka and repository contributors; retain copyright notice and MIT license",
+      "reuse_permission": "MIT License appears to permit reuse, but embedded course and past-paper material needs manual review",
+      "commercial_use_permission": "Permitted for repository-owned material under MIT",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted subject to attribution",
+      "training_use_assessment": "License appears compatible, but training use may include third-party content",
+      "third_party_content_notes": "Repository contains assignments, lab exercises, past-paper images and many contributed solutions; individual source rights are not established.",
+      "technical_quality": "Primarily C++ course assignments and solutions, not a clean question-and-answer interview corpus.",
+      "topic_coverage": "C++ object-oriented concepts, classes, assignments, lab exercises, tutorials and coding problems",
+      "audit_status": "NEEDS_MANUAL_REVIEW",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE contains the MIT License and copyright 2021 Thushara Thiwanka.",
+        "README describes C++ programming questions.",
+        "Repository contains assignments, past-paper materials and contributed solutions."
+      ],
+      "unresolved_questions": [
+        "Verify rights for embedded assignment sheets and past-paper material.",
+        "Determine whether all source files are original contributions.",
+        "Check answer completeness and correctness.",
+        "No clean 1,200 Q&A extraction structure is established."
+      ]
+    },
+    {
+      "source_id": "CPP-CAND-002",
+      "repository_or_document_name": "SashaNullptr/CPP-Interview-Questions",
+      "source_url": "https://github.com/SashaNullptr/CPP-Interview-Questions",
+      "license": "MIT License",
+      "copyright_holder": "Benjamin J Phillips",
+      "attribution": "Benjamin J Phillips; preserve the copyright and MIT permission notice",
+      "reuse_permission": "Permitted by the MIT License, subject to copyright and permission notice",
+      "commercial_use_permission": "Permitted",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted",
+      "training_use_assessment": "Appears compatible, subject to final human review and attribution",
+      "third_party_content_notes": "Repository contains authored questions and accompanying code, with no separate third-party-content notice found.",
+      "technical_quality": "Small set of actual technical questions with and without answers. README states the questions are math-heavy and limited in basic CS coverage.",
+      "topic_coverage": "C++ templates, template metaprogramming, loops, optimization, multithreading, floating-point loss of significance",
+      "audit_status": "APPROVED_FOR_REVIEW",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE.txt contains MIT permission and copyright 2017 Benjamin J Phillips.",
+        "README documents question and answer PDFs/TeX and accompanying code.",
+        "Questions and With_Answers/Without_Answers directories contain actual C++ interview material."
+      ],
+      "unresolved_questions": [
+        "Only a few highly specialized questions appear to be present.",
+        "Advanced coverage is limited and beginner/intermediate coverage is insufficient.",
+        "Answer correctness and reproducibility of code examples require technical review."
+      ]
+    },
+    {
+      "source_id": "CPP-CAND-003",
+      "repository_or_document_name": "BasilAvad/Cpp-interview",
+      "source_url": "https://github.com/BasilAvad/Cpp-interview",
+      "license": "MIT License",
+      "copyright_holder": "BASİL AVAD",
+      "attribution": "BASİL AVAD; retain copyright notice and MIT permission notice",
+      "reuse_permission": "Permitted by repository MIT License",
+      "commercial_use_permission": "Permitted",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted",
+      "training_use_assessment": "License-compatible, but no adequate primary Q&A evidence was found",
+      "third_party_content_notes": "No third-party source list or separate attribution file was found.",
+      "technical_quality": "Repository primarily contains one C++ exercise program and no complete question-and-answer bank.",
+      "topic_coverage": "Basic structs, arrays of structs, functions and references",
+      "audit_status": "REJECTED",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE contains MIT text and copyright 2021 BASİL AVAD.",
+        "Top-level content consists mainly of İnterviw.cpp and README."
+      ],
+      "unresolved_questions": [
+        "No actual interview question bank was established.",
+        "Code may contain typos and no technical answer validation was possible."
+      ]
+    },
+    {
+      "source_id": "CPP-CAND-004",
+      "repository_or_document_name": "shaovoon/cppinterview",
+      "source_url": "https://github.com/shaovoon/cppinterview",
+      "license": "MIT License",
+      "copyright_holder": "shaovoon",
+      "attribution": "shaovoon; retain copyright notice and MIT permission notice",
+      "reuse_permission": "Permitted by repository MIT License",
+      "commercial_use_permission": "Permitted",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted",
+      "training_use_assessment": "License-compatible, but sample content is too narrow for primary dataset use",
+      "third_party_content_notes": "No third-party source list was found; repository structure is too limited for provenance completeness.",
+      "technical_quality": "README claims C++ interview Q&A, but repository tree appears to contain only Dunning Kruger Effect chapter material.",
+      "topic_coverage": "Not established beyond an isolated Dunning Kruger Effect chapter",
+      "audit_status": "REJECTED",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE contains MIT text and copyright 2018 shaovoon.",
+        "Repository tree contains README, LICENSE and one Chapter 01 directory."
+      ],
+      "unresolved_questions": [
+        "The README is not sufficient evidence of broad C++ Q&A coverage.",
+        "Technical relevance to C++ is not established from the visible repository tree.",
+        "No separate questions or answers were found."
+      ]
+    },
+    {
+      "source_id": "CPP-CAND-005",
+      "repository_or_document_name": "TheAlgorithms/C-Plus-Plus",
+      "source_url": "https://github.com/TheAlgorithms/C-Plus-Plus",
+      "license": "MIT License",
+      "copyright_holder": "TheAlgorithms and contributors",
+      "attribution": "TheAlgorithms and contributors; retain copyright and MIT permission notice",
+      "reuse_permission": "Permitted under the MIT License",
+      "commercial_use_permission": "Permitted",
+      "modification_permission": "Permitted",
+      "redistribution_permission": "Permitted",
+      "training_use_assessment": "Appears compatible if attribution is retained; final human review still required",
+      "third_party_content_notes": "Algorithm sources and contributors may be cited in source files, but repository-wide third-party provenance should be checked before extraction.",
+      "technical_quality": "Large, runnable C++ code collection, but no primary interview Q&A structure.",
+      "topic_coverage": "C++ data structures, algorithms, bit operations, ciphers, dynamic programming, graph algorithms and containers",
+      "audit_status": "APPROVED_FOR_REVIEW",
+      "evidence": [
+        "Repository is public and exists.",
+        "LICENSE contains the MIT License and copyright 2016-2024 TheAlgorithms and contributors.",
+        "Repository is organized around implemented C++ algorithms and data structures."
+      ],
+      "unresolved_questions": [
+        "Source files are code, not complete Q&A records.",
+        "Third-party citations and copied solutions require file-level review.",
+        "Code accuracy and tests must be checked before use.",
+        "Interview prompt generation would require a separate approved process."
+      ]
+    },
+    {
+      "source_id": "CPP-CAND-006",
+      "repository_or_document_name": "cppreference C++ reference",
+      "source_url": "https://en.cppreference.com/w/cpp",
+      "license": "Reported as Creative Commons Attribution-ShareAlike 3.0 Unported",
+      "copyright_holder": "cppreference.com contributors",
+      "attribution": "Must attribute cppreference.com contributors and provide/link the CC BY-SA license",
+      "reuse_permission": "Potentially permitted for attribution and share-alike compliant reuse",
+      "commercial_use_permission": "Potentially permitted under CC BY-SA 3.0",
+      "modification_permission": "Permitted with attribution and share-alike obligations",
+      "redistribution_permission": "Permitted under CC BY-SA 3.0 conditions",
+      "training_use_assessment": "Potentially compatible but final license and share-alike review is required",
+      "third_party_content_notes": "Standard examples and linked/derived material may require page-level review.",
+      "technical_quality": "Authoritative technical reference rather than structured interview Q&A.",
+      "topic_coverage": "C++ language standard, STL, containers, algorithms, concurrency, templates, types and memory",
+      "audit_status": "NEEDS_MANUAL_REVIEW",
+      "evidence": [
+        "The C++ reference page URL is established.",
+        "cppreference is generally identified by the CC BY-SA 3.0 notice on its copyright page.",
+        "Direct access to the copyright page was blocked by HTTP 403 in this environment."
+      ],
+      "unresolved_questions": [
+        "Manually verify the current exact CC BY-SA license version.",
+        "Confirm whether any pages or code examples carry different terms.",
+        "Determine share-alike impact on derived PrepZio datasets.",
+        "The target dataset requires primary licensed Q&A rather than reference-only text."
+      ]
+    }
+  ]
+}

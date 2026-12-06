@@ -1,0 +1,35 @@
+{
+  "run_id": "20261206T184029Z",
+  "created_at": "2026-12-06T18:40:47.936644+00:00",
+  "training_mode": "from_scratch_instruction_only",
+  "source_data": "backend/data/training/verified_qa_splits",
+  "pretraining_text_mixed": false,
+  "tokenizer": "tokenizer.json",
+  "model_config": {
+    "vocab_size": 8000,
+    "max_seq_len": 128,
+    "d_model": 64,
+    "num_heads": 4,
+    "num_layers": 2,
+    "d_ff": 128,
+    "dropout": 0.1
+  },
+  "training_config": {
+    "epochs": 1,
+    "batch_size": 8,
+    "block_size": 128,
+    "learning_rate": 0.0003,
+    "seed": 20261206,
+    "device": "cpu"
+  },
+  "train_history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.342082486515157,
+      "val_loss": 6.36232943005032
+    }
+  ],
+  "test_loss": 6.378317960103353,
+  "test_perplexity": 588.9362597792491,
+  "checkpoint": "best_model.pt"
+}

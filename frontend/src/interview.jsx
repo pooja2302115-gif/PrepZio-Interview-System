@@ -86,6 +86,7 @@ export default function InterviewPractice({
   const [lastFeedback, setLastFeedback] = useState(null);
   const [coverageNotice, setCoverageNotice] = useState("");
   const [transcriptStatus, setTranscriptStatus] = useState("");
+  const [recognizedAnswer, setRecognizedAnswer] = useState("");
   const [repeatCounts, setRepeatCounts] = useState({});
   const [results, setResults] = useState(null);
 
@@ -355,6 +356,7 @@ export default function InterviewPractice({
     }
   }
 
+
   function startListening() {
     const SpeechRecognition =
       window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -366,9 +368,10 @@ export default function InterviewPractice({
       return;
     }
 
-    if (!question || loading) return;
+    if (!question || loading || listening) return;
 
     setError("");
+    setRecognizedAnswer("");
     setTranscriptStatus("Listening...");
 
     const recognition = new SpeechRecognition();
@@ -383,8 +386,10 @@ export default function InterviewPractice({
       const answer = event.results?.[0]?.[0]?.transcript || "";
 
       if (answer.trim()) {
-        setTranscriptStatus("Speech captured. Sending your answer...");
-        submitAnswer(answer);
+        setRecognizedAnswer(answer.trim());
+        setTranscriptStatus(
+          "Answer captured. Click Submit Answer when you are ready."
+        );
       } else {
         setTranscriptStatus("No speech was detected. Please try again.");
       }
@@ -410,6 +415,7 @@ export default function InterviewPractice({
     recognitionRef.current?.stop();
     setListening(false);
   }
+
 
   if (stage === "setup") {
     return (
@@ -702,9 +708,43 @@ export default function InterviewPractice({
                   >
                     {listening ? <MicOff size={27} /> : <Mic size={27} />}
                   </button>
-                  <strong>{listening ? "Listening to your answer" : "Click the microphone to answer"}</strong>
-                  <p>Your speech is transcribed and sent directly for evaluation. You cannot edit the transcription.</p>
+
+                  <strong>
+                    {listening
+                      ? "Listening to your answer..."
+                      : "Click the microphone to answer"}
+                  </strong>
+
+                  <p>
+                    Your speech will be transcribed automatically. You cannot edit the transcription.
+                  </p>
+
+                  {recognizedAnswer && (
+                    <div className="iv-feedback-preview">
+                      <strong>Recognised answer</strong>
+                      <p>{recognizedAnswer}</p>
+                    </div>
+                  )}
+
+                  <button
+                    className="iv-primary-btn"
+                    onClick={() => submitAnswer(recognizedAnswer)}
+                    disabled={loading || listening || !recognizedAnswer.trim()}
+                  >
+                    {loading ? (
+                      <>
+                        <LoaderCircle className="iv-spin" size={18} />
+                        Evaluating...
+                      </>
+                    ) : (
+                      <>
+                        Submit Answer <ArrowRight size={18} />
+                      </>
+                    )}
+                  </button>
                 </div>
+
+                
               </>
             )}
 

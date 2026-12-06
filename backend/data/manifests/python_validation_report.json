@@ -1,0 +1,10 @@
+{
+  "subject": "python",
+  "schema": "PASS",
+  "duplicates": "PASS",
+  "technical_accuracy": "NOT_FULLY_AUTOMATED",
+  "difficulty": "PASS",
+  "subject_relevance": "PASS",
+  "licensing": "PASS",
+  "source_leakage": "PASS"
+}

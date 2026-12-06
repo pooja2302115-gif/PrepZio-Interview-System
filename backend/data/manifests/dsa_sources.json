@@ -1,0 +1,23 @@
+{
+  "subject": "dsa",
+  "sources": [
+    {
+      "source_id": "acmbvp_interques",
+      "name": "InterQues",
+      "url": "https://github.com/acmbvp/InterQues",
+      "license": "MIT",
+      "copyright": "Copyright (c) 2020",
+      "attribution": "MIT License, Copyright (c) 2020",
+      "status": "APPROVED"
+    },
+    {
+      "source_id": "complete_dsa_python",
+      "name": "Complete DSA in Python",
+      "url": "https://github.com/abdulaziz7225/complete-dsa-in-python",
+      "license": "MIT",
+      "copyright": "Repository contributors",
+      "attribution": "MIT Licensed; repository contributors",
+      "status": "APPROVED"
+    }
+  ]
+}

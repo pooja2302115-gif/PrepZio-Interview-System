@@ -1,7 +1,6 @@
-
 import React, { useState } from "react";
 
-export function UploadSection({ onAnalyze, loading = false }) {
+export function UploadSection({ onAnalyze, isLoading = false }) {
   const [file, setFile] = useState(null);
   const [jobRole, setJobRole] = useState("");
 
@@ -13,7 +12,11 @@ export function UploadSection({ onAnalyze, loading = false }) {
       return;
     }
 
-    onAnalyze?.(file, jobRole);
+    onAnalyze?.({
+      file,
+      targetRole: jobRole.trim(),
+      jobDescription: "",
+    });
   };
 
   return (
@@ -26,7 +29,7 @@ export function UploadSection({ onAnalyze, loading = false }) {
         <input
           id="resume-file"
           type="file"
-          accept=".pdf,.doc,.docx,.txt"
+          accept=".pdf,.docx,.txt"
           onChange={(e) => setFile(e.target.files?.[0] || null)}
         />
 
@@ -41,8 +44,8 @@ export function UploadSection({ onAnalyze, loading = false }) {
           onChange={(e) => setJobRole(e.target.value)}
         />
 
-        <button type="submit" disabled={loading}>
-          {loading ? "Analyzing..." : "Analyze Resume"}
+        <button type="submit" disabled={isLoading}>
+          {isLoading ? "Analyzing..." : "Analyze Resume"}
         </button>
       </form>
     </section>

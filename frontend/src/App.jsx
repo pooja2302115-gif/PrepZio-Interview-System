@@ -123,17 +123,46 @@ export default function App() {
             <Route
               path="/interview/technical"
               element={
-                <InterviewPractice session={session} mode="technical" />
+                <InterviewPractice
+                  session={session}
+                  mode="technical"
+                  stage="setup"
+                />
+              }
+            />
+
+            <Route
+              path="/interview/technical/session"
+              element={
+                <InterviewPractice
+                  session={session}
+                  mode="technical"
+                  stage="session"
+                />
               }
             />
 
             <Route
               path="/interview/general"
               element={
-                <InterviewPractice session={session} mode="general" />
+                <InterviewPractice
+                  session={session}
+                  mode="general"
+                  stage="setup"
+                />
               }
             />
 
+            <Route
+              path="/interview/general/session"
+              element={
+                <InterviewPractice
+                  session={session}
+                  mode="general"
+                  stage="session"
+                />
+              }
+            />
             <Route
               path="/resume-checker"
               element={<ResumeChecker session={session} />}

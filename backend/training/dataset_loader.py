@@ -37,14 +37,13 @@ class TokenBlockDataset(Dataset):
             raise ValueError(f"Dataset is empty: {self.file_path}")
 
         # Add EOS between documents so the model learns boundaries.
+        documents = [
+            document.strip()
+            for document in text.split("\n\n")
+            if document.strip()
+        ]
         all_ids = []
-
-        for document in text.split("\n\n"):
-            document = document.strip()
-            if not document:
-                continue
-
-            ids = tokenizer.encode(document)
+        for ids in tokenizer.encode_batch(documents):
             if ids:
                 all_ids.extend(ids)
                 all_ids.append(tokenizer.eos_token_id)

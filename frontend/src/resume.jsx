@@ -1,10 +1,11 @@
+import './resume.css';
 import { useEffect, useState } from 'react';
 import { Header } from './components/Header';
 import { UploadSection } from './components/UploadSection';
 import { AnalysisDashboard } from './components/AnalysisDashboard';
 import { AnalysisLoading } from './components/AnalysisLoading';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const API_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
 async function analyzeResume(payload) {
   const formData = new FormData();
@@ -46,16 +47,20 @@ async function analyzeResume(payload) {
 export default function ResumeChecker() {
   const [analysis, setAnalysis] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
-
+  const [error, setError] = useState('');
   useEffect(() => {
     document.title = 'Prepzio - Resume Checker';
   }, []);
 
   const handleAnalyze = async (payload) => {
     setIsLoading(true);
+    setError('');
+
     try {
       const report = await analyzeResume(payload);
       setAnalysis(report);
+    } catch (err) {
+      setError(err.message || 'Resume analysis failed.');
     } finally {
       setIsLoading(false);
     }
@@ -67,12 +72,23 @@ export default function ResumeChecker() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-900">
+    <div className="resume-page">
       <Header onReset={resetAnalysis} hasResult={Boolean(analysis)} />
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main className="resume-main">
         {!analysis && !isLoading && <UploadSection onAnalyze={handleAnalyze} isLoading={isLoading} />}
         {isLoading && <AnalysisLoading />}
-        {analysis && <AnalysisDashboard data={analysis} onReset={resetAnalysis} />}
+        {analysis && <AnalysisDashboard analysis={analysis} onReset={resetAnalysis} />}
+        {error && (
+          <div style={{
+            padding: '15px',
+            marginBottom: '20px',
+            color: '#dc2626',
+            background: 'rgba(220, 38, 38, 0.08)',
+            borderRadius: '10px'
+          }}>
+            {error}
+          </div>
+        )}
       </main>
     </div>
   );

@@ -21,7 +21,7 @@ import {
 import { markTodayActive } from './api';
 import './chat.css';
 
-const API_URL = import.meta.env.VITE_API_URL || '/api';
+const API_URL = import.meta.env.VITE_API_URL || '/api/v1';
 
 async function readApiResponse(response) {
   const body = await response.text();
@@ -70,6 +70,7 @@ function App({ userId }) {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState('');
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [modelStatus, setModelStatus] = useState('Checking backend status…');
   const composerRef = useRef(null);
   const messagesEndRef = useRef(null);
   const resumeInputRef = useRef(null);
@@ -77,6 +78,26 @@ function App({ userId }) {
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, isSending]);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_URL}/status`)
+      .then(readApiResponse)
+      .then((payload) => {
+        if (!active) return;
+        setModelStatus(
+          payload.model_status === 'checkpoint_available'
+            ? 'Custom model available'
+            : 'Approved-data fallback active',
+        );
+      })
+      .catch(() => {
+        if (active) setModelStatus('Backend status unavailable');
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     if (userId) {
@@ -147,18 +168,23 @@ function App({ userId }) {
     try {
       const formData = new FormData();
       formData.append('file', file);
+      formData.append('target_role', 'General');
+      formData.append('job_description', '');
       const response = await fetch(`${API_URL}/resume/analyze`, { method: 'POST', body: formData });
       const payload = await readApiResponse(response);
-      if (!payload.profile || typeof payload.profile !== 'object') {
+      if (!payload.analysis || typeof payload.analysis !== 'object') {
         throw new Error('Backend response is missing resume analysis. Restart FastAPI and try again.');
       }
-      const profile = payload.profile;
+      const analysis = payload.analysis;
       const summary = [
-        `Resume analyzed: ${payload.filename}`,
-        profile.skills.length ? `Skills: ${profile.skills.join(', ')}` : 'Skills: none detected',
-        profile.projects.length ? `Projects: ${profile.projects.join(' | ')}` : 'Projects: none detected',
-        profile.experience.length ? `Experience: ${profile.experience.join(' | ')}` : 'Experience: none detected',
-        profile.contact.emails.length ? `Email: ${profile.contact.emails.join(', ')}` : 'Email: none detected',
+        `Resume analyzed: ${payload.filename || file.name}`,
+        `Preliminary role match: ${analysis.score ?? 0}/100 (${analysis.target_role || 'General'})`,
+        analysis.skillsFound?.length ? `Skills found: ${analysis.skillsFound.join(', ')}` : 'Skills found: none detected',
+        analysis.matched_skills?.length ? `Matched skills: ${analysis.matched_skills.join(', ')}` : 'Matched skills: none identified',
+        analysis.missing_skills?.length ? `Missing skills: ${analysis.missing_skills.join(', ')}` : 'Missing skills: none identified',
+        analysis.project_matches?.length ? `Project matches: ${analysis.project_matches.join(' | ')}` : 'Project matches: none identified',
+        analysis.experience_matches?.length ? `Experience matches: ${analysis.experience_matches.join(' | ')}` : 'Experience matches: none identified',
+        analysis.overall_feedback || analysis.feedback || 'This is an automated preliminary assessment.',
       ].join('\n');
       setActiveMode('Resume checker');
       setMessages((current) => [...current, { role: 'assistant', content: summary, time: 'Now' }]);
@@ -215,7 +241,7 @@ function App({ userId }) {
         </section>
 
         <div className="sidebar-footer">
-          <div className="local-status"><span className="status-dot" /> Local model ready</div>
+          <div className="local-status"><span className="status-dot" /> {modelStatus}</div>
           <p>Built for deliberate practice.<br />Your sessions stay in this workspace.</p>
         </div>
       </aside>

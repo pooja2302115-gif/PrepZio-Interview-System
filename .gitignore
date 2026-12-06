@@ -9,3 +9,6 @@ kaggle.json
 .env
 .env.*
 !.env.example
+# Downloaded datasets - do not commit large data files
+backend/data/raw/**
+backend/data/processed/**

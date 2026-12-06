@@ -1,4 +1,3 @@
-
 from pathlib import Path
 
 import torch
@@ -30,6 +29,8 @@ class Trainer:
             lr=learning_rate,
             weight_decay=weight_decay,
         )
+        self.start_epoch = 0
+        self.best_val_loss = float("inf")
 
         self.grad_clip = grad_clip
 
@@ -60,7 +61,7 @@ class Trainer:
 
             nn.utils.clip_grad_norm_(
                 self.model.parameters(),
-                self.grad_clip
+                self.grad_clip,
             )
 
             self.optimizer.step()
@@ -105,19 +106,52 @@ class Trainer:
                 "optimizer_state_dict": self.optimizer.state_dict(),
                 "train_loss": train_loss,
                 "val_loss": val_loss,
-                "model_config": self.model.config.__dict__,
+                "best_val_loss": self.best_val_loss,
+                "model_config": self.model.config.__dict__.copy(),
             },
             path,
         )
 
         print(f"Checkpoint saved: {path}")
 
+    def load_checkpoint(self, checkpoint_path, load_optimizer=True):
+        checkpoint_path = Path(checkpoint_path)
+        if not checkpoint_path.is_file():
+            raise FileNotFoundError(f"Checkpoint not found: {checkpoint_path}")
+        checkpoint = torch.load(
+            checkpoint_path,
+            map_location=self.device,
+            weights_only=False,
+        )
+        saved_config = checkpoint.get("model_config")
+        if saved_config != self.model.config.__dict__:
+            raise ValueError(
+                f"Checkpoint model configuration does not match: {checkpoint_path}"
+            )
+        self.model.load_state_dict(checkpoint["model_state_dict"])
+        if load_optimizer and checkpoint.get("optimizer_state_dict"):
+            self.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
+        self.start_epoch = int(checkpoint.get("epoch", 0))
+        self.best_val_loss = float(
+            checkpoint.get("best_val_loss")
+            if checkpoint.get("best_val_loss") is not None
+            else checkpoint.get("val_loss")
+            if checkpoint.get("val_loss") is not None
+            else float("inf")
+        )
+        print(
+            f"Resumed checkpoint at epoch {self.start_epoch}: "
+            f"{checkpoint_path}"
+        )
+        return checkpoint
+
     def fit(self, epochs=5, save_every_epoch=True):
         history = []
+        best_epoch = None
 
         print(f"Training device: {self.device}")
 
-        for epoch in range(1, epochs + 1):
+        for epoch in range(self.start_epoch + 1, epochs + 1):
             train_loss = self.train_epoch()
             val_loss = self.evaluate()
 
@@ -128,15 +162,23 @@ class Trainer:
             }
             history.append(record)
 
-            print(
-                f"Epoch {epoch}/{epochs} | "
-                f"Train loss: {train_loss:.4f} | "
-                f"Validation loss: "
-                f"{val_loss:.4f}" if val_loss is not None
-                else f"Epoch {epoch}/{epochs} | "
-                     f"Train loss: {train_loss:.4f} | "
-                     "Validation loss: unavailable"
-            )
+            if val_loss is not None:
+                print(
+                    f"Epoch {epoch}/{epochs} | "
+                    f"Train loss: {train_loss:.4f} | "
+                    f"Validation loss: {val_loss:.4f}"
+                )
+            else:
+                print(
+                    f"Epoch {epoch}/{epochs} | "
+                    f"Train loss: {train_loss:.4f} | "
+                    "Validation loss: unavailable"
+                )
+
+            improved = val_loss is not None and val_loss < self.best_val_loss
+            if improved:
+                self.best_val_loss = val_loss
+                best_epoch = epoch
 
             if save_every_epoch:
                 self.save_checkpoint(
@@ -153,21 +195,28 @@ class Trainer:
                 "latest_model.pt",
             )
 
-        if history:
-            best = min(
-                history,
-                key=lambda item: (
-                    item["val_loss"]
-                    if item["val_loss"] is not None
-                    else float("inf")
+            if improved:
+                self.save_checkpoint(
+                    epoch,
+                    train_loss,
+                    val_loss,
+                    "best_model.pt",
                 )
-            )
 
-            self.save_checkpoint(
-                best["epoch"],
-                best["train_loss"],
-                best["val_loss"],
-                "best_model.pt",
+                print(
+                    f"New best model: epoch {epoch}, "
+                    f"validation loss {self.best_val_loss:.4f}"
+                )
+
+        if best_epoch is None:
+            print(
+                "WARNING: No best_model.pt was saved because "
+                "validation loss was unavailable."
+            )
+        else:
+            print(
+                f"Best checkpoint: epoch {best_epoch}, "
+                f"validation loss {self.best_val_loss:.4f}"
             )
 
         return history

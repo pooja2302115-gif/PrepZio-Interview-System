@@ -48,6 +48,13 @@ class BPETokenizer:
         )
         return result.ids
 
+    def encode_batch(self, texts, add_special_tokens=True):
+        encodings = self.tokenizer.encode_batch(
+            texts,
+            add_special_tokens=add_special_tokens,
+        )
+        return [encoding.ids for encoding in encodings]
+
     def decode(self, token_ids):
         return self.tokenizer.decode(
             token_ids,
